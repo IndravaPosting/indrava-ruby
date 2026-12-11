@@ -252,8 +252,11 @@ module Indrava
     "channelSets.remove" => { method: "DELETE", path: "/sets/{id}", query: [], summary: "Delete a channel set" },
     "channelSets.save" => { method: "POST", path: "/sets", query: [], summary: "Create or update a channel set" },
     "channelTemplates.get" => { method: "GET", path: "/channels/{channelId}/template", query: [], summary: "Get a channel's post template" },
+    "channelTemplates.list" => { method: "GET", path: "/channels/templates", query: [], summary: "List every channel's post template" },
+    "channelTemplates.patch" => { method: "PATCH", path: "/channels/{channelId}/template", query: [], summary: "Change part of a channel's post template" },
     "channelTemplates.remove" => { method: "DELETE", path: "/channels/{channelId}/template", query: [], summary: "Remove a channel's post template" },
     "channelTemplates.save" => { method: "PUT", path: "/channels/{channelId}/template", query: [], summary: "Set a channel's post template" },
+    "channelTemplates.saveMany" => { method: "PUT", path: "/channels/templates", query: [], summary: "Set the post template of many channels" },
     "channels.connect" => { method: "POST", path: "/channels/connect", query: [], summary: "Connect a channel with credential fields" },
     "channels.disable" => { method: "POST", path: "/channels/{id}/disable", query: [], summary: "Pause a channel" },
     "channels.enable" => { method: "POST", path: "/channels/{id}/enable", query: [], summary: "Resume a paused channel" },
@@ -471,15 +474,19 @@ module Indrava
     "linkDns.cloudflare" => { method: "POST", path: "/links/domains/{host}/dns/cloudflare", query: [], summary: "Add a domain's DNS records through a Cloudflare API token, then verify" },
     "linkDns.domainConnect" => { method: "GET", path: "/links/domains/{host}/dns/domain-connect", query: [], summary: "A Domain Connect link that adds a domain's DNS records" },
     "links.addDomain" => { method: "POST", path: "/links/domains", query: [], summary: "Claim a custom short-link domain" },
+    "links.applyPreset" => { method: "POST", path: "/links/presets/{name}/apply", query: [], summary: "Apply a link preset" },
     "links.connectShortener" => { method: "POST", path: "/links/shorteners", query: [], summary: "Connect a shortener account" },
     "links.create" => { method: "POST", path: "/links", query: [], summary: "Create a short link that is not tied to a post" },
     "links.domainSetup" => { method: "GET", path: "/links/domains/{host}/setup", query: ["platform"], summary: "How to set up a custom short-link domain" },
     "links.list" => { method: "GET", path: "/links", query: ["postId", "limit", "offset"], summary: "List short links with their clicks, newest first" },
+    "links.presets" => { method: "GET", path: "/links/presets", query: [], summary: "List the link presets" },
     "links.remove" => { method: "DELETE", path: "/links/{id}", query: [], summary: "Delete a short link" },
     "links.removeDomain" => { method: "DELETE", path: "/links/domains/{host}", query: [], summary: "Remove a custom short-link domain or its claim" },
     "links.removeShortener" => { method: "DELETE", path: "/links/shorteners/{id}", query: [], summary: "Disconnect a shortener" },
+    "links.resolveUtm" => { method: "GET", path: "/links/utm/resolve", query: ["channelId", "campaign"], summary: "The UTM tags one channel's links would get" },
     "links.setChannelShortener" => { method: "PUT", path: "/links/channels/{channelId}/shortener", query: [], summary: "Choose the shortener one channel's links go through" },
     "links.setChannelUtm" => { method: "PUT", path: "/links/channels/{channelId}/utm", query: [], summary: "Set or clear one channel's UTM template" },
+    "links.setManyChannelUtm" => { method: "PUT", path: "/links/channels/utm", query: [], summary: "Set the UTM template of many channels" },
     "links.settings" => { method: "GET", path: "/links/settings", query: [], summary: "Link settings: shortening, UTM templates, shorteners and custom domains" },
     "links.shortenerDomains" => { method: "POST", path: "/links/shorteners/domains", query: [], summary: "List the branded domains a shortener token can use" },
     "links.shorteners" => { method: "GET", path: "/links/shorteners", query: [], summary: "List connected shorteners (Bitly, Rebrandly, Dub, Short.io)" },
@@ -4023,6 +4030,34 @@ module Indrava
       call("channelTemplates.get", input, request_headers: request_headers, **fields)
     end
 
+    # List every channel's post template
+    #
+    # Operation `channelTemplates.list` (`GET /channels/templates`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_templates_list(input = nil, request_headers: {}, **fields)
+      call("channelTemplates.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Change part of a channel's post template
+    #
+    # Operation `channelTemplates.patch` (`PATCH /channels/{channelId}/template`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `text`
+    # - `title`
+    # - `firstComment`
+    # - `settings`
+    # - `createdAt`
+    # - `updatedAt`
+    # - `source`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_templates_patch(input = nil, request_headers: {}, **fields)
+      call("channelTemplates.patch", input, request_headers: request_headers, **fields)
+    end
+
     # Remove a channel's post template
     #
     # Operation `channelTemplates.remove` (`DELETE /channels/{channelId}/template`).
@@ -4045,10 +4080,27 @@ module Indrava
     # - `title`
     # - `firstComment`
     # - `settings`
+    # - `createdAt`
+    # - `updatedAt`
+    # - `source`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def channel_templates_save(input = nil, request_headers: {}, **fields)
       call("channelTemplates.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the post template of many channels
+    #
+    # Operation `channelTemplates.saveMany` (`PUT /channels/templates`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `targets` (required)
+    # - `template` (required)
+    # - `mode`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_templates_save_many(input = nil, request_headers: {}, **fields)
+      call("channelTemplates.saveMany", input, request_headers: request_headers, **fields)
     end
 
     # Connect a channel with credential fields
@@ -6819,6 +6871,24 @@ module Indrava
       call("links.addDomain", input, request_headers: request_headers, **fields)
     end
 
+    # Apply a link preset
+    #
+    # Operation `links.applyPreset` (`POST /links/presets/{name}/apply`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `delayMinutes`
+    # - `shorten`
+    # - `shortenOnX`
+    # - `utmSource`
+    # - `utmMedium`
+    # - `channels`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_apply_preset(input = nil, request_headers: {}, **fields)
+      call("links.applyPreset", input, request_headers: request_headers, **fields)
+    end
+
     # Connect a shortener account
     #
     # Operation `links.connectShortener` (`POST /links/shorteners`).
@@ -6875,6 +6945,15 @@ module Indrava
       call("links.list", input, request_headers: request_headers, **fields)
     end
 
+    # List the link presets
+    #
+    # Operation `links.presets` (`GET /links/presets`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_presets(input = nil, request_headers: {}, **fields)
+      call("links.presets", input, request_headers: request_headers, **fields)
+    end
+
     # Delete a short link
     #
     # Operation `links.remove` (`DELETE /links/{id}`).
@@ -6911,6 +6990,19 @@ module Indrava
       call("links.removeShortener", input, request_headers: request_headers, **fields)
     end
 
+    # The UTM tags one channel's links would get
+    #
+    # Operation `links.resolveUtm` (`GET /links/utm/resolve`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `campaign`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_resolve_utm(input = nil, request_headers: {}, **fields)
+      call("links.resolveUtm", input, request_headers: request_headers, **fields)
+    end
+
     # Choose the shortener one channel's links go through
     #
     # Operation `links.setChannelShortener` (`PUT /links/channels/{channelId}/shortener`).
@@ -6935,6 +7027,20 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def links_set_channel_utm(input = nil, request_headers: {}, **fields)
       call("links.setChannelUtm", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the UTM template of many channels
+    #
+    # Operation `links.setManyChannelUtm` (`PUT /links/channels/utm`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `targets` (required)
+    # - `utm` (required)
+    # - `mode`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_set_many_channel_utm(input = nil, request_headers: {}, **fields)
+      call("links.setManyChannelUtm", input, request_headers: request_headers, **fields)
     end
 
     # Link settings: shortening, UTM templates, shorteners and custom domains
@@ -6988,6 +7094,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `shorten`
+    # - `shortenOnX`
     # - `ask`
     # - `utm`
     # - `shortenerId`
@@ -8514,6 +8621,8 @@ module Indrava
     # - `mediaIds`
     # - `text`
     # - `targetIds`
+    # - `copy`
+    # - `campaign`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_patch(input = nil, request_headers: {}, **fields)
@@ -8577,7 +8686,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `id`
-    # - `parts` (required)
+    # - `parts`
     # - `targets`
     # - `action` (required)
     # - `scheduledAt`
@@ -8589,6 +8698,10 @@ module Indrava
     # - `standard`
     # - `autoFit`
     # - `copy`
+    # - `channels`
+    # - `campaign`
+    # - `media`
+    # - `ignore`
     # - `channelIds`
     # - `channelSetId`
     # - `providers`
@@ -8623,7 +8736,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `id`
-    # - `parts` (required)
+    # - `parts`
     # - `targets`
     # - `clientId`
     # - `aiGenerated`
@@ -8631,6 +8744,10 @@ module Indrava
     # - `standard`
     # - `autoFit`
     # - `copy`
+    # - `channels`
+    # - `campaign`
+    # - `media`
+    # - `ignore`
     # - `channelIds`
     # - `channelSetId`
     # - `providers`

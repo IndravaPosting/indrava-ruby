@@ -23,7 +23,7 @@ class ClientTest < Minitest::Test
 
   def test_every_operation_has_a_method
     methods = Indrava::Operations.instance_methods(false)
-    assert_equal 694, Indrava::OPERATIONS.size
+    assert_equal 701, Indrava::OPERATIONS.size
     assert_equal Indrava::OPERATIONS.size, methods.size
     assert_respond_to client(->(*) {}), :posts_save
   end
