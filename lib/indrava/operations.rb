@@ -251,6 +251,9 @@ module Indrava
     "channelSets.list" => { method: "GET", path: "/sets", query: [], summary: "List channel sets" },
     "channelSets.remove" => { method: "DELETE", path: "/sets/{id}", query: [], summary: "Delete a channel set" },
     "channelSets.save" => { method: "POST", path: "/sets", query: [], summary: "Create or update a channel set" },
+    "channelTemplates.get" => { method: "GET", path: "/channels/{channelId}/template", query: [], summary: "Get a channel's post template" },
+    "channelTemplates.remove" => { method: "DELETE", path: "/channels/{channelId}/template", query: [], summary: "Remove a channel's post template" },
+    "channelTemplates.save" => { method: "PUT", path: "/channels/{channelId}/template", query: [], summary: "Set a channel's post template" },
     "channels.connect" => { method: "POST", path: "/channels/connect", query: [], summary: "Connect a channel with credential fields" },
     "channels.disable" => { method: "POST", path: "/channels/{id}/disable", query: [], summary: "Pause a channel" },
     "channels.enable" => { method: "POST", path: "/channels/{id}/enable", query: [], summary: "Resume a paused channel" },
@@ -465,6 +468,8 @@ module Indrava
     "knowledge.remove" => { method: "DELETE", path: "/settings/knowledge/{id}", query: [], summary: "Delete a knowledge entry" },
     "knowledge.update" => { method: "PATCH", path: "/settings/knowledge/{id}", query: [], summary: "Rewrite a question or rule" },
     "limits.channel" => { method: "GET", path: "/channels/{id}/limits", query: [], summary: "What a channel's platform allows and how much is used" },
+    "linkDns.cloudflare" => { method: "POST", path: "/links/domains/{host}/dns/cloudflare", query: [], summary: "Add a domain's DNS records through a Cloudflare API token, then verify" },
+    "linkDns.domainConnect" => { method: "GET", path: "/links/domains/{host}/dns/domain-connect", query: [], summary: "A Domain Connect link that adds a domain's DNS records" },
     "links.addDomain" => { method: "POST", path: "/links/domains", query: [], summary: "Claim a custom short-link domain" },
     "links.connectShortener" => { method: "POST", path: "/links/shorteners", query: [], summary: "Connect a shortener account" },
     "links.create" => { method: "POST", path: "/links", query: [], summary: "Create a short link that is not tied to a post" },
@@ -4006,6 +4011,46 @@ module Indrava
       call("channelSets.save", input, request_headers: request_headers, **fields)
     end
 
+    # Get a channel's post template
+    #
+    # Operation `channelTemplates.get` (`GET /channels/{channelId}/template`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_templates_get(input = nil, request_headers: {}, **fields)
+      call("channelTemplates.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Remove a channel's post template
+    #
+    # Operation `channelTemplates.remove` (`DELETE /channels/{channelId}/template`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_templates_remove(input = nil, request_headers: {}, **fields)
+      call("channelTemplates.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Set a channel's post template
+    #
+    # Operation `channelTemplates.save` (`PUT /channels/{channelId}/template`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `text`
+    # - `title`
+    # - `firstComment`
+    # - `settings`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_templates_save(input = nil, request_headers: {}, **fields)
+      call("channelTemplates.save", input, request_headers: request_headers, **fields)
+    end
+
     # Connect a channel with credential fields
     #
     # Operation `channels.connect` (`POST /channels/connect`).
@@ -6736,6 +6781,31 @@ module Indrava
       call("limits.channel", input, request_headers: request_headers, **fields)
     end
 
+    # Add a domain's DNS records through a Cloudflare API token, then verify
+    #
+    # Operation `linkDns.cloudflare` (`POST /links/domains/{host}/dns/cloudflare`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `host` (required)
+    # - `apiToken` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def link_dns_cloudflare(input = nil, request_headers: {}, **fields)
+      call("linkDns.cloudflare", input, request_headers: request_headers, **fields)
+    end
+
+    # A Domain Connect link that adds a domain's DNS records
+    #
+    # Operation `linkDns.domainConnect` (`GET /links/domains/{host}/dns/domain-connect`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `host` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def link_dns_domain_connect(input = nil, request_headers: {}, **fields)
+      call("linkDns.domainConnect", input, request_headers: request_headers, **fields)
+    end
+
     # Claim a custom short-link domain
     #
     # Operation `links.addDomain` (`POST /links/domains`).
@@ -8518,6 +8588,7 @@ module Indrava
     # - `idempotencyKey`
     # - `standard`
     # - `autoFit`
+    # - `copy`
     # - `channelIds`
     # - `channelSetId`
     # - `providers`
@@ -8559,6 +8630,7 @@ module Indrava
     # - `cover`
     # - `standard`
     # - `autoFit`
+    # - `copy`
     # - `channelIds`
     # - `channelSetId`
     # - `providers`

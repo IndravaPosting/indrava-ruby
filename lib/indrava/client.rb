@@ -14,6 +14,28 @@ module Indrava
   # The statuses a post leaves only when a person acts.
   SETTLED = %w[published failed partial].freeze
 
+  # Channel ids for one word as the CLI's --channel takes it: an id, "all", a channel set's name
+  # (all its channels), or one channel by platform ("instagram"), "@handle" or name.
+  # Raises Indrava::Error when the word matches several channels (or none), listing them.
+  def self.match_channels(word, channels, sets)
+    same = ->(a, b) { !a.to_s.empty? && a.delete_prefix("@").downcase == b.delete_prefix("@").downcase }
+    return channels.map { |c| c["id"] } if word == "all"
+    return [word] if channels.any? { |c| c["id"] == word }
+    set = sets.find { |x| same.(x["name"], word) }
+    return set["channelIds"] if set
+
+    found = if word.start_with?("@")
+              channels.select { |c| same.(c["handle"], word) }
+            else
+              [channels.select { |c| c["provider"] == word },
+               channels.select { |c| same.(c["name"], word) || same.(c["handle"], word) }].find(&:any?) || []
+            end
+    return [found[0]["id"]] if found.size == 1
+    raise Error, "No channel matches \"#{word}\"" if found.empty?
+
+    raise Error, "\"#{word}\" matches #{found.size} channels: #{found.map { |c| "#{c["id"]} (#{c["provider"]} #{c["name"]})" }.join(", ")}"
+  end
+
   # What a transport answers with.
   Response = Struct.new(:status, :body, :headers)
 
@@ -166,6 +188,17 @@ module Indrava
         # a draft with a problem: its `mediaAsync` files could not be fetched
         post if SETTLED.include?(post["status"]) || (post["status"] == "draft" && post["draftProblem"])
       end
+    end
+
+    # Channel ids for words as Indrava.match_channels takes them, without duplicates.
+    def resolve_channels(words)
+      channels = call("channels.list", status: "active")
+      sets = begin
+        call("channelSets.list")
+      rescue ApiError
+        []
+      end
+      words.flat_map { |w| Indrava.match_channels(w, channels, sets) }.uniq
     end
 
     # Adds a file to the media library; the answer's "id" goes into a post part's `mediaIds`.

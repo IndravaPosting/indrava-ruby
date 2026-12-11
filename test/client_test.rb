@@ -23,7 +23,7 @@ class ClientTest < Minitest::Test
 
   def test_every_operation_has_a_method
     methods = Indrava::Operations.instance_methods(false)
-    assert_equal 689, Indrava::OPERATIONS.size
+    assert_equal 694, Indrava::OPERATIONS.size
     assert_equal Indrava::OPERATIONS.size, methods.size
     assert_respond_to client(->(*) {}), :posts_save
   end
@@ -141,6 +141,24 @@ class ClientTest < Minitest::Test
     assert_equal [2, 3.0], waits
     transport, = fake({ "status" => "publishing" })
     assert_raises(Indrava::Error) { client(transport).wait_until_settled("p1", timeout: 1) }
+  end
+
+  def test_match_channels
+    chs = [{ "id" => "c1", "name" => "Crossly", "provider" => "instagram", "handle" => "crosslycommerce" },
+           { "id" => "c2", "name" => "Crossly", "provider" => "tiktok", "handle" => nil }]
+    sets = [{ "name" => "Launch", "channelIds" => ["c2"] }]
+    assert_equal ["c1"], Indrava.match_channels("@crosslycommerce", chs, sets)
+    assert_equal ["c2"], Indrava.match_channels("tiktok", chs, sets)
+    assert_equal ["c2"], Indrava.match_channels("launch", chs, sets)
+    assert_equal %w[c1 c2], Indrava.match_channels("all", chs, sets)
+    assert_match(/matches 2/, assert_raises(Indrava::Error) { Indrava.match_channels("crossly", chs, sets) }.message)
+    assert_match(/No channel/, assert_raises(Indrava::Error) { Indrava.match_channels("x", chs, sets) }.message)
+  end
+
+  def test_resolve_channels
+    transport, seen = fake([{ "id" => "c1", "name" => "A", "provider" => "x", "handle" => "a" }], [{ "id" => "s", "name" => "S", "channelIds" => ["c1"] }])
+    assert_equal ["c1"], client(transport).resolve_channels(%w[x S @a])
+    assert_includes seen[0][:url], "status=active"
   end
 
   def test_upload
