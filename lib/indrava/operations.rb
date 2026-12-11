@@ -4,14 +4,53 @@
 module Indrava
   # method, path under /api/v1, the names read from the query string, and a one-line summary.
   OPERATIONS = {
+    "access.assign" => { method: "PUT", path: "/settings/access/members/{userId}", query: [], summary: "Give a member a role and the own-posts-only switch" },
+    "access.forChannel" => { method: "GET", path: "/channels/{id}/access", query: [], summary: "Who can use one channel" },
+    "access.overview" => { method: "GET", path: "/settings/access", query: [], summary: "Get the workspace's access overlay" },
+    "access.removeRole" => { method: "DELETE", path: "/settings/access/roles/{id}", query: [], summary: "Delete a custom role" },
+    "access.saveRole" => { method: "POST", path: "/settings/access/roles", query: [], summary: "Create or update a custom role" },
+    "access.setChannel" => { method: "PUT", path: "/settings/access/members/{userId}/channels/{channelId}", query: [], summary: "Set one member's level on one channel" },
+    "advocacy.advocateAdd" => { method: "POST", path: "/advocacy/advocates", query: [], summary: "Add advocates by email" },
+    "advocacy.advocateAddMember" => { method: "POST", path: "/advocacy/advocates/member", query: [], summary: "Add a workspace member as an advocate" },
+    "advocacy.advocateInvite" => { method: "POST", path: "/advocacy/advocates/{id}/invite", query: [], summary: "Mail an advocate their link again" },
+    "advocacy.advocateLink" => { method: "POST", path: "/advocacy/advocates/{id}/link", query: [], summary: "Get an advocate's personal link" },
+    "advocacy.advocateRemove" => { method: "DELETE", path: "/advocacy/advocates/{id}", query: [], summary: "Remove an advocate" },
+    "advocacy.advocateReport" => { method: "GET", path: "/advocacy/advocates/{advocateId}/report", query: ["programId", "from", "to"], summary: "One advocate's advocacy figures" },
+    "advocacy.advocateRevoke" => { method: "POST", path: "/advocacy/advocates/{id}/revoke", query: [], summary: "Withdraw an advocate's links" },
+    "advocacy.advocateUpdate" => { method: "PATCH", path: "/advocacy/advocates/{id}", query: [], summary: "Change an advocate" },
+    "advocacy.advocates" => { method: "GET", path: "/advocacy/advocates", query: ["programId"], summary: "List a programme's advocates" },
+    "advocacy.feedRun" => { method: "POST", path: "/advocacy/programs/{programId}/feed/run", query: [], summary: "Read the programme's feed now" },
+    "advocacy.fromPost" => { method: "POST", path: "/advocacy/stories/from-post", query: [], summary: "Make a draft story from a post" },
     "advocacy.leaderboard" => { method: "GET", path: "/advocacy/leaderboard", query: ["programId", "from", "to"], summary: "Advocacy leaderboard: points, shares and clicks per advocate" },
+    "advocacy.programRemove" => { method: "DELETE", path: "/advocacy/programs/{id}", query: [], summary: "Delete an advocacy programme" },
+    "advocacy.programSave" => { method: "POST", path: "/advocacy/programs", query: [], summary: "Create or update an advocacy programme" },
+    "advocacy.programs" => { method: "GET", path: "/advocacy/programs", query: [], summary: "List advocacy programmes" },
+    "advocacy.report" => { method: "GET", path: "/advocacy/report", query: ["programId", "from", "to"], summary: "Advocacy report of a programme" },
+    "advocacy.reportCsv" => { method: "GET", path: "/advocacy/report/csv", query: ["programId", "from", "to"], summary: "Advocacy report as CSV" },
+    "advocacy.schedule" => { method: "POST", path: "/advocacy/stories/{storyId}/schedule", query: [], summary: "Schedule a story to the caller's own channels" },
     "advocacy.stories" => { method: "GET", path: "/advocacy/stories", query: ["programId", "status"], summary: "List advocacy stories" },
+    "advocacy.storyRemove" => { method: "DELETE", path: "/advocacy/stories/{id}", query: [], summary: "Delete a story" },
     "advocacy.storySave" => { method: "POST", path: "/advocacy/stories", query: [], summary: "Create or update an advocacy story (a draft until published)" },
+    "advocacy.storyStatus" => { method: "POST", path: "/advocacy/stories/{id}/status", query: [], summary: "Publish, archive or reopen a story" },
+    "advocacy.suggestionDecide" => { method: "POST", path: "/advocacy/suggestions/{id}/decision", query: [], summary: "Accept or decline a suggestion" },
+    "advocacy.suggestions" => { method: "GET", path: "/advocacy/suggestions", query: ["programId", "status"], summary: "List advocates' story suggestions" },
+    "advocacy.topicRemove" => { method: "DELETE", path: "/advocacy/topics/{id}", query: [], summary: "Delete a topic" },
+    "advocacy.topicSave" => { method: "POST", path: "/advocacy/topics", query: [], summary: "Create or rename a topic" },
+    "advocacy.topics" => { method: "GET", path: "/advocacy/topics", query: ["programId"], summary: "List a programme's topics" },
     "agent.ask" => { method: "POST", path: "/posts/assistant", query: [], summary: "Ask Indrava's assistant to draft or plan posts" },
+    "ai.check" => { method: "POST", path: "/posts/check", query: [], summary: "Check a post before it is scheduled" },
+    "ai.disclosure" => { method: "GET", path: "/ai/disclosure", query: [], summary: "List where each platform takes an AI-generated declaration" },
+    "ai.draft" => { method: "POST", path: "/ai/channel-drafts", query: [], summary: "Write a post for each channel, in each channel's voice" },
     "ai.generation" => { method: "GET", path: "/media/generate/options", query: [], summary: "List the image and video generators and the credits left" },
     "ai.image" => { method: "POST", path: "/media/generate/image", query: [], summary: "Generate an image into the media library" },
+    "ai.rewrite" => { method: "POST", path: "/ai/rewrite-action", query: [], summary: "Rewrite a post with a named action" },
+    "ai.split" => { method: "POST", path: "/posts/split", query: [], summary: "Cut a long text into thread parts that fit a channel" },
+    "ai.status" => { method: "GET", path: "/ai/status", query: [], summary: "Get whether AI is available and this month's use" },
     "ai.videoStart" => { method: "POST", path: "/media/generate/video", query: [], summary: "Start generating a video into the media library" },
     "ai.videoStatus" => { method: "GET", path: "/media/generate/video/{id}", query: [], summary: "Get the state of a video generation" },
+    "ai.voice.get" => { method: "GET", path: "/ai/voice", query: ["channelId"], summary: "Get the brand voice" },
+    "ai.voice.regenerate" => { method: "POST", path: "/ai/voice/regenerate", query: [], summary: "Learn the voice again from the best posts and the examples" },
+    "ai.voice.save" => { method: "PUT", path: "/ai/voice", query: [], summary: "Set the brand voice" },
     "aiTools.altText" => { method: "POST", path: "/ai/alt-text", query: [], summary: "Write alt text for pictures in the media library" },
     "aiTools.check" => { method: "POST", path: "/ai/check", query: [], summary: "Check a text for harmful content" },
     "aiTools.draft" => { method: "POST", path: "/ai/draft", query: [], summary: "Write a post from a brief, a text or a web page" },
@@ -20,6 +59,36 @@ module Indrava
     "aiTools.score" => { method: "POST", path: "/ai/score", query: [], summary: "Predict how a draft will engage on a channel" },
     "aiTools.transcribe" => { method: "POST", path: "/ai/transcribe", query: [], summary: "Transcribe an audio or video file" },
     "aiTools.translate" => { method: "POST", path: "/ai/translate", query: [], summary: "Translate a post into one or more languages" },
+    "aiWriting.autofill.get" => { method: "GET", path: "/ai/autofill/{channelId}", query: [], summary: "Get a channel's AI queue filler" },
+    "aiWriting.autofill.run" => { method: "POST", path: "/ai/autofill/{channelId}/run", query: [], summary: "Fill a channel's next empty slot, or its week, now" },
+    "aiWriting.autofill.set" => { method: "PUT", path: "/ai/autofill/{channelId}", query: [], summary: "Set a channel's AI queue filler" },
+    "aiWriting.batch" => { method: "POST", path: "/ai/batch", query: [], summary: "Write one draft per topic for a channel" },
+    "aiWriting.catalogue" => { method: "GET", path: "/ai/catalogue", query: [], summary: "List the built-in writing styles, prompt categories, prompts and commands" },
+    "aiWriting.command" => { method: "POST", path: "/ai/command", query: [], summary: "Apply a free instruction to a post or a selection" },
+    "aiWriting.extract.file" => { method: "POST", path: "/ai/extract/file", query: [], summary: "Read the text of a document, audio or video file" },
+    "aiWriting.extract.url" => { method: "POST", path: "/ai/extract/url", query: [], summary: "Read the text of a web page or YouTube video" },
+    "aiWriting.hooks.check" => { method: "POST", path: "/ai/hooks/check", query: [], summary: "Judge a post's opening line" },
+    "aiWriting.hooks.run" => { method: "POST", path: "/ai/hooks", query: [], summary: "Write thread ideas, opening hooks, a rewritten hook, a story version or endings" },
+    "aiWriting.instructions.list" => { method: "GET", path: "/ai/instructions", query: [], summary: "List standing instructions" },
+    "aiWriting.instructions.set" => { method: "PUT", path: "/ai/instructions", query: [], summary: "Set a standing instruction for a command" },
+    "aiWriting.ownKey.get" => { method: "GET", path: "/settings/ai-key", query: [], summary: "Get the workspace's own AI model" },
+    "aiWriting.ownKey.remove" => { method: "DELETE", path: "/settings/ai-key", query: [], summary: "Stop using the workspace's own AI model" },
+    "aiWriting.ownKey.save" => { method: "PUT", path: "/settings/ai-key", query: [], summary: "Use the workspace's own AI model" },
+    "aiWriting.predict" => { method: "POST", path: "/ai/predict", query: [], summary: "Predict a draft's engagement on a channel" },
+    "aiWriting.prompts.list" => { method: "GET", path: "/ai/prompts", query: [], summary: "List saved prompts" },
+    "aiWriting.prompts.remove" => { method: "DELETE", path: "/ai/prompts/{id}", query: [], summary: "Delete a saved prompt" },
+    "aiWriting.prompts.save" => { method: "POST", path: "/ai/prompts", query: [], summary: "Save a prompt" },
+    "aiWriting.saveDrafts" => { method: "POST", path: "/ai/drafts", query: [], summary: "Save generated texts as drafts" },
+    "aiWriting.spintax" => { method: "POST", path: "/ai/spintax", query: [], summary: "Rewrite a post as spintax" },
+    "aiWriting.strategy.drafts" => { method: "POST", path: "/ai/strategy/drafts", query: [], summary: "Write a first batch of drafts: one per category per channel" },
+    "aiWriting.strategy.propose" => { method: "POST", path: "/ai/strategy", query: [], summary: "Propose platforms, content categories and a weekly schedule" },
+    "aiWriting.translate" => { method: "POST", path: "/ai/translations", query: [], summary: "Translate a post into several languages" },
+    "aiWriting.versions" => { method: "POST", path: "/ai/versions", query: [], summary: "Write 3 to 5 scored versions of a post per channel" },
+    "aiWriting.voiceLearning.feedback" => { method: "POST", path: "/ai/voice/feedback", query: [], summary: "Record an edit to, or rejection of, an AI text" },
+    "aiWriting.voiceLearning.fromPosts" => { method: "POST", path: "/ai/voice/learn", query: [], summary: "Queue learning the voice from past posts" },
+    "aiWriting.voiceLearning.fromPostsNow" => { method: "POST", path: "/ai/voice/learn-now", query: [], summary: "Learn the voice from past posts now" },
+    "aiWriting.voiceLearning.fromWebsite" => { method: "POST", path: "/ai/voice/learn-website", query: [], summary: "Learn voice, audience and products from a web page" },
+    "analytics.allPosts" => { method: "GET", path: "/analytics/all-posts", query: ["from", "to", "timezone", "channelIds", "source"], summary: "Every post of a period, made in Indrava or found on the platform" },
     "analytics.audience" => { method: "GET", path: "/analytics/channels/{id}/audience", query: [], summary: "A channel's audience by age, gender, country, city and language" },
     "analytics.bestTime" => { method: "GET", path: "/analytics/best-time", query: ["from", "to", "timezone", "channelIds", "source"], summary: "The weekdays and hours whose posts did best in a period" },
     "analytics.breakdowns" => { method: "GET", path: "/analytics/breakdowns", query: ["from", "to", "timezone", "channelIds", "source"], summary: "Hashtags, post types, lengths, hooks, authors, frequency and rates of a period" },
@@ -28,33 +97,106 @@ module Indrava
     "analytics.export" => { method: "GET", path: "/analytics/export", query: ["from", "to", "timezone", "channelIds", "source", "table", "format", "channelId", "days"], summary: "Export one analytics table as CSV, Markdown or an Excel workbook" },
     "analytics.lookup" => { method: "GET", path: "/analytics/posts/lookup", query: ["url"], summary: "The numbers of one post, found by its link" },
     "analytics.overview" => { method: "GET", path: "/analytics/overview", query: ["from", "to", "timezone", "channelIds", "source"], summary: "Totals for a period, with change against the period before" },
+    "analytics.platforms" => { method: "GET", path: "/analytics/platforms", query: [], summary: "List the platforms that report numbers" },
+    "analytics.postTotals" => { method: "GET", path: "/analytics/post-totals", query: [], summary: "Latest totals of each post published in the last 90 days" },
+    "analytics.postsLatest" => { method: "GET", path: "/analytics/posts/latest", query: ["postIds"], summary: "The latest numbers of many posts, per channel" },
+    "analytics.report" => { method: "GET", path: "/analytics/report", query: ["from", "to", "timezone", "channelIds", "source"], summary: "Everything a client report needs for one period" },
     "analytics.syncExternal" => { method: "POST", path: "/analytics/sync-external", query: [], summary: "Read posts made outside Indrava and the audience split now" },
+    "analytics.syncStatus" => { method: "GET", path: "/analytics/sync-status", query: [], summary: "When the numbers were last read and when the next reads run" },
     "analytics.tags" => { method: "GET", path: "/analytics/tags", query: ["from", "to", "timezone", "channelIds", "source"], summary: "Performance per tag in a period" },
     "analytics.topPosts" => { method: "GET", path: "/analytics/posts", query: ["from", "to", "timezone", "channelIds", "source", "limit"], summary: "The best-performing posts of a period" },
+    "analyticsPrefs.addAnnotation" => { method: "POST", path: "/analytics/annotations", query: [], summary: "Add a note to the charts on one day" },
+    "analyticsPrefs.annotations" => { method: "GET", path: "/analytics/annotations", query: ["from", "to", "channelId"], summary: "Chart notes of a period" },
+    "analyticsPrefs.goals" => { method: "GET", path: "/analytics/goals", query: [], summary: "List the workspace's metric goals" },
+    "analyticsPrefs.metricSet" => { method: "GET", path: "/analytics/metric-set", query: [], summary: "The analytics tiles and columns the caller chose" },
+    "analyticsPrefs.refreshTakeaway" => { method: "POST", path: "/analytics/takeaways/{channelId}/refresh", query: [], summary: "Score one channel's week again now" },
+    "analyticsPrefs.removeAnnotation" => { method: "DELETE", path: "/analytics/annotations/{id}", query: [], summary: "Delete a chart note" },
+    "analyticsPrefs.removeGoal" => { method: "DELETE", path: "/settings/analytics-goals/{metric}", query: [], summary: "Remove the goal of one metric" },
+    "analyticsPrefs.saveMetricSet" => { method: "PUT", path: "/analytics/metric-set", query: [], summary: "Choose the analytics tiles and columns to show" },
+    "analyticsPrefs.setGoal" => { method: "PUT", path: "/settings/analytics-goals", query: [], summary: "Set the goal of one metric" },
     "analyticsPrefs.takeaways" => { method: "GET", path: "/analytics/takeaways", query: [], summary: "The weekly score and suggestions of each channel" },
     "approvals.decide" => { method: "POST", path: "/approvals/{postId}/decision", query: [], summary: "Approve or reject a post that is awaiting approval" },
     "approvals.decideMany" => { method: "POST", path: "/approvals/decisions", query: [], summary: "Approve or reject up to 100 posts at once" },
     "approvals.list" => { method: "GET", path: "/approvals", query: ["status", "postId", "approverId", "clientId", "step"], summary: "List approval requests (pending ones unless `status` says otherwise)" },
+    "approvals.recordElsewhere" => { method: "POST", path: "/settings/approvals/record", query: [], summary: "Record an approval given outside Indrava" },
     "approvals.requestMany" => { method: "POST", path: "/posts/submissions", query: [], summary: "Submit up to 100 drafts for approval in one call" },
+    "approvals.settings.get" => { method: "GET", path: "/settings/approvals", query: ["clientId"], summary: "Get the approval workflow of the workspace or one client" },
+    "approvals.settings.set" => { method: "PUT", path: "/settings/approvals", query: [], summary: "Set the approval workflow of the workspace or one client" },
     "approvals.submit" => { method: "POST", path: "/posts/{postId}/submit", query: [], summary: "Submit a draft: for approval, or straight to the calendar when none is needed" },
     "approvals.withdraw" => { method: "POST", path: "/posts/{postId}/withdraw", query: [], summary: "Take a post back from approval: it becomes a draft again" },
+    "approvals.workflows.list" => { method: "GET", path: "/settings/approvals/workflows", query: [], summary: "List named approval workflows" },
+    "approvals.workflows.remove" => { method: "DELETE", path: "/settings/approvals/workflows/{id}", query: [], summary: "Delete a named approval workflow" },
+    "approvals.workflows.save" => { method: "POST", path: "/settings/approvals/workflows", query: [], summary: "Create or replace a named approval workflow" },
+    "audit.actions" => { method: "GET", path: "/settings/audit/actions", query: [], summary: "List the actions the audit trail records" },
+    "audit.list" => { method: "GET", path: "/settings/audit", query: ["actorId", "action", "cursor"], summary: "List the workspace's audit trail" },
+    "automations.commentProviders" => { method: "GET", path: "/automations/comment-providers", query: [], summary: "Platforms comment rules work on" },
     "automations.contacts" => { method: "GET", path: "/automations/contacts", query: ["q", "ruleId", "limit"], summary: "People who gave an address in an automation flow" },
+    "automations.contactsCsv" => { method: "GET", path: "/automations/contacts/csv", query: ["q", "ruleId"], summary: "Flow contacts as CSV" },
+    "automations.defaults" => { method: "GET", path: "/automations/defaults", query: [], summary: "Rules each channel's new posts join by default" },
     "automations.deletePublished" => { method: "DELETE", path: "/posts/{id}/published", query: [], summary: "Delete a published post at the platform (the post stays in Indrava)" },
     "automations.editPublished" => { method: "PATCH", path: "/posts/{id}/published", query: [], summary: "Edit the text of a published post at the platform" },
     "automations.followUps" => { method: "GET", path: "/automations/follow-ups", query: ["from", "to"], summary: "Quotes, reposts and plugs still to go out in a time range" },
+    "automations.forPost" => { method: "GET", path: "/automations/posts/{postId}", query: [], summary: "The rules a post can be picked for" },
     "automations.history" => { method: "GET", path: "/automations/history", query: ["ruleId", "status", "from", "to", "limit", "before"], summary: "Automation run history across rules, filtered by rule, status and dates" },
+    "automations.jobsForPost" => { method: "GET", path: "/automations/posts/{postId}/jobs", query: [], summary: "A post's timed automation jobs" },
     "automations.list" => { method: "GET", path: "/automations", query: [], summary: "List automation rules" },
     "automations.numbers" => { method: "GET", path: "/automations/numbers", query: [], summary: "Per rule: triggered, sent, answered, failed, link clicks and each flow step" },
+    "automations.pick" => { method: "POST", path: "/automations/{ruleId}/posts", query: [], summary: "Pick a post for a rule, or take it out" },
     "automations.postRanking" => { method: "GET", path: "/automations/posts", query: ["ruleId", "limit"], summary: "Posts ranked by how many automation runs they brought" },
+    "automations.recap" => { method: "GET", path: "/automations/{ruleId}/recap", query: [], summary: "A direct-message campaign's recap" },
     "automations.remove" => { method: "DELETE", path: "/automations/{id}", query: [], summary: "Delete an automation rule and its run history" },
+    "automations.reorder" => { method: "POST", path: "/automations/order", query: [], summary: "Set the order rules see a message in" },
+    "automations.repostProviders" => { method: "GET", path: "/automations/repost-providers", query: [], summary: "Platforms a repost action works on" },
     "automations.runs" => { method: "GET", path: "/automations/{ruleId}/runs", query: [], summary: "A rule's 50 newest runs: what it did, or why it could not" },
     "automations.save" => { method: "POST", path: "/automations", query: [], summary: "Create an automation rule, or with `id` change one" },
+    "automations.saveRule" => { method: "POST", path: "/automations/rules", query: [], summary: "Create a rule-builder rule, or with `id` change one" },
+    "automations.setDefaults" => { method: "PUT", path: "/automations/defaults/{channelId}", query: [], summary: "Set the rules a channel's new posts join" },
+    "automations.templates" => { method: "GET", path: "/automations/templates", query: [], summary: "Ready-made rule structures" },
+    "automations.test" => { method: "POST", path: "/automations/test", query: [], summary: "Try a comment rule without saving it" },
+    "automations.usage" => { method: "GET", path: "/automations/usage", query: [], summary: "Automatic answers used this month" },
+    "billing.invoices" => { method: "GET", path: "/settings/billing/invoices", query: [], summary: "List the workspace's invoices" },
+    "billing.preview" => { method: "GET", path: "/settings/billing/preview", query: ["plan", "interval"], summary: "Preview the next invoice after a plan change" },
+    "billing.retention" => { method: "GET", path: "/settings/billing/retention", query: [], summary: "The discount offered in place of cancelling" },
+    "billing.status" => { method: "GET", path: "/usage/billing", query: [], summary: "The workspace's plan, usage of each limit and the plans on offer" },
+    "bio.clone" => { method: "POST", path: "/links/bio/{id}/clone", query: [], summary: "Copy a page under a new address" },
+    "bio.importLinktree" => { method: "POST", path: "/links/bio/import-linktree", query: [], summary: "Read a public Linktree page into a draft" },
+    "bio.importPosts" => { method: "POST", path: "/links/bio/import-posts", query: [], summary: "Add a channel's last 50 posts to the grid" },
     "bio.list" => { method: "GET", path: "/links/bio", query: [], summary: "List link-in-bio pages with their public addresses" },
+    "bio.postLinks" => { method: "GET", path: "/links/bio/posts/{postId}", query: [], summary: "A post's links in the page grid" },
+    "bio.preview" => { method: "POST", path: "/links/bio/preview", query: [], summary: "Render an unsaved page as HTML" },
+    "bio.remove" => { method: "DELETE", path: "/links/bio/{id}", query: [], summary: "Delete a link-in-bio page" },
+    "bio.removeSignup" => { method: "DELETE", path: "/links/bio/signups/{id}", query: [], summary: "Delete one sign-up" },
+    "bio.save" => { method: "POST", path: "/links/bio", query: [], summary: "Create or replace a link-in-bio page" },
+    "bio.setPostLinks" => { method: "PUT", path: "/links/bio/posts/{postId}", query: [], summary: "Put a post in the page grid with its links" },
+    "bio.signups" => { method: "GET", path: "/links/bio/{id}/signups", query: ["limit", "offset"], summary: "List the addresses left in a page's sign-up form" },
+    "bio.signupsCsv" => { method: "GET", path: "/links/bio/{id}/signups.csv", query: [], summary: "A page's sign-ups as CSV" },
     "bio.stats" => { method: "GET", path: "/links/bio/{id}/stats", query: ["from", "to"], summary: "Views, clicks and click-through of a bio page" },
+    "bio.statsCsv" => { method: "GET", path: "/links/bio/{id}/stats.csv", query: ["from", "to"], summary: "A page's numbers as CSV" },
+    "board.assign" => { method: "POST", path: "/posts/board/assignee", query: [], summary: "Assign posts to a member" },
+    "board.assignments" => { method: "GET", path: "/posts/board/assignments", query: ["postIds"], summary: "Stage and assignee of posts" },
+    "board.freeSlots" => { method: "GET", path: "/slots/{channelId}/free", query: ["count", "except"], summary: "Next free posting times of a channel" },
+    "board.grid" => { method: "GET", path: "/posts/board/grid/{channelId}", query: ["limit"], summary: "A channel's feed grid" },
+    "board.setStage" => { method: "POST", path: "/posts/board/stage", query: [], summary: "Move posts to a stage" },
+    "board.stageRemove" => { method: "DELETE", path: "/settings/board-stages/{id}", query: [], summary: "Delete a board stage" },
+    "board.stageReorder" => { method: "PUT", path: "/settings/board-stages/order", query: [], summary: "Reorder the board's stages" },
+    "board.stageSave" => { method: "POST", path: "/settings/board-stages", query: [], summary: "Create or rename a board stage" },
+    "board.stages" => { method: "GET", path: "/posts/board/stages", query: [], summary: "List the board's stages" },
+    "brandKit.get" => { method: "GET", path: "/designs/brand-kit", query: ["clientId"], summary: "The brand kit templates are filled with" },
+    "brandKit.reset" => { method: "DELETE", path: "/settings/brand-kit", query: [], summary: "Reset the brand kit" },
+    "brandKit.save" => { method: "PUT", path: "/settings/brand-kit", query: [], summary: "Save the brand kit" },
+    "branding.clear" => { method: "DELETE", path: "/settings/branding", query: [], summary: "Clear the white-label brand" },
+    "branding.get" => { method: "GET", path: "/settings/branding/current", query: [], summary: "The brand the app shows the caller" },
+    "branding.save" => { method: "PUT", path: "/settings/branding", query: [], summary: "Save the white-label brand" },
+    "branding.settings" => { method: "GET", path: "/settings/branding", query: ["clientId"], summary: "The stored white-label brand" },
+    "broadcasts.campaigns.history" => { method: "GET", path: "/broadcasts/campaigns/{campaignId}/history", query: [], summary: "What went out under a broadcast campaign, per partner" },
+    "broadcasts.campaigns.list" => { method: "GET", path: "/broadcasts/campaigns", query: [], summary: "List broadcast campaigns" },
+    "broadcasts.campaigns.remove" => { method: "DELETE", path: "/broadcasts/campaigns/{id}", query: [], summary: "Delete a broadcast campaign" },
+    "broadcasts.campaigns.save" => { method: "POST", path: "/broadcasts/campaigns", query: [], summary: "Create a broadcast campaign, or change one with `id`" },
     "broadcasts.export" => { method: "GET", path: "/broadcasts/export", query: [], summary: "Export broadcast groups and saved messages" },
     "broadcasts.groups.change" => { method: "POST", path: "/broadcasts/groups/{id}/members/change", query: [], summary: "Add partners to a group or remove some" },
     "broadcasts.groups.list" => { method: "GET", path: "/broadcasts/groups", query: [], summary: "List broadcast groups" },
     "broadcasts.groups.members" => { method: "PUT", path: "/broadcasts/groups/{id}/members", query: [], summary: "Set a group's partners" },
+    "broadcasts.groups.patch" => { method: "PATCH", path: "/broadcasts/groups/{id}", query: [], summary: "Change some fields of a broadcast group" },
     "broadcasts.groups.remove" => { method: "DELETE", path: "/broadcasts/groups/{id}", query: [], summary: "Delete a broadcast group" },
     "broadcasts.groups.save" => { method: "POST", path: "/broadcasts/groups", query: [], summary: "Create or update a broadcast group" },
     "broadcasts.import" => { method: "POST", path: "/broadcasts/import", query: [], summary: "Import broadcast groups and saved messages from JSON" },
@@ -64,9 +206,12 @@ module Indrava
     "broadcasts.messages.restore" => { method: "POST", path: "/broadcasts/messages/{id}/restore", query: [], summary: "Restore an earlier version of a saved message" },
     "broadcasts.messages.save" => { method: "POST", path: "/broadcasts/messages", query: [], summary: "Create or update a saved broadcast message" },
     "broadcasts.messages.versions" => { method: "GET", path: "/broadcasts/messages/{id}/versions", query: [], summary: "List a saved message's versions" },
+    "broadcasts.partners.bulk" => { method: "POST", path: "/broadcasts/partners/bulk", query: [], summary: "Change the same fields on many broadcast partners" },
+    "broadcasts.partners.check" => { method: "POST", path: "/broadcasts/partners/check", query: [], summary: "Check partner webhooks without posting" },
     "broadcasts.partners.export" => { method: "GET", path: "/broadcasts/partners/export", query: ["format", "groupId"], summary: "Export broadcast partners" },
     "broadcasts.partners.import" => { method: "POST", path: "/broadcasts/partners/import", query: [], summary: "Import broadcast partners from CSV or JSON" },
     "broadcasts.partners.list" => { method: "GET", path: "/broadcasts/partners", query: [], summary: "List broadcast partners" },
+    "broadcasts.partners.patch" => { method: "PATCH", path: "/broadcasts/partners/{id}", query: [], summary: "Change some fields of a broadcast partner" },
     "broadcasts.partners.remove" => { method: "DELETE", path: "/broadcasts/partners/{id}", query: [], summary: "Delete a broadcast partner" },
     "broadcasts.partners.save" => { method: "POST", path: "/broadcasts/partners", query: [], summary: "Create or update a broadcast partner" },
     "broadcasts.partners.test" => { method: "POST", path: "/broadcasts/partners/{id}/test", query: [], summary: "Send a test message to one partner" },
@@ -74,6 +219,7 @@ module Indrava
     "broadcasts.posts.editAll" => { method: "POST", path: "/broadcasts/posts/{postId}/edit-all", query: [], summary: "Edit the message in every partner's server" },
     "broadcasts.posts.retryFailed" => { method: "POST", path: "/broadcasts/posts/{postId}/retry-failed", query: [], summary: "Resend to the partners that failed" },
     "broadcasts.preview" => { method: "POST", path: "/broadcasts/preview", query: [], summary: "Preview a broadcast for one partner" },
+    "broadcasts.sendTest" => { method: "POST", path: "/broadcasts/send-test", query: [], summary: "Send a group's broadcast to its test webhook" },
     "broadcasts.sends.list" => { method: "GET", path: "/broadcasts/sends", query: ["postId", "partnerId", "status", "limit"], summary: "List what each partner received" },
     "broadcasts.settings.get" => { method: "GET", path: "/broadcasts/settings", query: [], summary: "Broadcast settings" },
     "broadcasts.settings.save" => { method: "PUT", path: "/broadcasts/settings", query: [], summary: "Change broadcast settings" },
@@ -82,25 +228,49 @@ module Indrava
     "broadcasts.webhooks.remove" => { method: "DELETE", path: "/broadcasts/webhooks/{id}", query: [], summary: "Delete an extra broadcast webhook" },
     "broadcasts.webhooks.test" => { method: "POST", path: "/broadcasts/webhooks/{id}/test", query: [], summary: "Send a test message to one extra webhook" },
     "broadcasts.webhooks.update" => { method: "PATCH", path: "/broadcasts/webhooks/{id}", query: [], summary: "Change an extra broadcast webhook" },
+    "bulk.createRow" => { method: "POST", path: "/posts/bulk/row", query: [], summary: "Import one row" },
     "bulk.export" => { method: "GET", path: "/posts/export/plan", query: ["format", "timezone", "status", "from", "to", "channelIds", "clientId", "tagId"], summary: "Export the plan as a CSV" },
     "bulk.import" => { method: "POST", path: "/posts/import", query: [], summary: "Import many posts from a CSV or a list of rows" },
+    "bulk.links" => { method: "POST", path: "/posts/bulk/links", query: [], summary: "Read the title and description of many addresses" },
+    "bulk.pinterest" => { method: "POST", path: "/posts/bulk/pinterest", query: [], summary: "Send one pin to many boards" },
     "bulk.template" => { method: "GET", path: "/posts/import/template", query: ["format"], summary: "Download the CSV template for bulk import" },
+    "bulk.validate" => { method: "POST", path: "/posts/bulk/validate", query: [], summary: "Check import rows without creating anything" },
+    "campaigns.attach" => { method: "POST", path: "/posts/campaigns/{campaignId}/posts", query: [], summary: "Add posts to a campaign" },
+    "campaigns.detach" => { method: "POST", path: "/posts/campaigns/{campaignId}/posts/remove", query: [], summary: "Take posts out of a campaign" },
+    "campaigns.forPosts" => { method: "GET", path: "/posts/campaigns/by-post", query: ["postIds"], summary: "Campaigns of some posts" },
+    "campaigns.get" => { method: "GET", path: "/posts/campaigns/{id}", query: [], summary: "Get a campaign with its numbers" },
+    "campaigns.insights" => { method: "POST", path: "/posts/campaigns/{id}/insights", query: [], summary: "Write a campaign's summary with AI" },
+    "campaigns.list" => { method: "GET", path: "/posts/campaigns", query: [], summary: "List campaigns" },
+    "campaigns.remove" => { method: "DELETE", path: "/posts/campaigns/{id}", query: [], summary: "Delete a campaign" },
+    "campaigns.save" => { method: "POST", path: "/posts/campaigns", query: [], summary: "Create or update a campaign" },
+    "campaigns.share" => { method: "POST", path: "/posts/campaigns/{id}/share", query: [], summary: "Make a public link to a campaign" },
+    "campaigns.unshare" => { method: "DELETE", path: "/posts/campaigns/{id}/share", query: [], summary: "Withdraw a campaign's public link" },
+    "channelMove.move" => { method: "POST", path: "/channels/move", query: [], summary: "Move channels, with their logins and history, to another workspace you manage" },
+    "channelMove.options" => { method: "POST", path: "/channels/move/options", query: [], summary: "The workspaces these channels can move to, and the channels that go with them" },
+    "channelMove.workspace" => { method: "POST", path: "/channels/move/workspace", query: [], summary: "Create a workspace you administer, to move channels into" },
     "channelSets.list" => { method: "GET", path: "/sets", query: [], summary: "List channel sets" },
     "channelSets.remove" => { method: "DELETE", path: "/sets/{id}", query: [], summary: "Delete a channel set" },
     "channelSets.save" => { method: "POST", path: "/sets", query: [], summary: "Create or update a channel set" },
     "channels.connect" => { method: "POST", path: "/channels/connect", query: [], summary: "Connect a channel with credential fields" },
     "channels.disable" => { method: "POST", path: "/channels/{id}/disable", query: [], summary: "Pause a channel" },
     "channels.enable" => { method: "POST", path: "/channels/{id}/enable", query: [], summary: "Resume a paused channel" },
-    "channels.fieldOptions" => { method: "GET", path: "/channels/{channelId}/options", query: ["field", "query", "settings"], summary: "List the choices of a live settings field" },
+    "channels.fieldOptions" => { method: "GET", path: "/channels/{channelId}/options", query: ["field", "query", "settings"], summary: "List the choices of the live settings fields" },
+    "channels.fieldOptionsQuery" => { method: "POST", path: "/channels/{channelId}/options", query: [], summary: "List the choices of a live settings field, the form's values in the body" },
     "channels.get" => { method: "GET", path: "/channels/{id}", query: [], summary: "Get one channel with its platform's rules" },
     "channels.impact" => { method: "GET", path: "/channels/{id}/impact", query: [], summary: "What removing or pausing a channel touches" },
-    "channels.list" => { method: "GET", path: "/channels", query: ["clientId"], summary: "List connected channels" },
+    "channels.list" => { method: "GET", path: "/channels", query: ["clientId", "provider", "status"], summary: "List connected channels" },
     "channels.providers" => { method: "GET", path: "/channels/providers", query: [], summary: "List the platforms Indrava can post to" },
     "channels.remove" => { method: "DELETE", path: "/channels/{id}", query: [], summary: "Remove a channel" },
-    "channels.rename" => { method: "PATCH", path: "/channels/{id}", query: [], summary: "Give a channel a display name of your own" },
+    "channels.rename" => { method: "PATCH", path: "/channels/{id}", query: [], summary: "Rename a channel or set the post settings its posts start with" },
     "channels.setPreferences" => { method: "PUT", path: "/channels/{id}/preferences", query: [], summary: "Save a channel's own preferences" },
+    "channels.setPrivate" => { method: "PUT", path: "/channels/{id}/private", query: [], summary: "Make a channel private to the caller, or release it" },
     "channels.updateCredentials" => { method: "PUT", path: "/channels/{id}/credentials", query: [], summary: "Replace the credentials of a channel that connects with fields" },
+    "clients.assign" => { method: "POST", path: "/clients/assign", query: [], summary: "Move channels and posts to a client, or to none with `clientId: null`" },
     "clients.list" => { method: "GET", path: "/clients", query: [], summary: "List clients" },
+    "clients.members.list" => { method: "GET", path: "/clients/members", query: [], summary: "List members limited to some clients" },
+    "clients.members.set" => { method: "PUT", path: "/clients/members/{userId}", query: [], summary: "Limit a member to some clients" },
+    "clients.remove" => { method: "DELETE", path: "/clients/{id}", query: [], summary: "Delete a client; its channels and posts stay, without a client" },
+    "clients.save" => { method: "POST", path: "/clients", query: [], summary: "Create a client, or rename one with `id`" },
     "comments.add" => { method: "POST", path: "/posts/{postId}/comments", query: [], summary: "Comment on a post, or on a passage of it, or suggest an edit" },
     "comments.edit" => { method: "PATCH", path: "/posts/comments/{id}", query: [], summary: "Edit your own comment" },
     "comments.list" => { method: "GET", path: "/posts/{postId}/comments", query: [], summary: "List a post's comments" },
@@ -109,17 +279,75 @@ module Indrava
     "comments.resolve" => { method: "POST", path: "/posts/comments/{id}/resolve", query: [], summary: "Settle or reopen a comment thread" },
     "comments.suggestion" => { method: "POST", path: "/posts/comments/{id}/suggestion", query: [], summary: "Accept or reject a suggested edit" },
     "competitors.add" => { method: "POST", path: "/competitors", query: [], summary: "Follow a public account as a competitor" },
+    "competitors.detail" => { method: "GET", path: "/competitors/{id}", query: [], summary: "One competitor in detail" },
     "competitors.list" => { method: "GET", path: "/competitors", query: [], summary: "List the followed competitors with their numbers" },
+    "competitors.networks" => { method: "GET", path: "/competitors/networks", query: [], summary: "List networks whose accounts can be followed" },
+    "competitors.refresh" => { method: "POST", path: "/competitors/{id}/refresh", query: [], summary: "Read a competitor's numbers now" },
+    "competitors.remove" => { method: "DELETE", path: "/competitors/{id}", query: [], summary: "Stop following a competitor" },
+    "competitors.star" => { method: "POST", path: "/competitors/{id}/star", query: [], summary: "Star or unstar a competitor" },
+    "compose.linkCard" => { method: "GET", path: "/posts/link-card", query: ["url"], summary: "Get a public page's link card" },
+    "compose.mediaProblems" => { method: "POST", path: "/posts/media-problems", query: [], summary: "Check attached media against each channel" },
+    "compose.stagger" => { method: "POST", path: "/posts/{postId}/stagger", query: [], summary: "Spread a scheduled post over its channels" },
+    "composePrefs.channelDefaults" => { method: "GET", path: "/publishing/channel-defaults", query: [], summary: "List each channel's default post settings" },
+    "composePrefs.finishers" => { method: "GET", path: "/publishing/finishers", query: [], summary: "List saved closing posts" },
+    "composePrefs.get" => { method: "GET", path: "/publishing/compose-preferences", query: [], summary: "Get the caller's composer preferences" },
+    "composePrefs.removeFinisher" => { method: "DELETE", path: "/publishing/finishers/{id}", query: [], summary: "Delete a closing post" },
+    "composePrefs.saveChannelDefault" => { method: "PUT", path: "/publishing/channel-defaults/{channelId}", query: [], summary: "Replace a channel's default post settings" },
+    "composePrefs.saveFinisher" => { method: "POST", path: "/publishing/finishers", query: [], summary: "Create or update a closing post" },
+    "composePrefs.set" => { method: "PATCH", path: "/publishing/compose-preferences", query: [], summary: "Change the caller's composer preferences" },
+    "composePrefs.setUndo" => { method: "PUT", path: "/settings/undo-window", query: [], summary: "Set how long publish-now waits so it can be undone" },
+    "connections.client" => { method: "GET", path: "/channels/own-app/{provider}", query: [], summary: "The workspace's own app for a platform" },
     "connections.complete" => { method: "POST", path: "/channels/oauth/complete", query: [], summary: "Finish an OAuth connection after the sign-in" },
-    "connections.inviteLink.create" => { method: "POST", path: "/channels/invites", query: [], summary: "Create a one-hour link that lets someone without an account connect a channel" },
+    "connections.inviteLink.create" => { method: "POST", path: "/channels/invites", query: [], summary: "Create a link that lets someone without an account connect a channel" },
+    "connections.inviteLink.get" => { method: "GET", path: "/channels/invites/{id}", query: [], summary: "Whether a connect link was used, and the channels it connected" },
     "connections.inviteLink.list" => { method: "GET", path: "/channels/invites", query: [], summary: "List the connect links that still work" },
     "connections.inviteLink.revoke" => { method: "DELETE", path: "/channels/invites/{id}", query: [], summary: "Stop a connect link from working" },
     "connections.reconnect" => { method: "POST", path: "/channels/{channelId}/reconnect", query: [], summary: "Get a hosted link that signs a channel in again" },
+    "connections.setClient" => { method: "PUT", path: "/channels/own-app/{provider}", query: [], summary: "Use the workspace's own app for a platform" },
     "connections.start" => { method: "POST", path: "/channels/oauth/start", query: [], summary: "Get the sign-in URL that connects a channel on an OAuth platform" },
     "connections.status" => { method: "GET", path: "/channels/{channelId}/status", query: [], summary: "Live state of a channel's connection" },
+    "contacts.addNote" => { method: "POST", path: "/inbox/contacts/{id}/notes", query: [], summary: "Add a note to a contact" },
+    "contacts.exportCsv" => { method: "GET", path: "/inbox/contacts/csv", query: ["q", "vip", "warm", "listId"], summary: "Contacts as CSV" },
+    "contacts.get" => { method: "GET", path: "/inbox/contacts/{id}", query: [], summary: "One contact's profile" },
+    "contacts.list" => { method: "GET", path: "/inbox/contacts", query: ["q", "vip", "warm", "listId", "limit", "offset"], summary: "List contacts" },
+    "contacts.lists.create" => { method: "POST", path: "/inbox/contact-lists", query: [], summary: "Create a contact list" },
+    "contacts.lists.list" => { method: "GET", path: "/inbox/contact-lists", query: [], summary: "List contact lists" },
+    "contacts.lists.members" => { method: "POST", path: "/inbox/contact-lists/{id}/members", query: [], summary: "Add contacts to a hand-made list, or take them off" },
+    "contacts.lists.rebuild" => { method: "POST", path: "/inbox/contact-lists/{id}/rebuild", query: [], summary: "Refill a list that fills itself" },
+    "contacts.lists.remove" => { method: "DELETE", path: "/inbox/contact-lists/{id}", query: [], summary: "Delete a contact list" },
+    "contacts.merge" => { method: "POST", path: "/inbox/contacts/{id}/merge", query: [], summary: "Merge another contact into this one" },
+    "contacts.total" => { method: "GET", path: "/inbox/contacts/total", query: [], summary: "How many contacts there are" },
+    "contacts.update" => { method: "PATCH", path: "/inbox/contacts/{id}", query: [], summary: "Change a contact" },
+    "designs.carousel" => { method: "POST", path: "/designs/carousel", query: [], summary: "Write carousels with AI and lay them out" },
+    "designs.fill" => { method: "POST", path: "/designs/templates/{templateId}/fill", query: [], summary: "Fill a template with the brand kit and inputs" },
+    "designs.fromLink" => { method: "POST", path: "/designs/from-link", query: [], summary: "Read a web page as card material" },
+    "designs.fromPost" => { method: "POST", path: "/designs/from-post", query: [], summary: "Read a post on X, Bluesky or Mastodon as card material" },
+    "designs.get" => { method: "GET", path: "/designs/{id}", query: [], summary: "Get one design with its document" },
+    "designs.list" => { method: "GET", path: "/designs", query: [], summary: "List designs" },
+    "designs.missingMedia" => { method: "GET", path: "/designs/missing-media", query: ["ids"], summary: "Which of these media files no longer exist" },
+    "designs.remove" => { method: "DELETE", path: "/designs/{id}", query: [], summary: "Delete a design" },
     "designs.render" => { method: "POST", path: "/designs/render", query: [], summary: "Render a template into library images" },
     "designs.renderStatus" => { method: "GET", path: "/designs/render/{id}", query: [], summary: "Get the state of a render" },
+    "designs.save" => { method: "POST", path: "/designs", query: [], summary: "Create or update a design" },
     "designs.templates.list" => { method: "GET", path: "/designs/templates", query: [], summary: "List design templates" },
+    "designs.templates.remove" => { method: "DELETE", path: "/designs/templates/{id}", query: [], summary: "Delete a workspace template" },
+    "designs.templates.save" => { method: "POST", path: "/designs/templates", query: [], summary: "Save a page of a design as a workspace template" },
+    "destinations.create" => { method: "POST", path: "/settings/destinations", query: [], summary: "Add a chat destination" },
+    "destinations.kinds" => { method: "GET", path: "/settings/destinations/kinds", query: [], summary: "List the kinds of news a destination can take" },
+    "destinations.list" => { method: "GET", path: "/settings/destinations", query: [], summary: "List chat destinations for notifications" },
+    "destinations.remove" => { method: "DELETE", path: "/settings/destinations/{id}", query: [], summary: "Delete a chat destination" },
+    "destinations.test" => { method: "POST", path: "/settings/destinations/test", query: [], summary: "Send a test message to a chat destination" },
+    "destinations.update" => { method: "PATCH", path: "/settings/destinations/{id}", query: [], summary: "Rename a chat destination, change its kinds or switch it" },
+    "developers.info" => { method: "GET", path: "/settings/developers", query: [], summary: "API facts: base URL, scopes and app events" },
+    "drips.approve" => { method: "POST", path: "/publishing/drips/runs/{id}/approve", query: [], summary: "Schedule a drip run's posts" },
+    "drips.discard" => { method: "POST", path: "/publishing/drips/runs/{id}/discard", query: [], summary: "Discard a drip run" },
+    "drips.editRun" => { method: "PUT", path: "/publishing/drips/runs/{id}", query: [], summary: "Edit a drip run in review" },
+    "drips.removeTemplate" => { method: "DELETE", path: "/publishing/drips/templates/{id}", query: [], summary: "Delete a drip template" },
+    "drips.runs" => { method: "GET", path: "/publishing/drips/runs", query: [], summary: "List drip runs" },
+    "drips.saveTemplate" => { method: "POST", path: "/publishing/drips/templates", query: [], summary: "Create or update a drip template" },
+    "drips.shape" => { method: "POST", path: "/publishing/drips/shape", query: [], summary: "Preview the dates a drip template gives" },
+    "drips.start" => { method: "POST", path: "/publishing/drips/runs", query: [], summary: "Start a drip from a page" },
+    "drips.templates" => { method: "GET", path: "/publishing/drips/templates", query: [], summary: "List drip templates" },
     "embed.tenants.addMember" => { method: "POST", path: "/embed/tenants/{externalId}/members", query: [], summary: "Add a member to a tenant workspace" },
     "embed.tenants.branding" => { method: "GET", path: "/embed/tenants/{externalId}/branding", query: [], summary: "Get a tenant workspace's branding and connect-page options" },
     "embed.tenants.channels" => { method: "GET", path: "/embed/tenants/{externalId}/channels", query: [], summary: "List a tenant workspace's channels" },
@@ -136,50 +364,172 @@ module Indrava
     "embed.tenants.setBranding" => { method: "PUT", path: "/embed/tenants/{externalId}/branding", query: [], summary: "Set a tenant workspace's branding and connect-page options" },
     "embed.tenants.setMemberRole" => { method: "PATCH", path: "/embed/tenants/{externalId}/members/{userId}", query: [], summary: "Change a member's role in a tenant workspace" },
     "embed.tenants.setPlan" => { method: "PUT", path: "/embed/tenants/{externalId}/plan", query: [], summary: "Choose the plan of one tenant workspace" },
+    "evergreen.fills" => { method: "GET", path: "/publishing/evergreen/fills", query: [], summary: "List which channels fill empty slots from the pool" },
+    "evergreen.list" => { method: "GET", path: "/publishing/evergreen", query: [], summary: "List the evergreen pool" },
+    "evergreen.mark" => { method: "PUT", path: "/publishing/evergreen/{postId}", query: [], summary: "Mark a post evergreen" },
+    "evergreen.propose" => { method: "GET", path: "/publishing/evergreen/proposal", query: ["at", "channelId"], summary: "Suggest the evergreen post for a slot" },
+    "evergreen.recycle" => { method: "POST", path: "/publishing/evergreen/{postId}/recycle", query: [], summary: "Schedule a fresh copy of an evergreen post" },
+    "evergreen.setFill" => { method: "PUT", path: "/publishing/evergreen/fills/{channelId}", query: [], summary: "Turn evergreen slot filling on or off for a channel" },
+    "evergreen.unmark" => { method: "DELETE", path: "/publishing/evergreen/{postId}", query: [], summary: "Take a post out of the evergreen pool" },
+    "evergreen.upcoming" => { method: "GET", path: "/publishing/upcoming", query: ["from", "to"], summary: "What will probably go out between two dates" },
+    "evergreen.update" => { method: "PATCH", path: "/publishing/evergreen/{postId}", query: [], summary: "Change one evergreen post's limits" },
     "feeds.articles" => { method: "GET", path: "/feeds/{id}/articles", query: ["search", "posted", "limit", "offset"], summary: "List the articles a feed has listed" },
+    "feeds.backlog" => { method: "POST", path: "/feeds/{id}/backlog", query: [], summary: "Post a feed's newest items now" },
+    "feeds.discover" => { method: "GET", path: "/feeds/discover", query: ["url"], summary: "Find the feeds a site announces" },
+    "feeds.importOpml" => { method: "POST", path: "/feeds/opml", query: [], summary: "Create feeds from an OPML file" },
     "feeds.list" => { method: "GET", path: "/feeds", query: [], summary: "List feeds" },
     "feeds.preview" => { method: "GET", path: "/feeds/preview", query: ["url", "template"], summary: "Read the newest items of a feed address without saving anything" },
     "feeds.remove" => { method: "DELETE", path: "/feeds/{id}", query: [], summary: "Delete a feed" },
+    "feeds.removeArticles" => { method: "POST", path: "/feeds/{id}/articles/remove", query: [], summary: "Forget articles a feed listed" },
     "feeds.save" => { method: "POST", path: "/feeds", query: [], summary: "Create or update a feed that turns new items into posts" },
+    "feeds.scheduleArticles" => { method: "POST", path: "/feeds/{id}/articles/schedule", query: [], summary: "Turn picked articles into posts or list items" },
     "feeds.sync" => { method: "POST", path: "/feeds/{id}/sync", query: [], summary: "Read a feed now" },
+    "flags.get" => { method: "GET", path: "/me/flags", query: [], summary: "Get the feature flags on for this workspace" },
+    "ga.disconnect" => { method: "DELETE", path: "/settings/google-analytics", query: [], summary: "Disconnect Google Analytics" },
+    "ga.properties" => { method: "GET", path: "/settings/google-analytics/properties", query: [], summary: "List the Google Analytics properties the connected account can read" },
+    "ga.select" => { method: "PUT", path: "/settings/google-analytics/property", query: [], summary: "Pick the Google Analytics property reports read" },
+    "ga.status" => { method: "GET", path: "/analytics/google-analytics", query: [], summary: "Whether Google Analytics is connected, and to which property" },
+    "handoff.channels" => { method: "GET", path: "/channels/reminders", query: [], summary: "List Reminder channels and who is asked to post" },
+    "handoff.setRecipients" => { method: "PUT", path: "/channels/reminders/{channelId}", query: [], summary: "Set who is asked to post for a Reminder channel" },
+    "handoff.status" => { method: "GET", path: "/posts/{postId}/reminders", query: [], summary: "Where a post's Reminder hand-offs stand" },
+    "home.team" => { method: "GET", path: "/members/count", query: [], summary: "Count the workspace's members and open invitations" },
     "ideas.create" => { method: "POST", path: "/ideas", query: [], summary: "Save an idea" },
+    "ideas.groupRemove" => { method: "DELETE", path: "/ideas/groups/{id}", query: [], summary: "Delete an idea group" },
+    "ideas.groupSave" => { method: "POST", path: "/ideas/groups", query: [], summary: "Create or rename an idea group" },
+    "ideas.groups" => { method: "GET", path: "/ideas/groups", query: [], summary: "List idea groups" },
     "ideas.list" => { method: "GET", path: "/ideas", query: ["groupId", "search", "used", "tag", "cursor", "limit"], summary: "List the ideas library" },
+    "ideas.remove" => { method: "DELETE", path: "/ideas/{id}", query: [], summary: "Delete an idea" },
+    "ideas.update" => { method: "PATCH", path: "/ideas/{id}", query: [], summary: "Change an idea" },
+    "ideas.use" => { method: "POST", path: "/ideas/{id}/use", query: [], summary: "Mark an idea used or unused" },
     "inbox.answer" => { method: "PUT", path: "/inbox/{id}/answer", query: [], summary: "Edit or delete (text null) our answer to a review" },
     "inbox.assign" => { method: "POST", path: "/inbox/assign", query: [], summary: "Hand conversations to a member, or to nobody" },
+    "inbox.assignMany" => { method: "POST", path: "/inbox/assign/batch", query: [], summary: "Assign many conversations" },
+    "inbox.channels" => { method: "GET", path: "/inbox/channels", query: [], summary: "The channels the inbox reads" },
+    "inbox.idsUnderPost" => { method: "GET", path: "/inbox/posts/{postId}/ids", query: ["state"], summary: "Ids of the conversations under one of our posts" },
     "inbox.labelMany" => { method: "POST", path: "/inbox/labels/apply", query: [], summary: "Put a label on conversations, or take it off" },
     "inbox.labels.list" => { method: "GET", path: "/inbox/labels", query: [], summary: "List the inbox labels, with how many conversations each holds" },
+    "inbox.labels.remove" => { method: "DELETE", path: "/inbox/labels/{id}", query: [], summary: "Delete a label" },
+    "inbox.labels.save" => { method: "POST", path: "/inbox/labels", query: [], summary: "Create a label, or with `id` change one" },
+    "inbox.labels.volume" => { method: "GET", path: "/inbox/labels/volume", query: ["since"], summary: "Conversations labelled since a date, per label" },
     "inbox.list" => { method: "GET", path: "/inbox", query: ["state", "channelId", "clientId", "postId", "assignee", "q", "match", "filters", "sort", "cursor", "limit"], summary: "List inbox conversations, latest activity first" },
     "inbox.moderate" => { method: "POST", path: "/inbox/moderate", query: [], summary: "Hide, unhide, delete, like or block the author of comments, at the platform" },
+    "inbox.notes.add" => { method: "POST", path: "/inbox/{conversationId}/notes", query: [], summary: "Add an internal note to a conversation" },
+    "inbox.notes.remove" => { method: "DELETE", path: "/inbox/notes/{id}", query: [], summary: "Delete an internal note" },
+    "inbox.posts" => { method: "GET", path: "/inbox/posts", query: ["onlyWithComments", "channelId", "limit"], summary: "Our published posts that have conversations" },
     "inbox.reply" => { method: "POST", path: "/inbox/{id}/reply", query: [], summary: "Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review" },
     "inbox.reviews" => { method: "GET", path: "/inbox/reviews", query: ["rating", "answered", "cursor", "limit"], summary: "List reviews, newest first" },
+    "inbox.saveMany" => { method: "POST", path: "/inbox/bookmarks", query: [], summary: "Bookmark or unbookmark conversations" },
+    "inbox.savedReplies.fill" => { method: "GET", path: "/inbox/saved-replies/{id}/fill", query: ["conversationId", "agent"], summary: "A saved reply filled for a conversation" },
     "inbox.savedReplies.list" => { method: "GET", path: "/inbox/saved-replies", query: ["q", "collection", "tag", "clientId"], summary: "List the workspace's saved replies" },
+    "inbox.savedReplies.remove" => { method: "DELETE", path: "/inbox/saved-replies/{id}", query: [], summary: "Delete a saved reply" },
+    "inbox.savedReplies.save" => { method: "POST", path: "/inbox/saved-replies", query: [], summary: "Create a saved reply, or with `id` change one" },
+    "inbox.setCase" => { method: "PATCH", path: "/inbox/{id}/case", query: [], summary: "Open or change a conversation's case" },
+    "inbox.setRead" => { method: "POST", path: "/inbox/read", query: [], summary: "Mark conversations read or unread" },
     "inbox.setState" => { method: "POST", path: "/inbox/state", query: [], summary: "Mark conversations done, reopen them, or snooze them until a time" },
+    "inbox.setStateMany" => { method: "POST", path: "/inbox/state/batch", query: [], summary: "Mark many conversations done, open or snoozed" },
+    "inbox.suggest" => { method: "POST", path: "/inbox/{id}/draft", query: [], summary: "Draft a reply to a conversation with AI" },
     "inbox.thread" => { method: "GET", path: "/inbox/{id}", query: [], summary: "One conversation with its messages" },
+    "inboxIntel.autoLog" => { method: "GET", path: "/inbox/auto-log", query: ["limit"], summary: "What the AI answered or handed over on its own" },
+    "inboxIntel.briefing" => { method: "GET", path: "/inbox/briefing", query: ["clientId"], summary: "The inbox's last day in numbers" },
+    "inboxIntel.editDraft" => { method: "POST", path: "/inbox/{id}/draft/edit", query: [], summary: "Rework a typed reply with AI" },
+    "inboxIntel.hours.list" => { method: "GET", path: "/settings/inbox/hours", query: [], summary: "Business hours, per channel" },
+    "inboxIntel.hours.remove" => { method: "DELETE", path: "/settings/inbox/hours/{channelId}", query: [], summary: "Remove a channel's business hours" },
+    "inboxIntel.hours.save" => { method: "PUT", path: "/settings/inbox/hours/{channelId}", query: [], summary: "Set a channel's business hours" },
+    "inboxIntel.insights" => { method: "GET", path: "/inbox/{id}/insights", query: [], summary: "What is known about a conversation" },
+    "inboxIntel.routing.list" => { method: "GET", path: "/settings/inbox/routing", query: [], summary: "Inbox routing rules, in order" },
+    "inboxIntel.routing.save" => { method: "PUT", path: "/settings/inbox/routing", query: [], summary: "Replace the inbox routing rules" },
+    "inboxIntel.setSignal" => { method: "PATCH", path: "/inbox/{id}/messages/{messageId}/signal", query: [], summary: "Correct the reading of a message" },
+    "inboxIntel.settings.get" => { method: "GET", path: "/settings/inbox", query: [], summary: "The inbox's settings" },
+    "inboxIntel.settings.save" => { method: "PUT", path: "/settings/inbox", query: [], summary: "Change the inbox's settings" },
     "inboxIntel.stats" => { method: "GET", path: "/analytics/inbox", query: ["from", "to", "channelId", "clientId", "timezone"], summary: "Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score" },
+    "inboxIntel.statsCsv" => { method: "GET", path: "/inbox/stats/csv", query: ["from", "to", "channelId", "clientId", "timezone"], summary: "Inbox numbers as CSV" },
+    "inboxIntel.suggest" => { method: "POST", path: "/inbox/{id}/suggest", query: [], summary: "Suggest a reply in the workspace's voice, from its knowledge base" },
+    "inboxIntel.summary" => { method: "POST", path: "/inbox/{id}/summary", query: [], summary: "Summarise a long conversation" },
+    "inboxIntel.teams.list" => { method: "GET", path: "/settings/inbox/teams", query: [], summary: "Inbox teams and their members" },
+    "inboxIntel.teams.remove" => { method: "DELETE", path: "/settings/inbox/teams/{id}", query: [], summary: "Delete an inbox team" },
+    "inboxIntel.teams.save" => { method: "POST", path: "/settings/inbox/teams", query: [], summary: "Create a team, or with `id` change one" },
+    "inboxIntel.themes" => { method: "POST", path: "/inbox/themes", query: [], summary: "Group a period's comments into topics" },
+    "inboxIntel.translate" => { method: "POST", path: "/inbox/{id}/messages/{messageId}/translate", query: [], summary: "Translate one incoming message" },
     "info.me" => { method: "GET", path: "/me", query: [], summary: "Who this key or token is: workspace, scopes, plan and timezone" },
     "info.postAnalytics" => { method: "GET", path: "/analytics/posts/{id}", query: [], summary: "The latest numbers of one post, per channel" },
+    "knowledge.addFaq" => { method: "POST", path: "/settings/knowledge/faqs", query: [], summary: "Add a question and answer" },
+    "knowledge.addFile" => { method: "POST", path: "/settings/knowledge/files", query: [], summary: "Add a TXT, MD or DOCX file" },
+    "knowledge.addRule" => { method: "POST", path: "/settings/knowledge/rules", query: [], summary: "Add a guidance or escalation rule" },
+    "knowledge.addSite" => { method: "POST", path: "/settings/knowledge/sites", query: [], summary: "Add a web page, read now and every week" },
+    "knowledge.ask" => { method: "GET", path: "/settings/knowledge/ask", query: ["clientId", "question"], summary: "Try the knowledge base on a question" },
+    "knowledge.get" => { method: "GET", path: "/settings/knowledge/{id}", query: [], summary: "Get one knowledge entry with its text" },
+    "knowledge.list" => { method: "GET", path: "/settings/knowledge", query: [], summary: "List the AI knowledge base" },
+    "knowledge.refresh" => { method: "POST", path: "/settings/knowledge/{id}/refresh", query: [], summary: "Read a website entry again" },
+    "knowledge.remove" => { method: "DELETE", path: "/settings/knowledge/{id}", query: [], summary: "Delete a knowledge entry" },
+    "knowledge.update" => { method: "PATCH", path: "/settings/knowledge/{id}", query: [], summary: "Rewrite a question or rule" },
     "limits.channel" => { method: "GET", path: "/channels/{id}/limits", query: [], summary: "What a channel's platform allows and how much is used" },
+    "links.addDomain" => { method: "POST", path: "/links/domains", query: [], summary: "Claim a custom short-link domain" },
+    "links.connectShortener" => { method: "POST", path: "/links/shorteners", query: [], summary: "Connect a shortener account" },
     "links.create" => { method: "POST", path: "/links", query: [], summary: "Create a short link that is not tied to a post" },
     "links.list" => { method: "GET", path: "/links", query: ["postId", "limit", "offset"], summary: "List short links with their clicks, newest first" },
     "links.remove" => { method: "DELETE", path: "/links/{id}", query: [], summary: "Delete a short link" },
+    "links.removeDomain" => { method: "DELETE", path: "/links/domains/{host}", query: [], summary: "Remove a custom short-link domain or its claim" },
+    "links.removeShortener" => { method: "DELETE", path: "/links/shorteners/{id}", query: [], summary: "Disconnect a shortener" },
+    "links.setChannelShortener" => { method: "PUT", path: "/links/channels/{channelId}/shortener", query: [], summary: "Choose the shortener one channel's links go through" },
+    "links.setChannelUtm" => { method: "PUT", path: "/links/channels/{channelId}/utm", query: [], summary: "Set or clear one channel's UTM template" },
+    "links.settings" => { method: "GET", path: "/links/settings", query: [], summary: "Link settings: shortening, UTM templates, shorteners and custom domains" },
+    "links.shortenerDomains" => { method: "POST", path: "/links/shorteners/domains", query: [], summary: "List the branded domains a shortener token can use" },
+    "links.shorteners" => { method: "GET", path: "/links/shorteners", query: [], summary: "List connected shorteners (Bitly, Rebrandly, Dub, Short.io)" },
     "links.stats" => { method: "GET", path: "/links/stats", query: ["id", "from", "to"], summary: "Clicks per day and referrer, for one link or all of them" },
+    "links.updateSettings" => { method: "PATCH", path: "/links/settings", query: [], summary: "Change the workspace's link settings" },
+    "links.verifyDomain" => { method: "POST", path: "/links/domains/{host}/verify", query: [], summary: "Verify a claimed domain by its DNS records" },
+    "listening.actHit" => { method: "POST", path: "/listening/hits/{id}/act", query: [], summary: "Reply to, like or repost a hit" },
+    "listening.actPost" => { method: "POST", path: "/listening/feed/{id}/act", query: [], summary: "Reply to, like, repost or skip a watched post" },
+    "listening.addAccount" => { method: "POST", path: "/listening/lists/{listId}/accounts", query: [], summary: "Add an account to a watch list" },
+    "listening.draftHit" => { method: "POST", path: "/listening/hits/{id}/draft", query: [], summary: "Draft a reply to a hit" },
+    "listening.draftPost" => { method: "POST", path: "/listening/feed/{id}/draft", query: [], summary: "Draft a reply to a watched post" },
+    "listening.feed" => { method: "GET", path: "/listening/feed", query: [], summary: "The engagement feed" },
+    "listening.hitToInbox" => { method: "POST", path: "/listening/hits/{id}/inbox", query: [], summary: "Move a hit to the inbox" },
+    "listening.hits" => { method: "GET", path: "/listening/hits", query: ["queryId", "state", "sentiment", "before", "limit"], summary: "List listening hits" },
+    "listening.lists" => { method: "GET", path: "/listening/lists", query: [], summary: "List watch lists" },
+    "listening.networks" => { method: "GET", path: "/listening/networks", query: [], summary: "List the networks listening can search" },
+    "listening.queries" => { method: "GET", path: "/listening/queries", query: [], summary: "List saved listening searches" },
+    "listening.refreshFeed" => { method: "POST", path: "/listening/feed/refresh", query: [], summary: "Refresh the engagement feed" },
+    "listening.removeAccount" => { method: "DELETE", path: "/listening/accounts/{id}", query: [], summary: "Remove an account from its watch list" },
+    "listening.removeList" => { method: "DELETE", path: "/listening/lists/{id}", query: [], summary: "Delete a watch list" },
+    "listening.removeQuery" => { method: "DELETE", path: "/listening/queries/{id}", query: [], summary: "Delete a saved search" },
+    "listening.runQuery" => { method: "POST", path: "/listening/queries/{id}/run", query: [], summary: "Run a saved search now" },
+    "listening.saveList" => { method: "POST", path: "/listening/lists", query: [], summary: "Create or update a watch list" },
+    "listening.saveQuery" => { method: "POST", path: "/listening/queries", query: [], summary: "Create or update a saved listening search" },
+    "listening.setAccount" => { method: "PATCH", path: "/listening/accounts/{id}", query: [], summary: "Mark a watched account as key" },
+    "listening.setHitState" => { method: "POST", path: "/listening/hits/state", query: [], summary: "Set the state of hits" },
+    "listening.volume" => { method: "GET", path: "/listening/volume", query: ["queryId", "days"], summary: "Mention volume per day" },
+    "lists.addItems" => { method: "POST", path: "/publishing/lists/{id}/items", query: [], summary: "Add posts to a content list" },
+    "lists.exportCsv" => { method: "GET", path: "/publishing/lists/{id}/export", query: [], summary: "Export a content list as CSV" },
+    "lists.items" => { method: "GET", path: "/publishing/lists/{id}/items", query: [], summary: "List a content list's items" },
+    "lists.list" => { method: "GET", path: "/publishing/lists", query: [], summary: "List content lists" },
+    "lists.remove" => { method: "DELETE", path: "/publishing/lists/{id}", query: [], summary: "Delete a content list and its items" },
+    "lists.removeItem" => { method: "DELETE", path: "/publishing/lists/items/{itemId}", query: [], summary: "Delete one item of a content list" },
+    "lists.reorder" => { method: "PUT", path: "/publishing/lists/{id}/order", query: [], summary: "Reorder a content list" },
+    "lists.save" => { method: "POST", path: "/publishing/lists", query: [], summary: "Create or update a content list" },
+    "lists.updateItem" => { method: "PATCH", path: "/publishing/lists/items/{itemId}", query: [], summary: "Change one item of a content list" },
     "lookup.profile" => { method: "GET", path: "/lookup/profile", query: ["network", "handle", "clientId"], summary: "Look up the public profile of any account" },
     "media.get" => { method: "GET", path: "/media/{id}", query: [], summary: "Get one file of the media library" },
     "media.importUrl" => { method: "POST", path: "/media/import", query: [], summary: "Add a file to the media library from a public URL" },
     "media.list" => { method: "GET", path: "/media", query: ["search", "kind", "cursor", "limit", "folderId", "labelId", "starred", "used", "clientId", "submitted"], summary: "List the media library" },
     "media.remove" => { method: "DELETE", path: "/media/{id}", query: [], summary: "Delete a file" },
     "media.update" => { method: "PATCH", path: "/media/{id}", query: [], summary: "Rename a file or set its alt text" },
+    "media.usage" => { method: "GET", path: "/media/storage", query: [], summary: "Storage used and allowed" },
+    "mediaJobs.active" => { method: "GET", path: "/media/processing", query: [], summary: "Files with work under way or failed" },
     "mediaJobs.adjust" => { method: "POST", path: "/media/{id}/adjust", query: [], summary: "Convert a file to fit a platform's media limits" },
     "mediaJobs.clip" => { method: "POST", path: "/media/{id}/clips", query: [], summary: "Cut short clips out of a video" },
     "mediaJobs.clips" => { method: "GET", path: "/media/{id}/clips", query: [], summary: "List the clip jobs of a video" },
     "mediaJobs.clipsFromUrl" => { method: "POST", path: "/media/clips-from-url", query: [], summary: "Import a video file from a link and cut clips from it" },
     "mediaJobs.editVideo" => { method: "POST", path: "/media/edit", query: [], summary: "Edit videos into a new video" },
     "mediaJobs.job" => { method: "GET", path: "/media/jobs/{id}", query: [], summary: "Get an editing job" },
+    "mediaJobs.jobs" => { method: "GET", path: "/media/jobs", query: [], summary: "List the newest editing jobs" },
     "mediaJobs.setThumbnail" => { method: "POST", path: "/media/{id}/thumbnail", query: [], summary: "Choose a video's preview picture" },
     "mediaJobs.slideshow" => { method: "POST", path: "/media/slideshow", query: [], summary: "Make a video of several pictures" },
     "mediaJobs.status" => { method: "GET", path: "/media/{id}/status", query: [], summary: "Get the processing state of a file" },
     "mediaOrganise.files.move" => { method: "POST", path: "/media/move", query: [], summary: "Move files into a folder" },
+    "mediaOrganise.files.setMeta" => { method: "PATCH", path: "/media/{id}/meta", query: [], summary: "Star a file, or set its note, caption, credit, source or expiry" },
     "mediaOrganise.files.usedBy" => { method: "GET", path: "/media/{id}/usage", query: [], summary: "List what uses a media file" },
+    "mediaOrganise.folders.clone" => { method: "POST", path: "/media/folders/{id}/clone", query: [], summary: "Copy a folder to another client" },
     "mediaOrganise.folders.create" => { method: "POST", path: "/media/folders", query: [], summary: "Create a media folder" },
     "mediaOrganise.folders.list" => { method: "GET", path: "/media/folders", query: [], summary: "List the media library's folders" },
     "mediaOrganise.folders.remove" => { method: "DELETE", path: "/media/folders/{id}", query: [], summary: "Delete a media folder" },
@@ -188,14 +538,34 @@ module Indrava
     "mediaOrganise.labels.list" => { method: "GET", path: "/media/labels", query: [], summary: "List the media library's labels" },
     "mediaOrganise.labels.remove" => { method: "DELETE", path: "/media/labels/{id}", query: [], summary: "Delete a media label" },
     "mediaOrganise.labels.save" => { method: "POST", path: "/media/labels", query: [], summary: "Create or update a media label" },
+    "mediaSubmit.create" => { method: "POST", path: "/media/submit-links", query: [], summary: "Make an upload link for contributors" },
+    "mediaSubmit.list" => { method: "GET", path: "/media/submit-links", query: [], summary: "List upload links for contributors" },
+    "mediaSubmit.revoke" => { method: "DELETE", path: "/media/submit-links/{id}", query: [], summary: "Switch off an upload link" },
+    "members.handles" => { method: "GET", path: "/members/handles", query: ["ids"], summary: "Short handles for members without a name" },
     "members.list" => { method: "GET", path: "/members", query: [], summary: "List the workspace's members" },
     "mentions.search" => { method: "GET", path: "/channels/{channelId}/mentions", query: ["query"], summary: "Search accounts to mention from a channel" },
     "notifications.clear" => { method: "POST", path: "/notifications/clear", query: [], summary: "Clear every notification" },
     "notifications.feed" => { method: "GET", path: "/notifications", query: ["limit", "before", "category", "severity", "read", "from", "to"], summary: "List notifications" },
+    "notifications.get" => { method: "GET", path: "/notifications/alerts", query: [], summary: "Get the caller's email alerts" },
     "notifications.markRead" => { method: "POST", path: "/notifications/read", query: [], summary: "Mark every notification as read" },
+    "notifications.matrix" => { method: "GET", path: "/notifications/matrix", query: [], summary: "Get the caller's notification matrix" },
+    "notifications.setAlert" => { method: "PUT", path: "/notifications/alerts/{kind}", query: [], summary: "Switch one email alert for the caller" },
+    "notifications.setRoute" => { method: "PUT", path: "/notifications/matrix/{kind}", query: [], summary: "Set one row of the caller's notification matrix" },
+    "notifications.unread" => { method: "GET", path: "/notifications/unread", query: [], summary: "Count the caller's unread notifications" },
     "pause.get" => { method: "GET", path: "/publishing/pause", query: [], summary: "Where publishing is paused" },
     "pause.pause" => { method: "POST", path: "/publishing/pause", query: [], summary: "Pause all publishing for the workspace or one client" },
     "pause.resume" => { method: "POST", path: "/publishing/resume", query: [], summary: "Resume publishing, and say what happens to posts whose time passed" },
+    "planning.calendarAdd" => { method: "POST", path: "/publishing/calendars", query: [], summary: "Subscribe to an external calendar (iCal)" },
+    "planning.calendarRefresh" => { method: "POST", path: "/publishing/calendars/{id}/refresh", query: [], summary: "Fetch a calendar again now" },
+    "planning.calendarRemove" => { method: "DELETE", path: "/publishing/calendars/{id}", query: [], summary: "Unsubscribe from a calendar" },
+    "planning.calendarUpdate" => { method: "PATCH", path: "/publishing/calendars/{id}", query: [], summary: "Rename, recolour or hide a calendar" },
+    "planning.calendars" => { method: "GET", path: "/publishing/calendars", query: [], summary: "List subscribed external calendars" },
+    "planning.events" => { method: "GET", path: "/publishing/calendar", query: ["from", "to", "zone"], summary: "Calendar events besides posts" },
+    "planning.holidays" => { method: "GET", path: "/publishing/holidays", query: [], summary: "Holiday countries shown on the calendar" },
+    "planning.holidaysSet" => { method: "PUT", path: "/publishing/holidays", query: [], summary: "Choose holiday countries" },
+    "planning.mediaUsed" => { method: "GET", path: "/media/used", query: ["ids"], summary: "Which media files posts already use" },
+    "planning.noteRemove" => { method: "DELETE", path: "/publishing/notes/{id}", query: [], summary: "Delete a calendar note" },
+    "planning.noteSave" => { method: "POST", path: "/publishing/notes", query: [], summary: "Create or update a calendar note" },
     "postHistory.activity" => { method: "GET", path: "/posts/{postId}/activity", query: [], summary: "List what happened to a post" },
     "postHistory.trash.list" => { method: "GET", path: "/posts/trash", query: [], summary: "List the deleted posts still in the trash" },
     "postHistory.trash.purge" => { method: "DELETE", path: "/posts/trash/{id}", query: [], summary: "Delete a post from the trash for good" },
@@ -204,23 +574,34 @@ module Indrava
     "postHistory.versions.restore" => { method: "POST", path: "/posts/{postId}/versions/{id}/restore", query: [], summary: "Restore an earlier version of a post" },
     "postNotes.get" => { method: "GET", path: "/posts/{id}/notes", query: [], summary: "Get a post's title, private notes and UTM values" },
     "postNotes.save" => { method: "PUT", path: "/posts/{id}/notes", query: [], summary: "Set a post's title, private notes and UTM values" },
+    "postRepost.repost" => { method: "POST", path: "/posts/{id}/targets/{targetId}/repost", query: [], summary: "Post a published Instagram reel again with a new cover" },
     "postRules.get" => { method: "GET", path: "/posts/rules", query: [], summary: "Get the workspace's post rules and custom fields" },
+    "postRules.removeField" => { method: "DELETE", path: "/settings/post-fields/{id}", query: [], summary: "Delete a custom post field" },
+    "postRules.save" => { method: "PUT", path: "/settings/post-rules", query: [], summary: "Set the workspace's post rules" },
+    "postRules.saveField" => { method: "POST", path: "/settings/post-fields", query: [], summary: "Create or update a custom post field" },
     "postRules.setValues" => { method: "PUT", path: "/posts/{postId}/fields", query: [], summary: "Set the custom fields of a post" },
     "postStats.get" => { method: "GET", path: "/analytics/posts/{postId}/history", query: ["days"], summary: "One post's numbers over time" },
     "postTags.add" => { method: "POST", path: "/tags/{tagId}/posts", query: [], summary: "Add a tag to many posts, whatever their status" },
+    "postTags.remove" => { method: "POST", path: "/tags/{tagId}/posts/remove", query: [], summary: "Take a tag off many posts, whatever their status" },
+    "posts.attempts" => { method: "GET", path: "/posts/{id}/targets/{targetId}/attempts", query: [], summary: "The publish attempts of one channel of a post" },
     "posts.bulk" => { method: "POST", path: "/posts/bulk", query: [], summary: "Create or update up to 100 posts in one call" },
     "posts.copy" => { method: "POST", path: "/posts/{id}/copy", query: [], summary: "Copy a post to other clients as drafts" },
     "posts.count" => { method: "GET", path: "/posts/count", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], summary: "Count the posts a list filter matches" },
     "posts.export" => { method: "GET", path: "/posts/export", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], summary: "Export the posts a list filter matches as CSV" },
-    "posts.get" => { method: "GET", path: "/posts/{id}", query: [], summary: "Get one post" },
-    "posts.list" => { method: "GET", path: "/posts", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit"], summary: "List posts" },
+    "posts.get" => { method: "GET", path: "/posts/{id}", query: ["include"], summary: "Get one post" },
+    "posts.list" => { method: "GET", path: "/posts", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit", "include"], summary: "List posts" },
     "posts.patch" => { method: "PATCH", path: "/posts/{id}", query: [], summary: "Change a post's time, status, settings or attachments" },
+    "posts.preview" => { method: "GET", path: "/posts/{id}/preview", query: [], summary: "How each channel will show a post" },
     "posts.remove" => { method: "DELETE", path: "/posts/{id}", query: [], summary: "Move a post to the trash, or remove it from some of its channels" },
     "posts.reschedule" => { method: "POST", path: "/posts/{id}/reschedule", query: [], summary: "Move a draft, scheduled or waiting post to another time" },
     "posts.retry" => { method: "POST", path: "/posts/{id}/retry", query: [], summary: "Retry the failed channels of a post" },
     "posts.save" => { method: "POST", path: "/posts", query: [], summary: "Create or update a post" },
     "posts.setRemote" => { method: "PUT", path: "/posts/{id}/remote", query: [], summary: "Record the link of a published post the platform returned none for" },
     "posts.validate" => { method: "POST", path: "/posts/validate", query: [], summary: "Check a post against each channel's rules without saving it" },
+    "preferences.get" => { method: "GET", path: "/notifications/preferences", query: [], summary: "Get the caller's own display and quiet-hour choices" },
+    "preferences.set" => { method: "PUT", path: "/notifications/preferences/display", query: [], summary: "Set the caller's own timezone and clock" },
+    "preferences.setLanguage" => { method: "PUT", path: "/notifications/preferences/language", query: [], summary: "Set the caller's interface language" },
+    "preferences.setNotify" => { method: "PUT", path: "/notifications/preferences/quiet-hours", query: [], summary: "Set the caller's quiet hours and mail switch" },
     "queue.bestTimes" => { method: "GET", path: "/slots/best-times", query: ["channelId", "goal", "days", "perDay"], summary: "Best times to post on a channel" },
     "queue.categories" => { method: "GET", path: "/slots/categories", query: [], summary: "Categories (tags) used by posting times, with their pause state" },
     "queue.duplicate" => { method: "POST", path: "/slots/{channelId}/duplicate", query: [], summary: "Copy a posting time to other weekdays" },
@@ -232,18 +613,38 @@ module Indrava
     "queue.setZone" => { method: "PUT", path: "/slots/{channelId}/timezone", query: [], summary: "Set the timezone a channel's posting times are read in" },
     "queue.shuffle" => { method: "POST", path: "/slots/{channelId}/shuffle", query: [], summary: "Shuffle a channel's queued posts across their existing times" },
     "queue.status" => { method: "GET", path: "/slots/queue", query: ["channelIds"], summary: "Queue status: goals, streaks and queue length per channel" },
+    "queue.zones" => { method: "GET", path: "/slots/zones", query: [], summary: "Time zones of the channels' queues" },
     "recurring.create" => { method: "POST", path: "/posts/series", query: [], summary: "Start a recurring series" },
     "recurring.list" => { method: "GET", path: "/posts/series", query: [], summary: "List recurring series" },
+    "recurring.next" => { method: "GET", path: "/posts/series/next", query: ["count"], summary: "Preview the next occurrences of each series" },
     "recurring.remove" => { method: "DELETE", path: "/posts/series/{id}", query: [], summary: "Skip the next occurrence, end a series, or delete it" },
     "recurring.update" => { method: "PUT", path: "/posts/series/{id}", query: [], summary: "Change a series' rule and content" },
+    "reports.blocksOf" => { method: "GET", path: "/reports/{id}/blocks", query: [], summary: "Get a report's layout as blocks" },
+    "reports.fileMake" => { method: "POST", path: "/reports/runs/{runId}/files", query: [], summary: "Make a PPTX or XLSX of a run" },
+    "reports.fileRemove" => { method: "DELETE", path: "/reports/files/{id}", query: [], summary: "Delete a generated report file" },
+    "reports.files" => { method: "GET", path: "/reports/files", query: ["reportId"], summary: "List generated report files" },
+    "reports.fromPrompt" => { method: "POST", path: "/reports/layout-from-prompt", query: [], summary: "Draft a report layout from a sentence" },
     "reports.generate" => { method: "POST", path: "/reports/{id}/generate", query: [], summary: "Generate a report now" },
     "reports.list" => { method: "GET", path: "/reports", query: [], summary: "List client reports" },
+    "reports.remove" => { method: "DELETE", path: "/reports/{id}", query: [], summary: "Delete a report" },
+    "reports.revoke" => { method: "DELETE", path: "/reports/runs/{runId}/share", query: [], summary: "Withdraw a run's public link" },
     "reports.runs" => { method: "GET", path: "/reports/runs", query: ["reportId"], summary: "List generated reports, newest first" },
+    "reports.save" => { method: "POST", path: "/reports", query: [], summary: "Create or update a report" },
+    "reports.share" => { method: "POST", path: "/reports/runs/{runId}/share", query: [], summary: "Make a public link to a run" },
+    "reports.summarise" => { method: "POST", path: "/reports/{id}/summary", query: [], summary: "Draft the takeaways of a report" },
+    "reports.templateRemove" => { method: "DELETE", path: "/reports/templates/{id}", query: [], summary: "Delete a saved template" },
+    "reports.templateSave" => { method: "POST", path: "/reports/templates", query: [], summary: "Save a layout as a template" },
+    "reports.templates" => { method: "GET", path: "/reports/templates", query: [], summary: "List report templates" },
+    "reports.testSend" => { method: "POST", path: "/reports/{id}/test-send", query: [], summary: "Mail the report to yourself" },
+    "research.headline" => { method: "POST", path: "/ai/research/headline", query: [], summary: "Check how a headline shows in search results" },
+    "research.topic" => { method: "POST", path: "/ai/research/topic", query: [], summary: "Research a topic's keywords, questions and hashtags" },
     "reviewLinks.create" => { method: "POST", path: "/posts/review-links", query: [], summary: "Create a share link for a post, or for a client's posts awaiting approval" },
     "reviewLinks.list" => { method: "GET", path: "/posts/review-links", query: [], summary: "List share links, newest first" },
     "reviewLinks.revoke" => { method: "DELETE", path: "/posts/review-links/{id}", query: [], summary: "Revoke a share link" },
     "setTemplates.list" => { method: "GET", path: "/sets/templates", query: [], summary: "List the content each channel set starts a new post with" },
     "setTemplates.save" => { method: "POST", path: "/sets/templates", query: [], summary: "Store or replace the starting content of a channel set" },
+    "settings.get" => { method: "GET", path: "/settings", query: [], summary: "Get the workspace's scheduling settings" },
+    "settings.update" => { method: "PATCH", path: "/settings", query: [], summary: "Change the workspace's scheduling settings" },
     "signatures.list" => { method: "GET", path: "/signatures", query: [], summary: "List signatures" },
     "signatures.remove" => { method: "DELETE", path: "/signatures/{id}", query: [], summary: "Delete a signature" },
     "signatures.save" => { method: "POST", path: "/signatures", query: [], summary: "Create or update a signature" },
@@ -254,6 +655,9 @@ module Indrava
     "snippets.list" => { method: "GET", path: "/signatures/snippets", query: ["kind"], summary: "List snippets" },
     "snippets.remove" => { method: "DELETE", path: "/signatures/snippets/{id}", query: [], summary: "Delete a snippet" },
     "snippets.save" => { method: "POST", path: "/signatures/snippets", query: [], summary: "Create or update a snippet" },
+    "stock.attach" => { method: "POST", path: "/media/stock", query: [], summary: "Import a stock result into the library" },
+    "stock.search" => { method: "GET", path: "/media/stock", query: ["source", "query", "kind", "page"], summary: "Search stock media" },
+    "stock.sources" => { method: "GET", path: "/media/stock/sources", query: [], summary: "List stock media sources" },
     "tags.list" => { method: "GET", path: "/tags", query: [], summary: "List tags" },
     "tags.remove" => { method: "DELETE", path: "/tags/{id}", query: [], summary: "Delete a tag" },
     "tags.save" => { method: "POST", path: "/tags", query: [], summary: "Create or update a tag" },
@@ -262,9 +666,19 @@ module Indrava
     "tasks.forPost" => { method: "GET", path: "/posts/{postId}/tasks", query: [], summary: "List the tasks on a post" },
     "tasks.remove" => { method: "DELETE", path: "/posts/tasks/{id}", query: [], summary: "Delete a task" },
     "tasks.update" => { method: "PATCH", path: "/posts/tasks/{id}", query: [], summary: "Change a task, or mark it done" },
+    "tasks.waiting" => { method: "GET", path: "/posts/waiting", query: [], summary: "What is waiting for the caller" },
+    "ugc.find" => { method: "GET", path: "/media/ugc", query: ["mode", "query", "clientId"], summary: "Find public Instagram posts to reuse" },
+    "ugc.save" => { method: "POST", path: "/media/ugc", query: [], summary: "Save a public post's media to the library" },
+    "usage.credits" => { method: "GET", path: "/usage/credits", query: [], summary: "The workspace's X credits balance and what one X post costs" },
     "usage.get" => { method: "GET", path: "/usage", query: [], summary: "The workspace's plan and what it has used of each limit" },
+    "views.list" => { method: "GET", path: "/posts/views", query: ["kind"], summary: "List saved views" },
+    "views.remove" => { method: "DELETE", path: "/posts/views/{id}", query: [], summary: "Delete a saved view" },
+    "views.save" => { method: "POST", path: "/posts/views", query: [], summary: "Create or update a saved view" },
     "watermarks.apply" => { method: "POST", path: "/media/{id}/watermark", query: [], summary: "Make a watermarked copy of a picture or video" },
+    "watermarks.assign" => { method: "PUT", path: "/settings/watermarks/channels/{channelId}", query: [], summary: "Set which watermark a channel stamps automatically" },
     "watermarks.list" => { method: "GET", path: "/media/watermarks", query: [], summary: "List the saved watermarks" },
+    "watermarks.remove" => { method: "DELETE", path: "/settings/watermarks/{id}", query: [], summary: "Delete a watermark" },
+    "watermarks.save" => { method: "POST", path: "/settings/watermarks", query: [], summary: "Create or update a watermark" },
     "webhooks.create" => { method: "POST", path: "/webhooks", query: [], summary: "Add a webhook endpoint" },
     "webhooks.deliveries" => { method: "GET", path: "/webhooks/{id}/deliveries", query: ["status", "limit", "cursor"], summary: "The delivery log of a webhook endpoint" },
     "webhooks.get" => { method: "GET", path: "/webhooks/{id}", query: [], summary: "Get one webhook endpoint" },
@@ -274,10 +688,231 @@ module Indrava
     "webhooks.rotateSecret" => { method: "POST", path: "/webhooks/{id}/rotate-secret", query: [], summary: "Make a new signing secret" },
     "webhooks.test" => { method: "POST", path: "/webhooks/{id}/test", query: [], summary: "Send a test event to a webhook endpoint" },
     "webhooks.update" => { method: "PATCH", path: "/webhooks/{id}", query: [], summary: "Change a webhook endpoint" },
+    "workspaceDeletion.get" => { method: "GET", path: "/settings/deletion", query: [], summary: "Whether the workspace is scheduled for deletion" },
+    "xCredits.status" => { method: "GET", path: "/usage/credits/entries", query: [], summary: "X credits: balance, prices and the latest entries" },
   }.freeze
 
   # One method per API operation. The including class supplies `call(operation, input, request_headers:, **fields)`.
   module Operations
+    # Give a member a role and the own-posts-only switch
+    #
+    # Operation `access.assign` (`PUT /settings/access/members/{userId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `userId` (required)
+    # - `roleId` (required)
+    # - `ownPostsOnly` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def access_assign(input = nil, request_headers: {}, **fields)
+      call("access.assign", input, request_headers: request_headers, **fields)
+    end
+
+    # Who can use one channel
+    #
+    # Operation `access.forChannel` (`GET /channels/{id}/access`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def access_for_channel(input = nil, request_headers: {}, **fields)
+      call("access.forChannel", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the workspace's access overlay
+    #
+    # Operation `access.overview` (`GET /settings/access`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def access_overview(input = nil, request_headers: {}, **fields)
+      call("access.overview", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a custom role
+    #
+    # Operation `access.removeRole` (`DELETE /settings/access/roles/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def access_remove_role(input = nil, request_headers: {}, **fields)
+      call("access.removeRole", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a custom role
+    #
+    # Operation `access.saveRole` (`POST /settings/access/roles`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `rights` (required)
+    # - `channelCap` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def access_save_role(input = nil, request_headers: {}, **fields)
+      call("access.saveRole", input, request_headers: request_headers, **fields)
+    end
+
+    # Set one member's level on one channel
+    #
+    # Operation `access.setChannel` (`PUT /settings/access/members/{userId}/channels/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `userId` (required)
+    # - `channelId` (required)
+    # - `level` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def access_set_channel(input = nil, request_headers: {}, **fields)
+      call("access.setChannel", input, request_headers: request_headers, **fields)
+    end
+
+    # Add advocates by email
+    #
+    # Operation `advocacy.advocateAdd` (`POST /advocacy/advocates`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `csv` (required)
+    # - `invite`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_add(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateAdd", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a workspace member as an advocate
+    #
+    # Operation `advocacy.advocateAddMember` (`POST /advocacy/advocates/member`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `userId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_add_member(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateAddMember", input, request_headers: request_headers, **fields)
+    end
+
+    # Mail an advocate their link again
+    #
+    # Operation `advocacy.advocateInvite` (`POST /advocacy/advocates/{id}/invite`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_invite(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateInvite", input, request_headers: request_headers, **fields)
+    end
+
+    # Get an advocate's personal link
+    #
+    # Operation `advocacy.advocateLink` (`POST /advocacy/advocates/{id}/link`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_link(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateLink", input, request_headers: request_headers, **fields)
+    end
+
+    # Remove an advocate
+    #
+    # Operation `advocacy.advocateRemove` (`DELETE /advocacy/advocates/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_remove(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # One advocate's advocacy figures
+    #
+    # Operation `advocacy.advocateReport` (`GET /advocacy/advocates/{advocateId}/report`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `advocateId` (required)
+    # - `programId` (required)
+    # - `from`
+    # - `to`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_report(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateReport", input, request_headers: request_headers, **fields)
+    end
+
+    # Withdraw an advocate's links
+    #
+    # Operation `advocacy.advocateRevoke` (`POST /advocacy/advocates/{id}/revoke`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_revoke(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateRevoke", input, request_headers: request_headers, **fields)
+    end
+
+    # Change an advocate
+    #
+    # Operation `advocacy.advocateUpdate` (`PATCH /advocacy/advocates/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `name`
+    # - `segments`
+    # - `active`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocate_update(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocateUpdate", input, request_headers: request_headers, **fields)
+    end
+
+    # List a programme's advocates
+    #
+    # Operation `advocacy.advocates` (`GET /advocacy/advocates`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_advocates(input = nil, request_headers: {}, **fields)
+      call("advocacy.advocates", input, request_headers: request_headers, **fields)
+    end
+
+    # Read the programme's feed now
+    #
+    # Operation `advocacy.feedRun` (`POST /advocacy/programs/{programId}/feed/run`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_feed_run(input = nil, request_headers: {}, **fields)
+      call("advocacy.feedRun", input, request_headers: request_headers, **fields)
+    end
+
+    # Make a draft story from a post
+    #
+    # Operation `advocacy.fromPost` (`POST /advocacy/stories/from-post`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `postId` (required)
+    # - `topicId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_from_post(input = nil, request_headers: {}, **fields)
+      call("advocacy.fromPost", input, request_headers: request_headers, **fields)
+    end
+
     # Advocacy leaderboard: points, shares and clicks per advocate
     #
     # Operation `advocacy.leaderboard` (`GET /advocacy/leaderboard`).
@@ -292,6 +927,96 @@ module Indrava
       call("advocacy.leaderboard", input, request_headers: request_headers, **fields)
     end
 
+    # Delete an advocacy programme
+    #
+    # Operation `advocacy.programRemove` (`DELETE /advocacy/programs/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_program_remove(input = nil, request_headers: {}, **fields)
+      call("advocacy.programRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update an advocacy programme
+    #
+    # Operation `advocacy.programSave` (`POST /advocacy/programs`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `description`
+    # - `clientId`
+    # - `segments`
+    # - `pointsPerShare`
+    # - `pointsPerClick`
+    # - `valuePerClickCents`
+    # - `currency`
+    # - `digestEnabled`
+    # - `notifyOnPublish`
+    # - `feedUrl`
+    # - `feedTopicId`
+    # - `active`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_program_save(input = nil, request_headers: {}, **fields)
+      call("advocacy.programSave", input, request_headers: request_headers, **fields)
+    end
+
+    # List advocacy programmes
+    #
+    # Operation `advocacy.programs` (`GET /advocacy/programs`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_programs(input = nil, request_headers: {}, **fields)
+      call("advocacy.programs", input, request_headers: request_headers, **fields)
+    end
+
+    # Advocacy report of a programme
+    #
+    # Operation `advocacy.report` (`GET /advocacy/report`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `from`
+    # - `to`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_report(input = nil, request_headers: {}, **fields)
+      call("advocacy.report", input, request_headers: request_headers, **fields)
+    end
+
+    # Advocacy report as CSV
+    #
+    # Operation `advocacy.reportCsv` (`GET /advocacy/report/csv`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `from`
+    # - `to`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_report_csv(input = nil, request_headers: {}, **fields)
+      call("advocacy.reportCsv", input, request_headers: request_headers, **fields)
+    end
+
+    # Schedule a story to the caller's own channels
+    #
+    # Operation `advocacy.schedule` (`POST /advocacy/stories/{storyId}/schedule`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `storyId` (required)
+    # - `variantId`
+    # - `text`
+    # - `channelIds` (required)
+    # - `at` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_schedule(input = nil, request_headers: {}, **fields)
+      call("advocacy.schedule", input, request_headers: request_headers, **fields)
+    end
+
     # List advocacy stories
     #
     # Operation `advocacy.stories` (`GET /advocacy/stories`).
@@ -303,6 +1028,18 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def advocacy_stories(input = nil, request_headers: {}, **fields)
       call("advocacy.stories", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a story
+    #
+    # Operation `advocacy.storyRemove` (`DELETE /advocacy/stories/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_story_remove(input = nil, request_headers: {}, **fields)
+      call("advocacy.storyRemove", input, request_headers: request_headers, **fields)
     end
 
     # Create or update an advocacy story (a draft until published)
@@ -329,6 +1066,86 @@ module Indrava
       call("advocacy.storySave", input, request_headers: request_headers, **fields)
     end
 
+    # Publish, archive or reopen a story
+    #
+    # Operation `advocacy.storyStatus` (`POST /advocacy/stories/{id}/status`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `status` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_story_status(input = nil, request_headers: {}, **fields)
+      call("advocacy.storyStatus", input, request_headers: request_headers, **fields)
+    end
+
+    # Accept or decline a suggestion
+    #
+    # Operation `advocacy.suggestionDecide` (`POST /advocacy/suggestions/{id}/decision`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `decision` (required)
+    # - `intoStoryId`
+    # - `note`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_suggestion_decide(input = nil, request_headers: {}, **fields)
+      call("advocacy.suggestionDecide", input, request_headers: request_headers, **fields)
+    end
+
+    # List advocates' story suggestions
+    #
+    # Operation `advocacy.suggestions` (`GET /advocacy/suggestions`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `status`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_suggestions(input = nil, request_headers: {}, **fields)
+      call("advocacy.suggestions", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a topic
+    #
+    # Operation `advocacy.topicRemove` (`DELETE /advocacy/topics/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `programId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_topic_remove(input = nil, request_headers: {}, **fields)
+      call("advocacy.topicRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or rename a topic
+    #
+    # Operation `advocacy.topicSave` (`POST /advocacy/topics`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # - `id`
+    # - `name` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_topic_save(input = nil, request_headers: {}, **fields)
+      call("advocacy.topicSave", input, request_headers: request_headers, **fields)
+    end
+
+    # List a programme's topics
+    #
+    # Operation `advocacy.topics` (`GET /advocacy/topics`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `programId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def advocacy_topics(input = nil, request_headers: {}, **fields)
+      call("advocacy.topics", input, request_headers: request_headers, **fields)
+    end
+
     # Ask Indrava's assistant to draft or plan posts
     #
     # Operation `agent.ask` (`POST /posts/assistant`).
@@ -341,6 +1158,50 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def agent_ask(input = nil, request_headers: {}, **fields)
       call("agent.ask", input, request_headers: request_headers, **fields)
+    end
+
+    # Check a post before it is scheduled
+    #
+    # Operation `ai.check` (`POST /posts/check`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `parts` (required)
+    # - `targets` (required)
+    # - `postId`
+    # - `links`
+    # - `policy`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_check(input = nil, request_headers: {}, **fields)
+      call("ai.check", input, request_headers: request_headers, **fields)
+    end
+
+    # List where each platform takes an AI-generated declaration
+    #
+    # Operation `ai.disclosure` (`GET /ai/disclosure`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_disclosure(input = nil, request_headers: {}, **fields)
+      call("ai.disclosure", input, request_headers: request_headers, **fields)
+    end
+
+    # Write a post for each channel, in each channel's voice
+    #
+    # Operation `ai.draft` (`POST /ai/channel-drafts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `source` (required)
+    # - `channelIds` (required)
+    # - `thread`
+    # - `hashtags`
+    # - `tone`
+    # - `format`
+    # - `research`
+    # - `mediaIds`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_draft(input = nil, request_headers: {}, **fields)
+      call("ai.draft", input, request_headers: request_headers, **fields)
     end
 
     # List the image and video generators and the credits left
@@ -366,6 +1227,44 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def ai_image(input = nil, request_headers: {}, **fields)
       call("ai.image", input, request_headers: request_headers, **fields)
+    end
+
+    # Rewrite a post with a named action
+    #
+    # Operation `ai.rewrite` (`POST /ai/rewrite-action`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # - `action` (required)
+    # - `tone`
+    # - `language`
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_rewrite(input = nil, request_headers: {}, **fields)
+      call("ai.rewrite", input, request_headers: request_headers, **fields)
+    end
+
+    # Cut a long text into thread parts that fit a channel
+    #
+    # Operation `ai.split` (`POST /posts/split`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_split(input = nil, request_headers: {}, **fields)
+      call("ai.split", input, request_headers: request_headers, **fields)
+    end
+
+    # Get whether AI is available and this month's use
+    #
+    # Operation `ai.status` (`GET /ai/status`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_status(input = nil, request_headers: {}, **fields)
+      call("ai.status", input, request_headers: request_headers, **fields)
     end
 
     # Start generating a video into the media library
@@ -395,6 +1294,44 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def ai_video_status(input = nil, request_headers: {}, **fields)
       call("ai.videoStatus", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the brand voice
+    #
+    # Operation `ai.voice.get` (`GET /ai/voice`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_voice_get(input = nil, request_headers: {}, **fields)
+      call("ai.voice.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Learn the voice again from the best posts and the examples
+    #
+    # Operation `ai.voice.regenerate` (`POST /ai/voice/regenerate`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_voice_regenerate(input = nil, request_headers: {}, **fields)
+      call("ai.voice.regenerate", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the brand voice
+    #
+    # Operation `ai.voice.save` (`PUT /ai/voice`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId`
+    # - `examples` (required)
+    # - `rules` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_voice_save(input = nil, request_headers: {}, **fields)
+      call("ai.voice.save", input, request_headers: request_headers, **fields)
     end
 
     # Write alt text for pictures in the media library
@@ -514,6 +1451,394 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def ai_tools_translate(input = nil, request_headers: {}, **fields)
       call("aiTools.translate", input, request_headers: request_headers, **fields)
+    end
+
+    # Get a channel's AI queue filler
+    #
+    # Operation `aiWriting.autofill.get` (`GET /ai/autofill/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_autofill_get(input = nil, request_headers: {}, **fields)
+      call("aiWriting.autofill.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Fill a channel's next empty slot, or its week, now
+    #
+    # Operation `aiWriting.autofill.run` (`POST /ai/autofill/{channelId}/run`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `mode` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_autofill_run(input = nil, request_headers: {}, **fields)
+      call("aiWriting.autofill.run", input, request_headers: request_headers, **fields)
+    end
+
+    # Set a channel's AI queue filler
+    #
+    # Operation `aiWriting.autofill.set` (`PUT /ai/autofill/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `mode` (required)
+    # - `topics` (required)
+    # - `publishWithoutAsking` (required)
+    # - `keepAhead`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_autofill_set(input = nil, request_headers: {}, **fields)
+      call("aiWriting.autofill.set", input, request_headers: request_headers, **fields)
+    end
+
+    # Write one draft per topic for a channel
+    #
+    # Operation `aiWriting.batch` (`POST /ai/batch`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `topics` (required)
+    # - `channelId` (required)
+    # - `switches`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_batch(input = nil, request_headers: {}, **fields)
+      call("aiWriting.batch", input, request_headers: request_headers, **fields)
+    end
+
+    # List the built-in writing styles, prompt categories, prompts and commands
+    #
+    # Operation `aiWriting.catalogue` (`GET /ai/catalogue`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_catalogue(input = nil, request_headers: {}, **fields)
+      call("aiWriting.catalogue", input, request_headers: request_headers, **fields)
+    end
+
+    # Apply a free instruction to a post or a selection
+    #
+    # Operation `aiWriting.command` (`POST /ai/command`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # - `selection`
+    # - `instruction` (required)
+    # - `command`
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_command(input = nil, request_headers: {}, **fields)
+      call("aiWriting.command", input, request_headers: request_headers, **fields)
+    end
+
+    # Read the text of a document, audio or video file
+    #
+    # Operation `aiWriting.extract.file` (`POST /ai/extract/file`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `mime` (required)
+    # - `data` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_extract_file(input = nil, request_headers: {}, **fields)
+      call("aiWriting.extract.file", input, request_headers: request_headers, **fields)
+    end
+
+    # Read the text of a web page or YouTube video
+    #
+    # Operation `aiWriting.extract.url` (`POST /ai/extract/url`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_extract_url(input = nil, request_headers: {}, **fields)
+      call("aiWriting.extract.url", input, request_headers: request_headers, **fields)
+    end
+
+    # Judge a post's opening line
+    #
+    # Operation `aiWriting.hooks.check` (`POST /ai/hooks/check`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_hooks_check(input = nil, request_headers: {}, **fields)
+      call("aiWriting.hooks.check", input, request_headers: request_headers, **fields)
+    end
+
+    # Write thread ideas, opening hooks, a rewritten hook, a story version or endings
+    #
+    # Operation `aiWriting.hooks.run` (`POST /ai/hooks`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `action` (required)
+    # - `input` (required)
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_hooks_run(input = nil, request_headers: {}, **fields)
+      call("aiWriting.hooks.run", input, request_headers: request_headers, **fields)
+    end
+
+    # List standing instructions
+    #
+    # Operation `aiWriting.instructions.list` (`GET /ai/instructions`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_instructions_list(input = nil, request_headers: {}, **fields)
+      call("aiWriting.instructions.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Set a standing instruction for a command
+    #
+    # Operation `aiWriting.instructions.set` (`PUT /ai/instructions`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `command` (required)
+    # - `instruction` (required)
+    # - `shared`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_instructions_set(input = nil, request_headers: {}, **fields)
+      call("aiWriting.instructions.set", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the workspace's own AI model
+    #
+    # Operation `aiWriting.ownKey.get` (`GET /settings/ai-key`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_own_key_get(input = nil, request_headers: {}, **fields)
+      call("aiWriting.ownKey.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Stop using the workspace's own AI model
+    #
+    # Operation `aiWriting.ownKey.remove` (`DELETE /settings/ai-key`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_own_key_remove(input = nil, request_headers: {}, **fields)
+      call("aiWriting.ownKey.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Use the workspace's own AI model
+    #
+    # Operation `aiWriting.ownKey.save` (`PUT /settings/ai-key`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `key` (required)
+    # - `baseUrl` (required)
+    # - `model` (required)
+    # - `vision`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_own_key_save(input = nil, request_headers: {}, **fields)
+      call("aiWriting.ownKey.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Predict a draft's engagement on a channel
+    #
+    # Operation `aiWriting.predict` (`POST /ai/predict`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # - `channelId` (required)
+    # - `at`
+    # - `mediaIds`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_predict(input = nil, request_headers: {}, **fields)
+      call("aiWriting.predict", input, request_headers: request_headers, **fields)
+    end
+
+    # List saved prompts
+    #
+    # Operation `aiWriting.prompts.list` (`GET /ai/prompts`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_prompts_list(input = nil, request_headers: {}, **fields)
+      call("aiWriting.prompts.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a saved prompt
+    #
+    # Operation `aiWriting.prompts.remove` (`DELETE /ai/prompts/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_prompts_remove(input = nil, request_headers: {}, **fields)
+      call("aiWriting.prompts.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Save a prompt
+    #
+    # Operation `aiWriting.prompts.save` (`POST /ai/prompts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `title` (required)
+    # - `body` (required)
+    # - `category`
+    # - `shared`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_prompts_save(input = nil, request_headers: {}, **fields)
+      call("aiWriting.prompts.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Save generated texts as drafts
+    #
+    # Operation `aiWriting.saveDrafts` (`POST /ai/drafts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `items` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_save_drafts(input = nil, request_headers: {}, **fields)
+      call("aiWriting.saveDrafts", input, request_headers: request_headers, **fields)
+    end
+
+    # Rewrite a post as spintax
+    #
+    # Operation `aiWriting.spintax` (`POST /ai/spintax`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_spintax(input = nil, request_headers: {}, **fields)
+      call("aiWriting.spintax", input, request_headers: request_headers, **fields)
+    end
+
+    # Write a first batch of drafts: one per category per channel
+    #
+    # Operation `aiWriting.strategy.drafts` (`POST /ai/strategy/drafts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelIds` (required)
+    # - `categories` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_strategy_drafts(input = nil, request_headers: {}, **fields)
+      call("aiWriting.strategy.drafts", input, request_headers: request_headers, **fields)
+    end
+
+    # Propose platforms, content categories and a weekly schedule
+    #
+    # Operation `aiWriting.strategy.propose` (`POST /ai/strategy`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url`
+    # - `answers`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_strategy_propose(input = nil, request_headers: {}, **fields)
+      call("aiWriting.strategy.propose", input, request_headers: request_headers, **fields)
+    end
+
+    # Translate a post into several languages
+    #
+    # Operation `aiWriting.translate` (`POST /ai/translations`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # - `languages` (required)
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_translate(input = nil, request_headers: {}, **fields)
+      call("aiWriting.translate", input, request_headers: request_headers, **fields)
+    end
+
+    # Write 3 to 5 scored versions of a post per channel
+    #
+    # Operation `aiWriting.versions` (`POST /ai/versions`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `brief` (required)
+    # - `channelIds` (required)
+    # - `count`
+    # - `angles`
+    # - `switches`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_versions(input = nil, request_headers: {}, **fields)
+      call("aiWriting.versions", input, request_headers: request_headers, **fields)
+    end
+
+    # Record an edit to, or rejection of, an AI text
+    #
+    # Operation `aiWriting.voiceLearning.feedback` (`POST /ai/voice/feedback`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `kind` (required)
+    # - `before` (required)
+    # - `after`
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_voice_learning_feedback(input = nil, request_headers: {}, **fields)
+      call("aiWriting.voiceLearning.feedback", input, request_headers: request_headers, **fields)
+    end
+
+    # Queue learning the voice from past posts
+    #
+    # Operation `aiWriting.voiceLearning.fromPosts` (`POST /ai/voice/learn`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId`
+    # - `all`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_voice_learning_from_posts(input = nil, request_headers: {}, **fields)
+      call("aiWriting.voiceLearning.fromPosts", input, request_headers: request_headers, **fields)
+    end
+
+    # Learn the voice from past posts now
+    #
+    # Operation `aiWriting.voiceLearning.fromPostsNow` (`POST /ai/voice/learn-now`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_voice_learning_from_posts_now(input = nil, request_headers: {}, **fields)
+      call("aiWriting.voiceLearning.fromPostsNow", input, request_headers: request_headers, **fields)
+    end
+
+    # Learn voice, audience and products from a web page
+    #
+    # Operation `aiWriting.voiceLearning.fromWebsite` (`POST /ai/voice/learn-website`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ai_writing_voice_learning_from_website(input = nil, request_headers: {}, **fields)
+      call("aiWriting.voiceLearning.fromWebsite", input, request_headers: request_headers, **fields)
+    end
+
+    # Every post of a period, made in Indrava or found on the platform
+    #
+    # Operation `analytics.allPosts` (`GET /analytics/all-posts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # - `timezone`
+    # - `channelIds`
+    # - `source`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_all_posts(input = nil, request_headers: {}, **fields)
+      call("analytics.allPosts", input, request_headers: request_headers, **fields)
     end
 
     # A channel's audience by age, gender, country, city and language
@@ -637,6 +1962,52 @@ module Indrava
       call("analytics.overview", input, request_headers: request_headers, **fields)
     end
 
+    # List the platforms that report numbers
+    #
+    # Operation `analytics.platforms` (`GET /analytics/platforms`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_platforms(input = nil, request_headers: {}, **fields)
+      call("analytics.platforms", input, request_headers: request_headers, **fields)
+    end
+
+    # Latest totals of each post published in the last 90 days
+    #
+    # Operation `analytics.postTotals` (`GET /analytics/post-totals`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_post_totals(input = nil, request_headers: {}, **fields)
+      call("analytics.postTotals", input, request_headers: request_headers, **fields)
+    end
+
+    # The latest numbers of many posts, per channel
+    #
+    # Operation `analytics.postsLatest` (`GET /analytics/posts/latest`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_posts_latest(input = nil, request_headers: {}, **fields)
+      call("analytics.postsLatest", input, request_headers: request_headers, **fields)
+    end
+
+    # Everything a client report needs for one period
+    #
+    # Operation `analytics.report` (`GET /analytics/report`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # - `timezone`
+    # - `channelIds`
+    # - `source`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_report(input = nil, request_headers: {}, **fields)
+      call("analytics.report", input, request_headers: request_headers, **fields)
+    end
+
     # Read posts made outside Indrava and the audience split now
     #
     # Operation `analytics.syncExternal` (`POST /analytics/sync-external`).
@@ -644,6 +2015,15 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def analytics_sync_external(input = nil, request_headers: {}, **fields)
       call("analytics.syncExternal", input, request_headers: request_headers, **fields)
+    end
+
+    # When the numbers were last read and when the next reads run
+    #
+    # Operation `analytics.syncStatus` (`GET /analytics/sync-status`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_sync_status(input = nil, request_headers: {}, **fields)
+      call("analytics.syncStatus", input, request_headers: request_headers, **fields)
     end
 
     # Performance per tag in a period
@@ -677,6 +2057,115 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def analytics_top_posts(input = nil, request_headers: {}, **fields)
       call("analytics.topPosts", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a note to the charts on one day
+    #
+    # Operation `analyticsPrefs.addAnnotation` (`POST /analytics/annotations`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `day` (required)
+    # - `note` (required)
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_add_annotation(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.addAnnotation", input, request_headers: request_headers, **fields)
+    end
+
+    # Chart notes of a period
+    #
+    # Operation `analyticsPrefs.annotations` (`GET /analytics/annotations`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_annotations(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.annotations", input, request_headers: request_headers, **fields)
+    end
+
+    # List the workspace's metric goals
+    #
+    # Operation `analyticsPrefs.goals` (`GET /analytics/goals`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_goals(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.goals", input, request_headers: request_headers, **fields)
+    end
+
+    # The analytics tiles and columns the caller chose
+    #
+    # Operation `analyticsPrefs.metricSet` (`GET /analytics/metric-set`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_metric_set(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.metricSet", input, request_headers: request_headers, **fields)
+    end
+
+    # Score one channel's week again now
+    #
+    # Operation `analyticsPrefs.refreshTakeaway` (`POST /analytics/takeaways/{channelId}/refresh`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_refresh_takeaway(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.refreshTakeaway", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a chart note
+    #
+    # Operation `analyticsPrefs.removeAnnotation` (`DELETE /analytics/annotations/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_remove_annotation(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.removeAnnotation", input, request_headers: request_headers, **fields)
+    end
+
+    # Remove the goal of one metric
+    #
+    # Operation `analyticsPrefs.removeGoal` (`DELETE /settings/analytics-goals/{metric}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `metric` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_remove_goal(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.removeGoal", input, request_headers: request_headers, **fields)
+    end
+
+    # Choose the analytics tiles and columns to show
+    #
+    # Operation `analyticsPrefs.saveMetricSet` (`PUT /analytics/metric-set`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `tiles` (required)
+    # - `columns` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_save_metric_set(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.saveMetricSet", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the goal of one metric
+    #
+    # Operation `analyticsPrefs.setGoal` (`PUT /settings/analytics-goals`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `metric` (required)
+    # - `days` (required)
+    # - `target` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def analytics_prefs_set_goal(input = nil, request_headers: {}, **fields)
+      call("analyticsPrefs.setGoal", input, request_headers: request_headers, **fields)
     end
 
     # The weekly score and suggestions of each channel
@@ -732,6 +2221,20 @@ module Indrava
       call("approvals.list", input, request_headers: request_headers, **fields)
     end
 
+    # Record an approval given outside Indrava
+    #
+    # Operation `approvals.recordElsewhere` (`POST /settings/approvals/record`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `note` (required)
+    # - `by`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def approvals_record_elsewhere(input = nil, request_headers: {}, **fields)
+      call("approvals.recordElsewhere", input, request_headers: request_headers, **fields)
+    end
+
     # Submit up to 100 drafts for approval in one call
     #
     # Operation `approvals.requestMany` (`POST /posts/submissions`).
@@ -744,6 +2247,36 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def approvals_request_many(input = nil, request_headers: {}, **fields)
       call("approvals.requestMany", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the approval workflow of the workspace or one client
+    #
+    # Operation `approvals.settings.get` (`GET /settings/approvals`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def approvals_settings_get(input = nil, request_headers: {}, **fields)
+      call("approvals.settings.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the approval workflow of the workspace or one client
+    #
+    # Operation `approvals.settings.set` (`PUT /settings/approvals`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `mode` (required)
+    # - `approverIds`
+    # - `rescheduleNeedsApproval`
+    # - `policy`
+    # - `graceHours`
+    # - `editLock`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def approvals_settings_set(input = nil, request_headers: {}, **fields)
+      call("approvals.settings.set", input, request_headers: request_headers, **fields)
     end
 
     # Submit a draft: for approval, or straight to the calendar when none is needed
@@ -773,6 +2306,77 @@ module Indrava
       call("approvals.withdraw", input, request_headers: request_headers, **fields)
     end
 
+    # List named approval workflows
+    #
+    # Operation `approvals.workflows.list` (`GET /settings/approvals/workflows`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def approvals_workflows_list(input = nil, request_headers: {}, **fields)
+      call("approvals.workflows.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a named approval workflow
+    #
+    # Operation `approvals.workflows.remove` (`DELETE /settings/approvals/workflows/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def approvals_workflows_remove(input = nil, request_headers: {}, **fields)
+      call("approvals.workflows.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or replace a named approval workflow
+    #
+    # Operation `approvals.workflows.save` (`POST /settings/approvals/workflows`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `clientId`
+    # - `name` (required)
+    # - `isDefault`
+    # - `policy`
+    # - `graceHours`
+    # - `steps` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def approvals_workflows_save(input = nil, request_headers: {}, **fields)
+      call("approvals.workflows.save", input, request_headers: request_headers, **fields)
+    end
+
+    # List the actions the audit trail records
+    #
+    # Operation `audit.actions` (`GET /settings/audit/actions`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def audit_actions(input = nil, request_headers: {}, **fields)
+      call("audit.actions", input, request_headers: request_headers, **fields)
+    end
+
+    # List the workspace's audit trail
+    #
+    # Operation `audit.list` (`GET /settings/audit`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `actorId`
+    # - `action`
+    # - `cursor`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def audit_list(input = nil, request_headers: {}, **fields)
+      call("audit.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Platforms comment rules work on
+    #
+    # Operation `automations.commentProviders` (`GET /automations/comment-providers`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_comment_providers(input = nil, request_headers: {}, **fields)
+      call("automations.commentProviders", input, request_headers: request_headers, **fields)
+    end
+
     # People who gave an address in an automation flow
     #
     # Operation `automations.contacts` (`GET /automations/contacts`).
@@ -785,6 +2389,28 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def automations_contacts(input = nil, request_headers: {}, **fields)
       call("automations.contacts", input, request_headers: request_headers, **fields)
+    end
+
+    # Flow contacts as CSV
+    #
+    # Operation `automations.contactsCsv` (`GET /automations/contacts/csv`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `q`
+    # - `ruleId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_contacts_csv(input = nil, request_headers: {}, **fields)
+      call("automations.contactsCsv", input, request_headers: request_headers, **fields)
+    end
+
+    # Rules each channel's new posts join by default
+    #
+    # Operation `automations.defaults` (`GET /automations/defaults`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_defaults(input = nil, request_headers: {}, **fields)
+      call("automations.defaults", input, request_headers: request_headers, **fields)
     end
 
     # Delete a published post at the platform (the post stays in Indrava)
@@ -827,6 +2453,18 @@ module Indrava
       call("automations.followUps", input, request_headers: request_headers, **fields)
     end
 
+    # The rules a post can be picked for
+    #
+    # Operation `automations.forPost` (`GET /automations/posts/{postId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_for_post(input = nil, request_headers: {}, **fields)
+      call("automations.forPost", input, request_headers: request_headers, **fields)
+    end
+
     # Automation run history across rules, filtered by rule, status and dates
     #
     # Operation `automations.history` (`GET /automations/history`).
@@ -842,6 +2480,18 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def automations_history(input = nil, request_headers: {}, **fields)
       call("automations.history", input, request_headers: request_headers, **fields)
+    end
+
+    # A post's timed automation jobs
+    #
+    # Operation `automations.jobsForPost` (`GET /automations/posts/{postId}/jobs`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_jobs_for_post(input = nil, request_headers: {}, **fields)
+      call("automations.jobsForPost", input, request_headers: request_headers, **fields)
     end
 
     # List automation rules
@@ -862,6 +2512,20 @@ module Indrava
       call("automations.numbers", input, request_headers: request_headers, **fields)
     end
 
+    # Pick a post for a rule, or take it out
+    #
+    # Operation `automations.pick` (`POST /automations/{ruleId}/posts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ruleId` (required)
+    # - `postId` (required)
+    # - `picked` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_pick(input = nil, request_headers: {}, **fields)
+      call("automations.pick", input, request_headers: request_headers, **fields)
+    end
+
     # Posts ranked by how many automation runs they brought
     #
     # Operation `automations.postRanking` (`GET /automations/posts`).
@@ -875,6 +2539,18 @@ module Indrava
       call("automations.postRanking", input, request_headers: request_headers, **fields)
     end
 
+    # A direct-message campaign's recap
+    #
+    # Operation `automations.recap` (`GET /automations/{ruleId}/recap`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ruleId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_recap(input = nil, request_headers: {}, **fields)
+      call("automations.recap", input, request_headers: request_headers, **fields)
+    end
+
     # Delete an automation rule and its run history
     #
     # Operation `automations.remove` (`DELETE /automations/{id}`).
@@ -885,6 +2561,27 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def automations_remove(input = nil, request_headers: {}, **fields)
       call("automations.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the order rules see a message in
+    #
+    # Operation `automations.reorder` (`POST /automations/order`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_reorder(input = nil, request_headers: {}, **fields)
+      call("automations.reorder", input, request_headers: request_headers, **fields)
+    end
+
+    # Platforms a repost action works on
+    #
+    # Operation `automations.repostProviders` (`GET /automations/repost-providers`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_repost_providers(input = nil, request_headers: {}, **fields)
+      call("automations.repostProviders", input, request_headers: request_headers, **fields)
     end
 
     # A rule's 50 newest runs: what it did, or why it could not
@@ -918,6 +2615,153 @@ module Indrava
       call("automations.save", input, request_headers: request_headers, **fields)
     end
 
+    # Create a rule-builder rule, or with `id` change one
+    #
+    # Operation `automations.saveRule` (`POST /automations/rules`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `channelId`
+    # - `trigger` (required)
+    # - `conditions`
+    # - `spec` (required)
+    # - `quietHours`
+    # - `enabled`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_save_rule(input = nil, request_headers: {}, **fields)
+      call("automations.saveRule", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the rules a channel's new posts join
+    #
+    # Operation `automations.setDefaults` (`PUT /automations/defaults/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `ruleIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_set_defaults(input = nil, request_headers: {}, **fields)
+      call("automations.setDefaults", input, request_headers: request_headers, **fields)
+    end
+
+    # Ready-made rule structures
+    #
+    # Operation `automations.templates` (`GET /automations/templates`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_templates(input = nil, request_headers: {}, **fields)
+      call("automations.templates", input, request_headers: request_headers, **fields)
+    end
+
+    # Try a comment rule without saving it
+    #
+    # Operation `automations.test` (`POST /automations/test`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `channelId`
+    # - `trigger` (required)
+    # - `conditions` (required)
+    # - `action` (required)
+    # - `quietHours`
+    # - `enabled`
+    # - `id`
+    # - `text`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_test(input = nil, request_headers: {}, **fields)
+      call("automations.test", input, request_headers: request_headers, **fields)
+    end
+
+    # Automatic answers used this month
+    #
+    # Operation `automations.usage` (`GET /automations/usage`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def automations_usage(input = nil, request_headers: {}, **fields)
+      call("automations.usage", input, request_headers: request_headers, **fields)
+    end
+
+    # List the workspace's invoices
+    #
+    # Operation `billing.invoices` (`GET /settings/billing/invoices`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def billing_invoices(input = nil, request_headers: {}, **fields)
+      call("billing.invoices", input, request_headers: request_headers, **fields)
+    end
+
+    # Preview the next invoice after a plan change
+    #
+    # Operation `billing.preview` (`GET /settings/billing/preview`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `plan` (required)
+    # - `interval`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def billing_preview(input = nil, request_headers: {}, **fields)
+      call("billing.preview", input, request_headers: request_headers, **fields)
+    end
+
+    # The discount offered in place of cancelling
+    #
+    # Operation `billing.retention` (`GET /settings/billing/retention`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def billing_retention(input = nil, request_headers: {}, **fields)
+      call("billing.retention", input, request_headers: request_headers, **fields)
+    end
+
+    # The workspace's plan, usage of each limit and the plans on offer
+    #
+    # Operation `billing.status` (`GET /usage/billing`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def billing_status(input = nil, request_headers: {}, **fields)
+      call("billing.status", input, request_headers: request_headers, **fields)
+    end
+
+    # Copy a page under a new address
+    #
+    # Operation `bio.clone` (`POST /links/bio/{id}/clone`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `slug` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_clone(input = nil, request_headers: {}, **fields)
+      call("bio.clone", input, request_headers: request_headers, **fields)
+    end
+
+    # Read a public Linktree page into a draft
+    #
+    # Operation `bio.importLinktree` (`POST /links/bio/import-linktree`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_import_linktree(input = nil, request_headers: {}, **fields)
+      call("bio.importLinktree", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a channel's last 50 posts to the grid
+    #
+    # Operation `bio.importPosts` (`POST /links/bio/import-posts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_import_posts(input = nil, request_headers: {}, **fields)
+      call("bio.importPosts", input, request_headers: request_headers, **fields)
+    end
+
     # List link-in-bio pages with their public addresses
     #
     # Operation `bio.list` (`GET /links/bio`).
@@ -925,6 +2769,123 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def bio_list(input = nil, request_headers: {}, **fields)
       call("bio.list", input, request_headers: request_headers, **fields)
+    end
+
+    # A post's links in the page grid
+    #
+    # Operation `bio.postLinks` (`GET /links/bio/posts/{postId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_post_links(input = nil, request_headers: {}, **fields)
+      call("bio.postLinks", input, request_headers: request_headers, **fields)
+    end
+
+    # Render an unsaved page as HTML
+    #
+    # Operation `bio.preview` (`POST /links/bio/preview`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `title` (required)
+    # - `bio` (required)
+    # - `avatarMediaId` (required)
+    # - `theme` (required)
+    # - `blocks` (required)
+    # - `design`
+    # - `seo`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_preview(input = nil, request_headers: {}, **fields)
+      call("bio.preview", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a link-in-bio page
+    #
+    # Operation `bio.remove` (`DELETE /links/bio/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_remove(input = nil, request_headers: {}, **fields)
+      call("bio.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete one sign-up
+    #
+    # Operation `bio.removeSignup` (`DELETE /links/bio/signups/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_remove_signup(input = nil, request_headers: {}, **fields)
+      call("bio.removeSignup", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or replace a link-in-bio page
+    #
+    # Operation `bio.save` (`POST /links/bio`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `title` (required)
+    # - `bio` (required)
+    # - `avatarMediaId` (required)
+    # - `theme` (required)
+    # - `blocks` (required)
+    # - `design`
+    # - `seo`
+    # - `id`
+    # - `slug` (required)
+    # - `clientId` (required)
+    # - `published` (required)
+    # - `mailchimp`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_save(input = nil, request_headers: {}, **fields)
+      call("bio.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Put a post in the page grid with its links
+    #
+    # Operation `bio.setPostLinks` (`PUT /links/bio/posts/{postId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `links` (required)
+    # - `inGrid`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_set_post_links(input = nil, request_headers: {}, **fields)
+      call("bio.setPostLinks", input, request_headers: request_headers, **fields)
+    end
+
+    # List the addresses left in a page's sign-up form
+    #
+    # Operation `bio.signups` (`GET /links/bio/{id}/signups`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `limit`
+    # - `offset`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_signups(input = nil, request_headers: {}, **fields)
+      call("bio.signups", input, request_headers: request_headers, **fields)
+    end
+
+    # A page's sign-ups as CSV
+    #
+    # Operation `bio.signupsCsv` (`GET /links/bio/{id}/signups.csv`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_signups_csv(input = nil, request_headers: {}, **fields)
+      call("bio.signupsCsv", input, request_headers: request_headers, **fields)
     end
 
     # Views, clicks and click-through of a bio page
@@ -939,6 +2900,275 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def bio_stats(input = nil, request_headers: {}, **fields)
       call("bio.stats", input, request_headers: request_headers, **fields)
+    end
+
+    # A page's numbers as CSV
+    #
+    # Operation `bio.statsCsv` (`GET /links/bio/{id}/stats.csv`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `from` (required)
+    # - `to` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bio_stats_csv(input = nil, request_headers: {}, **fields)
+      call("bio.statsCsv", input, request_headers: request_headers, **fields)
+    end
+
+    # Assign posts to a member
+    #
+    # Operation `board.assign` (`POST /posts/board/assignee`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postIds` (required)
+    # - `assigneeId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_assign(input = nil, request_headers: {}, **fields)
+      call("board.assign", input, request_headers: request_headers, **fields)
+    end
+
+    # Stage and assignee of posts
+    #
+    # Operation `board.assignments` (`GET /posts/board/assignments`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_assignments(input = nil, request_headers: {}, **fields)
+      call("board.assignments", input, request_headers: request_headers, **fields)
+    end
+
+    # Next free posting times of a channel
+    #
+    # Operation `board.freeSlots` (`GET /slots/{channelId}/free`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `count` (required)
+    # - `except`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_free_slots(input = nil, request_headers: {}, **fields)
+      call("board.freeSlots", input, request_headers: request_headers, **fields)
+    end
+
+    # A channel's feed grid
+    #
+    # Operation `board.grid` (`GET /posts/board/grid/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `limit`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_grid(input = nil, request_headers: {}, **fields)
+      call("board.grid", input, request_headers: request_headers, **fields)
+    end
+
+    # Move posts to a stage
+    #
+    # Operation `board.setStage` (`POST /posts/board/stage`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postIds` (required)
+    # - `stageId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_set_stage(input = nil, request_headers: {}, **fields)
+      call("board.setStage", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a board stage
+    #
+    # Operation `board.stageRemove` (`DELETE /settings/board-stages/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_stage_remove(input = nil, request_headers: {}, **fields)
+      call("board.stageRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Reorder the board's stages
+    #
+    # Operation `board.stageReorder` (`PUT /settings/board-stages/order`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_stage_reorder(input = nil, request_headers: {}, **fields)
+      call("board.stageReorder", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or rename a board stage
+    #
+    # Operation `board.stageSave` (`POST /settings/board-stages`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `color`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_stage_save(input = nil, request_headers: {}, **fields)
+      call("board.stageSave", input, request_headers: request_headers, **fields)
+    end
+
+    # List the board's stages
+    #
+    # Operation `board.stages` (`GET /posts/board/stages`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def board_stages(input = nil, request_headers: {}, **fields)
+      call("board.stages", input, request_headers: request_headers, **fields)
+    end
+
+    # The brand kit templates are filled with
+    #
+    # Operation `brandKit.get` (`GET /designs/brand-kit`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def brand_kit_get(input = nil, request_headers: {}, **fields)
+      call("brandKit.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Reset the brand kit
+    #
+    # Operation `brandKit.reset` (`DELETE /settings/brand-kit`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def brand_kit_reset(input = nil, request_headers: {}, **fields)
+      call("brandKit.reset", input, request_headers: request_headers, **fields)
+    end
+
+    # Save the brand kit
+    #
+    # Operation `brandKit.save` (`PUT /settings/brand-kit`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `name` (required)
+    # - `handle` (required)
+    # - `colors` (required)
+    # - `headingFont` (required)
+    # - `bodyFont` (required)
+    # - `logoMediaId` (required)
+    # - `avatarMediaId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def brand_kit_save(input = nil, request_headers: {}, **fields)
+      call("brandKit.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Clear the white-label brand
+    #
+    # Operation `branding.clear` (`DELETE /settings/branding`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def branding_clear(input = nil, request_headers: {}, **fields)
+      call("branding.clear", input, request_headers: request_headers, **fields)
+    end
+
+    # The brand the app shows the caller
+    #
+    # Operation `branding.get` (`GET /settings/branding/current`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def branding_get(input = nil, request_headers: {}, **fields)
+      call("branding.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Save the white-label brand
+    #
+    # Operation `branding.save` (`PUT /settings/branding`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `logoUrl` (required)
+    # - `faviconUrl` (required)
+    # - `accentLight` (required)
+    # - `accentDark` (required)
+    # - `supportEmail` (required)
+    # - `connectProviders` (required)
+    # - `hideIndrava` (required)
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def branding_save(input = nil, request_headers: {}, **fields)
+      call("branding.save", input, request_headers: request_headers, **fields)
+    end
+
+    # The stored white-label brand
+    #
+    # Operation `branding.settings` (`GET /settings/branding`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def branding_settings(input = nil, request_headers: {}, **fields)
+      call("branding.settings", input, request_headers: request_headers, **fields)
+    end
+
+    # What went out under a broadcast campaign, per partner
+    #
+    # Operation `broadcasts.campaigns.history` (`GET /broadcasts/campaigns/{campaignId}/history`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `campaignId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_campaigns_history(input = nil, request_headers: {}, **fields)
+      call("broadcasts.campaigns.history", input, request_headers: request_headers, **fields)
+    end
+
+    # List broadcast campaigns
+    #
+    # Operation `broadcasts.campaigns.list` (`GET /broadcasts/campaigns`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_campaigns_list(input = nil, request_headers: {}, **fields)
+      call("broadcasts.campaigns.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a broadcast campaign
+    #
+    # Operation `broadcasts.campaigns.remove` (`DELETE /broadcasts/campaigns/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_campaigns_remove(input = nil, request_headers: {}, **fields)
+      call("broadcasts.campaigns.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a broadcast campaign, or change one with `id`
+    #
+    # Operation `broadcasts.campaigns.save` (`POST /broadcasts/campaigns`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `variables`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_campaigns_save(input = nil, request_headers: {}, **fields)
+      call("broadcasts.campaigns.save", input, request_headers: request_headers, **fields)
     end
 
     # Export broadcast groups and saved messages
@@ -986,6 +3216,29 @@ module Indrava
       call("broadcasts.groups.members", input, request_headers: request_headers, **fields)
     end
 
+    # Change some fields of a broadcast group
+    #
+    # Operation `broadcasts.groups.patch` (`PATCH /broadcasts/groups/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `name`
+    # - `description`
+    # - `clientId`
+    # - `variables`
+    # - `testWebhook`
+    # - `username`
+    # - `avatarUrl`
+    # - `embedColor`
+    # - `embedFooter`
+    # - `embedImage`
+    # - `allowPartnerPingEveryone`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_groups_patch(input = nil, request_headers: {}, **fields)
+      call("broadcasts.groups.patch", input, request_headers: request_headers, **fields)
+    end
+
     # Delete a broadcast group
     #
     # Operation `broadcasts.groups.remove` (`DELETE /broadcasts/groups/{id}`).
@@ -1008,6 +3261,13 @@ module Indrava
     # - `description`
     # - `clientId`
     # - `variables`
+    # - `testWebhook`
+    # - `username`
+    # - `avatarUrl`
+    # - `embedColor`
+    # - `embedFooter`
+    # - `embedImage`
+    # - `allowPartnerPingEveryone`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def broadcasts_groups_save(input = nil, request_headers: {}, **fields)
@@ -1103,6 +3363,32 @@ module Indrava
       call("broadcasts.messages.versions", input, request_headers: request_headers, **fields)
     end
 
+    # Change the same fields on many broadcast partners
+    #
+    # Operation `broadcasts.partners.bulk` (`POST /broadcasts/partners/bulk`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # - `set` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_partners_bulk(input = nil, request_headers: {}, **fields)
+      call("broadcasts.partners.bulk", input, request_headers: request_headers, **fields)
+    end
+
+    # Check partner webhooks without posting
+    #
+    # Operation `broadcasts.partners.check` (`POST /broadcasts/partners/check`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids`
+    # - `groupId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_partners_check(input = nil, request_headers: {}, **fields)
+      call("broadcasts.partners.check", input, request_headers: request_headers, **fields)
+    end
+
     # Export broadcast partners
     #
     # Operation `broadcasts.partners.export` (`GET /broadcasts/partners/export`).
@@ -1137,6 +3423,31 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def broadcasts_partners_list(input = nil, request_headers: {}, **fields)
       call("broadcasts.partners.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Change some fields of a broadcast partner
+    #
+    # Operation `broadcasts.partners.patch` (`PATCH /broadcasts/partners/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `webhook`
+    # - `name`
+    # - `server`
+    # - `notes`
+    # - `username`
+    # - `avatarUrl`
+    # - `roleIds`
+    # - `pingHere`
+    # - `pingEveryone`
+    # - `locale`
+    # - `variables`
+    # - `enabled`
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_partners_patch(input = nil, request_headers: {}, **fields)
+      call("broadcasts.partners.patch", input, request_headers: request_headers, **fields)
     end
 
     # Delete a broadcast partner
@@ -1242,10 +3553,31 @@ module Indrava
     # - `campaignVariables`
     # - `groupId`
     # - `partnerId` (required)
+    # - `messageId`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def broadcasts_preview(input = nil, request_headers: {}, **fields)
       call("broadcasts.preview", input, request_headers: request_headers, **fields)
+    end
+
+    # Send a group's broadcast to its test webhook
+    #
+    # Operation `broadcasts.sendTest` (`POST /broadcasts/send-test`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `groupId` (required)
+    # - `text`
+    # - `embeds`
+    # - `buttons`
+    # - `threadName`
+    # - `postId`
+    # - `messageId`
+    # - `campaignId`
+    # - `sample`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def broadcasts_send_test(input = nil, request_headers: {}, **fields)
+      call("broadcasts.sendTest", input, request_headers: request_headers, **fields)
     end
 
     # List what each partner received
@@ -1350,6 +3682,22 @@ module Indrava
       call("broadcasts.webhooks.update", input, request_headers: request_headers, **fields)
     end
 
+    # Import one row
+    #
+    # Operation `bulk.createRow` (`POST /posts/bulk/row`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `row` (required)
+    # - `format`
+    # - `mode`
+    # - `timezone`
+    # - `key` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bulk_create_row(input = nil, request_headers: {}, **fields)
+      call("bulk.createRow", input, request_headers: request_headers, **fields)
+    end
+
     # Export the plan as a CSV
     #
     # Operation `bulk.export` (`GET /posts/export/plan`).
@@ -1388,6 +3736,42 @@ module Indrava
       call("bulk.import", input, request_headers: request_headers, **fields)
     end
 
+    # Read the title and description of many addresses
+    #
+    # Operation `bulk.links` (`POST /posts/bulk/links`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `urls` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bulk_links(input = nil, request_headers: {}, **fields)
+      call("bulk.links", input, request_headers: request_headers, **fields)
+    end
+
+    # Send one pin to many boards
+    #
+    # Operation `bulk.pinterest` (`POST /posts/bulk/pinterest`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text`
+    # - `mediaIds`
+    # - `link`
+    # - `channelIds` (required)
+    # - `settings`
+    # - `startAt` (required)
+    # - `intervalMinutes` (required)
+    # - `repeatDays`
+    # - `action` (required)
+    # - `clientId`
+    # - `tagIds`
+    # - `dryRun`
+    # - `batchKey`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bulk_pinterest(input = nil, request_headers: {}, **fields)
+      call("bulk.pinterest", input, request_headers: request_headers, **fields)
+    end
+
     # Download the CSV template for bulk import
     #
     # Operation `bulk.template` (`GET /posts/import/template`).
@@ -1398,6 +3782,190 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def bulk_template(input = nil, request_headers: {}, **fields)
       call("bulk.template", input, request_headers: request_headers, **fields)
+    end
+
+    # Check import rows without creating anything
+    #
+    # Operation `bulk.validate` (`POST /posts/bulk/validate`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `csv`
+    # - `rows`
+    # - `format`
+    # - `mode`
+    # - `timezone`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def bulk_validate(input = nil, request_headers: {}, **fields)
+      call("bulk.validate", input, request_headers: request_headers, **fields)
+    end
+
+    # Add posts to a campaign
+    #
+    # Operation `campaigns.attach` (`POST /posts/campaigns/{campaignId}/posts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `campaignId` (required)
+    # - `postIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_attach(input = nil, request_headers: {}, **fields)
+      call("campaigns.attach", input, request_headers: request_headers, **fields)
+    end
+
+    # Take posts out of a campaign
+    #
+    # Operation `campaigns.detach` (`POST /posts/campaigns/{campaignId}/posts/remove`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `campaignId` (required)
+    # - `postIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_detach(input = nil, request_headers: {}, **fields)
+      call("campaigns.detach", input, request_headers: request_headers, **fields)
+    end
+
+    # Campaigns of some posts
+    #
+    # Operation `campaigns.forPosts` (`GET /posts/campaigns/by-post`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_for_posts(input = nil, request_headers: {}, **fields)
+      call("campaigns.forPosts", input, request_headers: request_headers, **fields)
+    end
+
+    # Get a campaign with its numbers
+    #
+    # Operation `campaigns.get` (`GET /posts/campaigns/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_get(input = nil, request_headers: {}, **fields)
+      call("campaigns.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Write a campaign's summary with AI
+    #
+    # Operation `campaigns.insights` (`POST /posts/campaigns/{id}/insights`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_insights(input = nil, request_headers: {}, **fields)
+      call("campaigns.insights", input, request_headers: request_headers, **fields)
+    end
+
+    # List campaigns
+    #
+    # Operation `campaigns.list` (`GET /posts/campaigns`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_list(input = nil, request_headers: {}, **fields)
+      call("campaigns.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a campaign
+    #
+    # Operation `campaigns.remove` (`DELETE /posts/campaigns/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_remove(input = nil, request_headers: {}, **fields)
+      call("campaigns.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a campaign
+    #
+    # Operation `campaigns.save` (`POST /posts/campaigns`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `color`
+    # - `brief`
+    # - `clientId`
+    # - `ownerId`
+    # - `startsOn`
+    # - `endsOn`
+    # - `networks`
+    # - `utmCampaign`
+    # - `insights`
+    # - `goals`
+    # - `variables`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_save(input = nil, request_headers: {}, **fields)
+      call("campaigns.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Make a public link to a campaign
+    #
+    # Operation `campaigns.share` (`POST /posts/campaigns/{id}/share`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_share(input = nil, request_headers: {}, **fields)
+      call("campaigns.share", input, request_headers: request_headers, **fields)
+    end
+
+    # Withdraw a campaign's public link
+    #
+    # Operation `campaigns.unshare` (`DELETE /posts/campaigns/{id}/share`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def campaigns_unshare(input = nil, request_headers: {}, **fields)
+      call("campaigns.unshare", input, request_headers: request_headers, **fields)
+    end
+
+    # Move channels, with their logins and history, to another workspace you manage
+    #
+    # Operation `channelMove.move` (`POST /channels/move`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelIds` (required)
+    # - `workspaceId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_move_move(input = nil, request_headers: {}, **fields)
+      call("channelMove.move", input, request_headers: request_headers, **fields)
+    end
+
+    # The workspaces these channels can move to, and the channels that go with them
+    #
+    # Operation `channelMove.options` (`POST /channels/move/options`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_move_options(input = nil, request_headers: {}, **fields)
+      call("channelMove.options", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a workspace you administer, to move channels into
+    #
+    # Operation `channelMove.workspace` (`POST /channels/move/workspace`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channel_move_workspace(input = nil, request_headers: {}, **fields)
+      call("channelMove.workspace", input, request_headers: request_headers, **fields)
     end
 
     # List channel sets
@@ -1473,9 +4041,24 @@ module Indrava
       call("channels.enable", input, request_headers: request_headers, **fields)
     end
 
-    # List the choices of a live settings field
+    # List the choices of the live settings fields
     #
     # Operation `channels.fieldOptions` (`GET /channels/{channelId}/options`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `field`
+    # - `query`
+    # - `settings`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channels_field_options(input = nil, request_headers: {}, **fields)
+      call("channels.fieldOptions", input, request_headers: request_headers, **fields)
+    end
+
+    # List the choices of a live settings field, the form's values in the body
+    #
+    # Operation `channels.fieldOptionsQuery` (`POST /channels/{channelId}/options`).
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `channelId` (required)
@@ -1484,8 +4067,8 @@ module Indrava
     # - `settings`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
-    def channels_field_options(input = nil, request_headers: {}, **fields)
-      call("channels.fieldOptions", input, request_headers: request_headers, **fields)
+    def channels_field_options_query(input = nil, request_headers: {}, **fields)
+      call("channels.fieldOptionsQuery", input, request_headers: request_headers, **fields)
     end
 
     # Get one channel with its platform's rules
@@ -1518,6 +4101,8 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `clientId`
+    # - `provider`
+    # - `status`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def channels_list(input = nil, request_headers: {}, **fields)
@@ -1545,13 +4130,14 @@ module Indrava
       call("channels.remove", input, request_headers: request_headers, **fields)
     end
 
-    # Give a channel a display name of your own
+    # Rename a channel or set the post settings its posts start with
     #
     # Operation `channels.rename` (`PATCH /channels/{id}`).
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `id` (required)
-    # - `name` (required)
+    # - `name`
+    # - `defaults`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def channels_rename(input = nil, request_headers: {}, **fields)
@@ -1571,6 +4157,19 @@ module Indrava
       call("channels.setPreferences", input, request_headers: request_headers, **fields)
     end
 
+    # Make a channel private to the caller, or release it
+    #
+    # Operation `channels.setPrivate` (`PUT /channels/{id}/private`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `private` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channels_set_private(input = nil, request_headers: {}, **fields)
+      call("channels.setPrivate", input, request_headers: request_headers, **fields)
+    end
+
     # Replace the credentials of a channel that connects with fields
     #
     # Operation `channels.updateCredentials` (`PUT /channels/{id}/credentials`).
@@ -1584,6 +4183,22 @@ module Indrava
       call("channels.updateCredentials", input, request_headers: request_headers, **fields)
     end
 
+    # Move channels and posts to a client, or to none with `clientId: null`
+    #
+    # Operation `clients.assign` (`POST /clients/assign`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId` (required)
+    # - `channelIds`
+    # - `postIds`
+    # - `messageIds`
+    # - `dryRun`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def clients_assign(input = nil, request_headers: {}, **fields)
+      call("clients.assign", input, request_headers: request_headers, **fields)
+    end
+
     # List clients
     #
     # Operation `clients.list` (`GET /clients`).
@@ -1591,6 +4206,53 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def clients_list(input = nil, request_headers: {}, **fields)
       call("clients.list", input, request_headers: request_headers, **fields)
+    end
+
+    # List members limited to some clients
+    #
+    # Operation `clients.members.list` (`GET /clients/members`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def clients_members_list(input = nil, request_headers: {}, **fields)
+      call("clients.members.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Limit a member to some clients
+    #
+    # Operation `clients.members.set` (`PUT /clients/members/{userId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `userId` (required)
+    # - `clientIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def clients_members_set(input = nil, request_headers: {}, **fields)
+      call("clients.members.set", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a client; its channels and posts stay, without a client
+    #
+    # Operation `clients.remove` (`DELETE /clients/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def clients_remove(input = nil, request_headers: {}, **fields)
+      call("clients.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a client, or rename one with `id`
+    #
+    # Operation `clients.save` (`POST /clients`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def clients_save(input = nil, request_headers: {}, **fields)
+      call("clients.save", input, request_headers: request_headers, **fields)
     end
 
     # Comment on a post, or on a passage of it, or suggest an edit
@@ -1704,6 +4366,18 @@ module Indrava
       call("competitors.add", input, request_headers: request_headers, **fields)
     end
 
+    # One competitor in detail
+    #
+    # Operation `competitors.detail` (`GET /competitors/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def competitors_detail(input = nil, request_headers: {}, **fields)
+      call("competitors.detail", input, request_headers: request_headers, **fields)
+    end
+
     # List the followed competitors with their numbers
     #
     # Operation `competitors.list` (`GET /competitors`).
@@ -1711,6 +4385,195 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def competitors_list(input = nil, request_headers: {}, **fields)
       call("competitors.list", input, request_headers: request_headers, **fields)
+    end
+
+    # List networks whose accounts can be followed
+    #
+    # Operation `competitors.networks` (`GET /competitors/networks`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def competitors_networks(input = nil, request_headers: {}, **fields)
+      call("competitors.networks", input, request_headers: request_headers, **fields)
+    end
+
+    # Read a competitor's numbers now
+    #
+    # Operation `competitors.refresh` (`POST /competitors/{id}/refresh`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def competitors_refresh(input = nil, request_headers: {}, **fields)
+      call("competitors.refresh", input, request_headers: request_headers, **fields)
+    end
+
+    # Stop following a competitor
+    #
+    # Operation `competitors.remove` (`DELETE /competitors/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def competitors_remove(input = nil, request_headers: {}, **fields)
+      call("competitors.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Star or unstar a competitor
+    #
+    # Operation `competitors.star` (`POST /competitors/{id}/star`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `starred` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def competitors_star(input = nil, request_headers: {}, **fields)
+      call("competitors.star", input, request_headers: request_headers, **fields)
+    end
+
+    # Get a public page's link card
+    #
+    # Operation `compose.linkCard` (`GET /posts/link-card`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_link_card(input = nil, request_headers: {}, **fields)
+      call("compose.linkCard", input, request_headers: request_headers, **fields)
+    end
+
+    # Check attached media against each channel
+    #
+    # Operation `compose.mediaProblems` (`POST /posts/media-problems`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `targets` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_media_problems(input = nil, request_headers: {}, **fields)
+      call("compose.mediaProblems", input, request_headers: request_headers, **fields)
+    end
+
+    # Spread a scheduled post over its channels
+    #
+    # Operation `compose.stagger` (`POST /posts/{postId}/stagger`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `minutes` (required)
+    # - `channelIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_stagger(input = nil, request_headers: {}, **fields)
+      call("compose.stagger", input, request_headers: request_headers, **fields)
+    end
+
+    # List each channel's default post settings
+    #
+    # Operation `composePrefs.channelDefaults` (`GET /publishing/channel-defaults`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_channel_defaults(input = nil, request_headers: {}, **fields)
+      call("composePrefs.channelDefaults", input, request_headers: request_headers, **fields)
+    end
+
+    # List saved closing posts
+    #
+    # Operation `composePrefs.finishers` (`GET /publishing/finishers`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_finishers(input = nil, request_headers: {}, **fields)
+      call("composePrefs.finishers", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the caller's composer preferences
+    #
+    # Operation `composePrefs.get` (`GET /publishing/compose-preferences`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_get(input = nil, request_headers: {}, **fields)
+      call("composePrefs.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a closing post
+    #
+    # Operation `composePrefs.removeFinisher` (`DELETE /publishing/finishers/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_remove_finisher(input = nil, request_headers: {}, **fields)
+      call("composePrefs.removeFinisher", input, request_headers: request_headers, **fields)
+    end
+
+    # Replace a channel's default post settings
+    #
+    # Operation `composePrefs.saveChannelDefault` (`PUT /publishing/channel-defaults/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `settings` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_save_channel_default(input = nil, request_headers: {}, **fields)
+      call("composePrefs.saveChannelDefault", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a closing post
+    #
+    # Operation `composePrefs.saveFinisher` (`POST /publishing/finishers`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `text` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_save_finisher(input = nil, request_headers: {}, **fields)
+      call("composePrefs.saveFinisher", input, request_headers: request_headers, **fields)
+    end
+
+    # Change the caller's composer preferences
+    #
+    # Operation `composePrefs.set` (`PATCH /publishing/compose-preferences`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `focus`
+    # - `defaultAction`
+    # - `skinTone`
+    # - `device`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_set(input = nil, request_headers: {}, **fields)
+      call("composePrefs.set", input, request_headers: request_headers, **fields)
+    end
+
+    # Set how long publish-now waits so it can be undone
+    #
+    # Operation `composePrefs.setUndo` (`PUT /settings/undo-window`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `undoSeconds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def compose_prefs_set_undo(input = nil, request_headers: {}, **fields)
+      call("composePrefs.setUndo", input, request_headers: request_headers, **fields)
+    end
+
+    # The workspace's own app for a platform
+    #
+    # Operation `connections.client` (`GET /channels/own-app/{provider}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `provider` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def connections_client(input = nil, request_headers: {}, **fields)
+      call("connections.client", input, request_headers: request_headers, **fields)
     end
 
     # Finish an OAuth connection after the sign-in
@@ -1726,18 +4589,32 @@ module Indrava
       call("connections.complete", input, request_headers: request_headers, **fields)
     end
 
-    # Create a one-hour link that lets someone without an account connect a channel
+    # Create a link that lets someone without an account connect a channel
     #
     # Operation `connections.inviteLink.create` (`POST /channels/invites`).
     #
     # Fields (path, query and body, as keyword arguments or one hash):
-    # - `provider` (required)
+    # - `provider`
     # - `clientId`
     # - `redirectUrl`
+    # - `expiresIn`
+    # - `maxUses`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def connections_invite_link_create(input = nil, request_headers: {}, **fields)
       call("connections.inviteLink.create", input, request_headers: request_headers, **fields)
+    end
+
+    # Whether a connect link was used, and the channels it connected
+    #
+    # Operation `connections.inviteLink.get` (`GET /channels/invites/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def connections_invite_link_get(input = nil, request_headers: {}, **fields)
+      call("connections.inviteLink.get", input, request_headers: request_headers, **fields)
     end
 
     # List the connect links that still work
@@ -1773,6 +4650,20 @@ module Indrava
       call("connections.reconnect", input, request_headers: request_headers, **fields)
     end
 
+    # Use the workspace's own app for a platform
+    #
+    # Operation `connections.setClient` (`PUT /channels/own-app/{provider}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `provider` (required)
+    # - `clientId` (required)
+    # - `clientSecret` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def connections_set_client(input = nil, request_headers: {}, **fields)
+      call("connections.setClient", input, request_headers: request_headers, **fields)
+    end
+
     # Get the sign-in URL that connects a channel on an OAuth platform
     #
     # Operation `connections.start` (`POST /channels/oauth/start`).
@@ -1796,6 +4687,265 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def connections_status(input = nil, request_headers: {}, **fields)
       call("connections.status", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a note to a contact
+    #
+    # Operation `contacts.addNote` (`POST /inbox/contacts/{id}/notes`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `body` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_add_note(input = nil, request_headers: {}, **fields)
+      call("contacts.addNote", input, request_headers: request_headers, **fields)
+    end
+
+    # Contacts as CSV
+    #
+    # Operation `contacts.exportCsv` (`GET /inbox/contacts/csv`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `q`
+    # - `vip`
+    # - `warm`
+    # - `listId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_export_csv(input = nil, request_headers: {}, **fields)
+      call("contacts.exportCsv", input, request_headers: request_headers, **fields)
+    end
+
+    # One contact's profile
+    #
+    # Operation `contacts.get` (`GET /inbox/contacts/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_get(input = nil, request_headers: {}, **fields)
+      call("contacts.get", input, request_headers: request_headers, **fields)
+    end
+
+    # List contacts
+    #
+    # Operation `contacts.list` (`GET /inbox/contacts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `q`
+    # - `vip`
+    # - `warm`
+    # - `listId`
+    # - `limit`
+    # - `offset`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_list(input = nil, request_headers: {}, **fields)
+      call("contacts.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a contact list
+    #
+    # Operation `contacts.lists.create` (`POST /inbox/contact-lists`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `builtFrom`
+    # - `postId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_lists_create(input = nil, request_headers: {}, **fields)
+      call("contacts.lists.create", input, request_headers: request_headers, **fields)
+    end
+
+    # List contact lists
+    #
+    # Operation `contacts.lists.list` (`GET /inbox/contact-lists`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_lists_list(input = nil, request_headers: {}, **fields)
+      call("contacts.lists.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Add contacts to a hand-made list, or take them off
+    #
+    # Operation `contacts.lists.members` (`POST /inbox/contact-lists/{id}/members`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `contactIds` (required)
+    # - `remove`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_lists_members(input = nil, request_headers: {}, **fields)
+      call("contacts.lists.members", input, request_headers: request_headers, **fields)
+    end
+
+    # Refill a list that fills itself
+    #
+    # Operation `contacts.lists.rebuild` (`POST /inbox/contact-lists/{id}/rebuild`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_lists_rebuild(input = nil, request_headers: {}, **fields)
+      call("contacts.lists.rebuild", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a contact list
+    #
+    # Operation `contacts.lists.remove` (`DELETE /inbox/contact-lists/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_lists_remove(input = nil, request_headers: {}, **fields)
+      call("contacts.lists.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Merge another contact into this one
+    #
+    # Operation `contacts.merge` (`POST /inbox/contacts/{id}/merge`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `otherId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_merge(input = nil, request_headers: {}, **fields)
+      call("contacts.merge", input, request_headers: request_headers, **fields)
+    end
+
+    # How many contacts there are
+    #
+    # Operation `contacts.total` (`GET /inbox/contacts/total`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_total(input = nil, request_headers: {}, **fields)
+      call("contacts.total", input, request_headers: request_headers, **fields)
+    end
+
+    # Change a contact
+    #
+    # Operation `contacts.update` (`PATCH /inbox/contacts/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `name`
+    # - `email`
+    # - `phone`
+    # - `company`
+    # - `vip`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def contacts_update(input = nil, request_headers: {}, **fields)
+      call("contacts.update", input, request_headers: request_headers, **fields)
+    end
+
+    # Write carousels with AI and lay them out
+    #
+    # Operation `designs.carousel` (`POST /designs/carousel`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `source` (required)
+    # - `mode`
+    # - `slides`
+    # - `style`
+    # - `language`
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_carousel(input = nil, request_headers: {}, **fields)
+      call("designs.carousel", input, request_headers: request_headers, **fields)
+    end
+
+    # Fill a template with the brand kit and inputs
+    #
+    # Operation `designs.fill` (`POST /designs/templates/{templateId}/fill`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `templateId` (required)
+    # - `inputs`
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_fill(input = nil, request_headers: {}, **fields)
+      call("designs.fill", input, request_headers: request_headers, **fields)
+    end
+
+    # Read a web page as card material
+    #
+    # Operation `designs.fromLink` (`POST /designs/from-link`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_from_link(input = nil, request_headers: {}, **fields)
+      call("designs.fromLink", input, request_headers: request_headers, **fields)
+    end
+
+    # Read a post on X, Bluesky or Mastodon as card material
+    #
+    # Operation `designs.fromPost` (`POST /designs/from-post`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_from_post(input = nil, request_headers: {}, **fields)
+      call("designs.fromPost", input, request_headers: request_headers, **fields)
+    end
+
+    # Get one design with its document
+    #
+    # Operation `designs.get` (`GET /designs/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_get(input = nil, request_headers: {}, **fields)
+      call("designs.get", input, request_headers: request_headers, **fields)
+    end
+
+    # List designs
+    #
+    # Operation `designs.list` (`GET /designs`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_list(input = nil, request_headers: {}, **fields)
+      call("designs.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Which of these media files no longer exist
+    #
+    # Operation `designs.missingMedia` (`GET /designs/missing-media`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_missing_media(input = nil, request_headers: {}, **fields)
+      call("designs.missingMedia", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a design
+    #
+    # Operation `designs.remove` (`DELETE /designs/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_remove(input = nil, request_headers: {}, **fields)
+      call("designs.remove", input, request_headers: request_headers, **fields)
     end
 
     # Render a template into library images
@@ -1825,6 +4975,22 @@ module Indrava
       call("designs.renderStatus", input, request_headers: request_headers, **fields)
     end
 
+    # Create or update a design
+    #
+    # Operation `designs.save` (`POST /designs`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `doc` (required)
+    # - `clientId`
+    # - `previewMediaId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_save(input = nil, request_headers: {}, **fields)
+      call("designs.save", input, request_headers: request_headers, **fields)
+    end
+
     # List design templates
     #
     # Operation `designs.templates.list` (`GET /designs/templates`).
@@ -1832,6 +4998,222 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def designs_templates_list(input = nil, request_headers: {}, **fields)
       call("designs.templates.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a workspace template
+    #
+    # Operation `designs.templates.remove` (`DELETE /designs/templates/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_templates_remove(input = nil, request_headers: {}, **fields)
+      call("designs.templates.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Save a page of a design as a workspace template
+    #
+    # Operation `designs.templates.save` (`POST /designs/templates`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `doc` (required)
+    # - `pageIndex`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def designs_templates_save(input = nil, request_headers: {}, **fields)
+      call("designs.templates.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a chat destination
+    #
+    # Operation `destinations.create` (`POST /settings/destinations`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `type` (required)
+    # - `name` (required)
+    # - `clientId`
+    # - `secret` (required)
+    # - `kinds`
+    # - `enabled`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def destinations_create(input = nil, request_headers: {}, **fields)
+      call("destinations.create", input, request_headers: request_headers, **fields)
+    end
+
+    # List the kinds of news a destination can take
+    #
+    # Operation `destinations.kinds` (`GET /settings/destinations/kinds`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def destinations_kinds(input = nil, request_headers: {}, **fields)
+      call("destinations.kinds", input, request_headers: request_headers, **fields)
+    end
+
+    # List chat destinations for notifications
+    #
+    # Operation `destinations.list` (`GET /settings/destinations`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def destinations_list(input = nil, request_headers: {}, **fields)
+      call("destinations.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a chat destination
+    #
+    # Operation `destinations.remove` (`DELETE /settings/destinations/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def destinations_remove(input = nil, request_headers: {}, **fields)
+      call("destinations.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Send a test message to a chat destination
+    #
+    # Operation `destinations.test` (`POST /settings/destinations/test`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def destinations_test(input = nil, request_headers: {}, **fields)
+      call("destinations.test", input, request_headers: request_headers, **fields)
+    end
+
+    # Rename a chat destination, change its kinds or switch it
+    #
+    # Operation `destinations.update` (`PATCH /settings/destinations/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `name`
+    # - `kinds`
+    # - `enabled`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def destinations_update(input = nil, request_headers: {}, **fields)
+      call("destinations.update", input, request_headers: request_headers, **fields)
+    end
+
+    # API facts: base URL, scopes and app events
+    #
+    # Operation `developers.info` (`GET /settings/developers`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def developers_info(input = nil, request_headers: {}, **fields)
+      call("developers.info", input, request_headers: request_headers, **fields)
+    end
+
+    # Schedule a drip run's posts
+    #
+    # Operation `drips.approve` (`POST /publishing/drips/runs/{id}/approve`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_approve(input = nil, request_headers: {}, **fields)
+      call("drips.approve", input, request_headers: request_headers, **fields)
+    end
+
+    # Discard a drip run
+    #
+    # Operation `drips.discard` (`POST /publishing/drips/runs/{id}/discard`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_discard(input = nil, request_headers: {}, **fields)
+      call("drips.discard", input, request_headers: request_headers, **fields)
+    end
+
+    # Edit a drip run in review
+    #
+    # Operation `drips.editRun` (`PUT /publishing/drips/runs/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `steps` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_edit_run(input = nil, request_headers: {}, **fields)
+      call("drips.editRun", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a drip template
+    #
+    # Operation `drips.removeTemplate` (`DELETE /publishing/drips/templates/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_remove_template(input = nil, request_headers: {}, **fields)
+      call("drips.removeTemplate", input, request_headers: request_headers, **fields)
+    end
+
+    # List drip runs
+    #
+    # Operation `drips.runs` (`GET /publishing/drips/runs`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_runs(input = nil, request_headers: {}, **fields)
+      call("drips.runs", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a drip template
+    #
+    # Operation `drips.saveTemplate` (`POST /publishing/drips/templates`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `clientId`
+    # - `steps` (required)
+    # - `time`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_save_template(input = nil, request_headers: {}, **fields)
+      call("drips.saveTemplate", input, request_headers: request_headers, **fields)
+    end
+
+    # Preview the dates a drip template gives
+    #
+    # Operation `drips.shape` (`POST /publishing/drips/shape`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `steps` (required)
+    # - `startDate` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_shape(input = nil, request_headers: {}, **fields)
+      call("drips.shape", input, request_headers: request_headers, **fields)
+    end
+
+    # Start a drip from a page
+    #
+    # Operation `drips.start` (`POST /publishing/drips/runs`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `templateId` (required)
+    # - `url` (required)
+    # - `startDate`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_start(input = nil, request_headers: {}, **fields)
+      call("drips.start", input, request_headers: request_headers, **fields)
+    end
+
+    # List drip templates
+    #
+    # Operation `drips.templates` (`GET /publishing/drips/templates`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def drips_templates(input = nil, request_headers: {}, **fields)
+      call("drips.templates", input, request_headers: request_headers, **fields)
     end
 
     # Add a member to a tenant workspace
@@ -2042,6 +5424,120 @@ module Indrava
       call("embed.tenants.setPlan", input, request_headers: request_headers, **fields)
     end
 
+    # List which channels fill empty slots from the pool
+    #
+    # Operation `evergreen.fills` (`GET /publishing/evergreen/fills`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_fills(input = nil, request_headers: {}, **fields)
+      call("evergreen.fills", input, request_headers: request_headers, **fields)
+    end
+
+    # List the evergreen pool
+    #
+    # Operation `evergreen.list` (`GET /publishing/evergreen`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_list(input = nil, request_headers: {}, **fields)
+      call("evergreen.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Mark a post evergreen
+    #
+    # Operation `evergreen.mark` (`PUT /publishing/evergreen/{postId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `minIntervalDays` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_mark(input = nil, request_headers: {}, **fields)
+      call("evergreen.mark", input, request_headers: request_headers, **fields)
+    end
+
+    # Suggest the evergreen post for a slot
+    #
+    # Operation `evergreen.propose` (`GET /publishing/evergreen/proposal`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `at` (required)
+    # - `channelId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_propose(input = nil, request_headers: {}, **fields)
+      call("evergreen.propose", input, request_headers: request_headers, **fields)
+    end
+
+    # Schedule a fresh copy of an evergreen post
+    #
+    # Operation `evergreen.recycle` (`POST /publishing/evergreen/{postId}/recycle`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `at` (required)
+    # - `rewrite`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_recycle(input = nil, request_headers: {}, **fields)
+      call("evergreen.recycle", input, request_headers: request_headers, **fields)
+    end
+
+    # Turn evergreen slot filling on or off for a channel
+    #
+    # Operation `evergreen.setFill` (`PUT /publishing/evergreen/fills/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `enabled` (required)
+    # - `minGapDays`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_set_fill(input = nil, request_headers: {}, **fields)
+      call("evergreen.setFill", input, request_headers: request_headers, **fields)
+    end
+
+    # Take a post out of the evergreen pool
+    #
+    # Operation `evergreen.unmark` (`DELETE /publishing/evergreen/{postId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_unmark(input = nil, request_headers: {}, **fields)
+      call("evergreen.unmark", input, request_headers: request_headers, **fields)
+    end
+
+    # What will probably go out between two dates
+    #
+    # Operation `evergreen.upcoming` (`GET /publishing/upcoming`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_upcoming(input = nil, request_headers: {}, **fields)
+      call("evergreen.upcoming", input, request_headers: request_headers, **fields)
+    end
+
+    # Change one evergreen post's limits
+    #
+    # Operation `evergreen.update` (`PATCH /publishing/evergreen/{postId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `minIntervalDays`
+    # - `paused`
+    # - `expiresAt`
+    # - `maxShares`
+    # - `repost`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def evergreen_update(input = nil, request_headers: {}, **fields)
+      call("evergreen.update", input, request_headers: request_headers, **fields)
+    end
+
     # List the articles a feed has listed
     #
     # Operation `feeds.articles` (`GET /feeds/{id}/articles`).
@@ -2056,6 +5552,44 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def feeds_articles(input = nil, request_headers: {}, **fields)
       call("feeds.articles", input, request_headers: request_headers, **fields)
+    end
+
+    # Post a feed's newest items now
+    #
+    # Operation `feeds.backlog` (`POST /feeds/{id}/backlog`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `count` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def feeds_backlog(input = nil, request_headers: {}, **fields)
+      call("feeds.backlog", input, request_headers: request_headers, **fields)
+    end
+
+    # Find the feeds a site announces
+    #
+    # Operation `feeds.discover` (`GET /feeds/discover`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def feeds_discover(input = nil, request_headers: {}, **fields)
+      call("feeds.discover", input, request_headers: request_headers, **fields)
+    end
+
+    # Create feeds from an OPML file
+    #
+    # Operation `feeds.importOpml` (`POST /feeds/opml`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `xml` (required)
+    # - `channelIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def feeds_import_opml(input = nil, request_headers: {}, **fields)
+      call("feeds.importOpml", input, request_headers: request_headers, **fields)
     end
 
     # List feeds
@@ -2092,6 +5626,19 @@ module Indrava
       call("feeds.remove", input, request_headers: request_headers, **fields)
     end
 
+    # Forget articles a feed listed
+    #
+    # Operation `feeds.removeArticles` (`POST /feeds/{id}/articles/remove`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `hashes` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def feeds_remove_articles(input = nil, request_headers: {}, **fields)
+      call("feeds.removeArticles", input, request_headers: request_headers, **fields)
+    end
+
     # Create or update a feed that turns new items into posts
     #
     # Operation `feeds.save` (`POST /feeds`).
@@ -2120,6 +5667,21 @@ module Indrava
       call("feeds.save", input, request_headers: request_headers, **fields)
     end
 
+    # Turn picked articles into posts or list items
+    #
+    # Operation `feeds.scheduleArticles` (`POST /feeds/{id}/articles/schedule`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `hashes` (required)
+    # - `mode`
+    # - `listId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def feeds_schedule_articles(input = nil, request_headers: {}, **fields)
+      call("feeds.scheduleArticles", input, request_headers: request_headers, **fields)
+    end
+
     # Read a feed now
     #
     # Operation `feeds.sync` (`POST /feeds/{id}/sync`).
@@ -2130,6 +5692,97 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def feeds_sync(input = nil, request_headers: {}, **fields)
       call("feeds.sync", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the feature flags on for this workspace
+    #
+    # Operation `flags.get` (`GET /me/flags`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def flags_get(input = nil, request_headers: {}, **fields)
+      call("flags.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Disconnect Google Analytics
+    #
+    # Operation `ga.disconnect` (`DELETE /settings/google-analytics`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ga_disconnect(input = nil, request_headers: {}, **fields)
+      call("ga.disconnect", input, request_headers: request_headers, **fields)
+    end
+
+    # List the Google Analytics properties the connected account can read
+    #
+    # Operation `ga.properties` (`GET /settings/google-analytics/properties`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ga_properties(input = nil, request_headers: {}, **fields)
+      call("ga.properties", input, request_headers: request_headers, **fields)
+    end
+
+    # Pick the Google Analytics property reports read
+    #
+    # Operation `ga.select` (`PUT /settings/google-analytics/property`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `propertyId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ga_select(input = nil, request_headers: {}, **fields)
+      call("ga.select", input, request_headers: request_headers, **fields)
+    end
+
+    # Whether Google Analytics is connected, and to which property
+    #
+    # Operation `ga.status` (`GET /analytics/google-analytics`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ga_status(input = nil, request_headers: {}, **fields)
+      call("ga.status", input, request_headers: request_headers, **fields)
+    end
+
+    # List Reminder channels and who is asked to post
+    #
+    # Operation `handoff.channels` (`GET /channels/reminders`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def handoff_channels(input = nil, request_headers: {}, **fields)
+      call("handoff.channels", input, request_headers: request_headers, **fields)
+    end
+
+    # Set who is asked to post for a Reminder channel
+    #
+    # Operation `handoff.setRecipients` (`PUT /channels/reminders/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `recipientIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def handoff_set_recipients(input = nil, request_headers: {}, **fields)
+      call("handoff.setRecipients", input, request_headers: request_headers, **fields)
+    end
+
+    # Where a post's Reminder hand-offs stand
+    #
+    # Operation `handoff.status` (`GET /posts/{postId}/reminders`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def handoff_status(input = nil, request_headers: {}, **fields)
+      call("handoff.status", input, request_headers: request_headers, **fields)
+    end
+
+    # Count the workspace's members and open invitations
+    #
+    # Operation `home.team` (`GET /members/count`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def home_team(input = nil, request_headers: {}, **fields)
+      call("home.team", input, request_headers: request_headers, **fields)
     end
 
     # Save an idea
@@ -2151,6 +5804,40 @@ module Indrava
       call("ideas.create", input, request_headers: request_headers, **fields)
     end
 
+    # Delete an idea group
+    #
+    # Operation `ideas.groupRemove` (`DELETE /ideas/groups/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ideas_group_remove(input = nil, request_headers: {}, **fields)
+      call("ideas.groupRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or rename an idea group
+    #
+    # Operation `ideas.groupSave` (`POST /ideas/groups`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ideas_group_save(input = nil, request_headers: {}, **fields)
+      call("ideas.groupSave", input, request_headers: request_headers, **fields)
+    end
+
+    # List idea groups
+    #
+    # Operation `ideas.groups` (`GET /ideas/groups`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ideas_groups(input = nil, request_headers: {}, **fields)
+      call("ideas.groups", input, request_headers: request_headers, **fields)
+    end
+
     # List the ideas library
     #
     # Operation `ideas.list` (`GET /ideas`).
@@ -2166,6 +5853,51 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def ideas_list(input = nil, request_headers: {}, **fields)
       call("ideas.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete an idea
+    #
+    # Operation `ideas.remove` (`DELETE /ideas/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ideas_remove(input = nil, request_headers: {}, **fields)
+      call("ideas.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Change an idea
+    #
+    # Operation `ideas.update` (`PATCH /ideas/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `title`
+    # - `text`
+    # - `notes`
+    # - `mediaIds`
+    # - `tags`
+    # - `groupId`
+    # - `clientId`
+    # - `sourceUrl`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ideas_update(input = nil, request_headers: {}, **fields)
+      call("ideas.update", input, request_headers: request_headers, **fields)
+    end
+
+    # Mark an idea used or unused
+    #
+    # Operation `ideas.use` (`POST /ideas/{id}/use`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `used`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ideas_use(input = nil, request_headers: {}, **fields)
+      call("ideas.use", input, request_headers: request_headers, **fields)
     end
 
     # Edit or delete (text null) our answer to a review
@@ -2194,6 +5926,41 @@ module Indrava
       call("inbox.assign", input, request_headers: request_headers, **fields)
     end
 
+    # Assign many conversations
+    #
+    # Operation `inbox.assignMany` (`POST /inbox/assign/batch`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # - `assigneeId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_assign_many(input = nil, request_headers: {}, **fields)
+      call("inbox.assignMany", input, request_headers: request_headers, **fields)
+    end
+
+    # The channels the inbox reads
+    #
+    # Operation `inbox.channels` (`GET /inbox/channels`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_channels(input = nil, request_headers: {}, **fields)
+      call("inbox.channels", input, request_headers: request_headers, **fields)
+    end
+
+    # Ids of the conversations under one of our posts
+    #
+    # Operation `inbox.idsUnderPost` (`GET /inbox/posts/{postId}/ids`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `postId` (required)
+    # - `state`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_ids_under_post(input = nil, request_headers: {}, **fields)
+      call("inbox.idsUnderPost", input, request_headers: request_headers, **fields)
+    end
+
     # Put a label on conversations, or take it off
     #
     # Operation `inbox.labelMany` (`POST /inbox/labels/apply`).
@@ -2215,6 +5982,45 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def inbox_labels_list(input = nil, request_headers: {}, **fields)
       call("inbox.labels.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a label
+    #
+    # Operation `inbox.labels.remove` (`DELETE /inbox/labels/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_labels_remove(input = nil, request_headers: {}, **fields)
+      call("inbox.labels.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a label, or with `id` change one
+    #
+    # Operation `inbox.labels.save` (`POST /inbox/labels`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `parentId`
+    # - `color`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_labels_save(input = nil, request_headers: {}, **fields)
+      call("inbox.labels.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Conversations labelled since a date, per label
+    #
+    # Operation `inbox.labels.volume` (`GET /inbox/labels/volume`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `since` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_labels_volume(input = nil, request_headers: {}, **fields)
+      call("inbox.labels.volume", input, request_headers: request_headers, **fields)
     end
 
     # List inbox conversations, latest activity first
@@ -2253,6 +6059,45 @@ module Indrava
       call("inbox.moderate", input, request_headers: request_headers, **fields)
     end
 
+    # Add an internal note to a conversation
+    #
+    # Operation `inbox.notes.add` (`POST /inbox/{conversationId}/notes`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `conversationId` (required)
+    # - `body` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_notes_add(input = nil, request_headers: {}, **fields)
+      call("inbox.notes.add", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete an internal note
+    #
+    # Operation `inbox.notes.remove` (`DELETE /inbox/notes/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_notes_remove(input = nil, request_headers: {}, **fields)
+      call("inbox.notes.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Our published posts that have conversations
+    #
+    # Operation `inbox.posts` (`GET /inbox/posts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `onlyWithComments`
+    # - `channelId`
+    # - `limit`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_posts(input = nil, request_headers: {}, **fields)
+      call("inbox.posts", input, request_headers: request_headers, **fields)
+    end
+
     # Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review
     #
     # Operation `inbox.reply` (`POST /inbox/{id}/reply`).
@@ -2282,6 +6127,33 @@ module Indrava
       call("inbox.reviews", input, request_headers: request_headers, **fields)
     end
 
+    # Bookmark or unbookmark conversations
+    #
+    # Operation `inbox.saveMany` (`POST /inbox/bookmarks`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # - `saved` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_save_many(input = nil, request_headers: {}, **fields)
+      call("inbox.saveMany", input, request_headers: request_headers, **fields)
+    end
+
+    # A saved reply filled for a conversation
+    #
+    # Operation `inbox.savedReplies.fill` (`GET /inbox/saved-replies/{id}/fill`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `conversationId` (required)
+    # - `agent`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_saved_replies_fill(input = nil, request_headers: {}, **fields)
+      call("inbox.savedReplies.fill", input, request_headers: request_headers, **fields)
+    end
+
     # List the workspace's saved replies
     #
     # Operation `inbox.savedReplies.list` (`GET /inbox/saved-replies`).
@@ -2297,6 +6169,65 @@ module Indrava
       call("inbox.savedReplies.list", input, request_headers: request_headers, **fields)
     end
 
+    # Delete a saved reply
+    #
+    # Operation `inbox.savedReplies.remove` (`DELETE /inbox/saved-replies/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_saved_replies_remove(input = nil, request_headers: {}, **fields)
+      call("inbox.savedReplies.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a saved reply, or with `id` change one
+    #
+    # Operation `inbox.savedReplies.save` (`POST /inbox/saved-replies`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `title` (required)
+    # - `body` (required)
+    # - `collection`
+    # - `tags`
+    # - `clientId`
+    # - `personal`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_saved_replies_save(input = nil, request_headers: {}, **fields)
+      call("inbox.savedReplies.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Open or change a conversation's case
+    #
+    # Operation `inbox.setCase` (`PATCH /inbox/{id}/case`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `type`
+    # - `priority`
+    # - `status`
+    # - `description`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_set_case(input = nil, request_headers: {}, **fields)
+      call("inbox.setCase", input, request_headers: request_headers, **fields)
+    end
+
+    # Mark conversations read or unread
+    #
+    # Operation `inbox.setRead` (`POST /inbox/read`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # - `unread` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_set_read(input = nil, request_headers: {}, **fields)
+      call("inbox.setRead", input, request_headers: request_headers, **fields)
+    end
+
     # Mark conversations done, reopen them, or snooze them until a time
     #
     # Operation `inbox.setState` (`POST /inbox/state`).
@@ -2304,6 +6235,32 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def inbox_set_state(input = nil, request_headers: {}, **fields)
       call("inbox.setState", input, request_headers: request_headers, **fields)
+    end
+
+    # Mark many conversations done, open or snoozed
+    #
+    # Operation `inbox.setStateMany` (`POST /inbox/state/batch`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # - `state` (required)
+    # - `until`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_set_state_many(input = nil, request_headers: {}, **fields)
+      call("inbox.setStateMany", input, request_headers: request_headers, **fields)
+    end
+
+    # Draft a reply to a conversation with AI
+    #
+    # Operation `inbox.suggest` (`POST /inbox/{id}/draft`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_suggest(input = nil, request_headers: {}, **fields)
+      call("inbox.suggest", input, request_headers: request_headers, **fields)
     end
 
     # One conversation with its messages
@@ -2316,6 +6273,155 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def inbox_thread(input = nil, request_headers: {}, **fields)
       call("inbox.thread", input, request_headers: request_headers, **fields)
+    end
+
+    # What the AI answered or handed over on its own
+    #
+    # Operation `inboxIntel.autoLog` (`GET /inbox/auto-log`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `limit`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_auto_log(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.autoLog", input, request_headers: request_headers, **fields)
+    end
+
+    # The inbox's last day in numbers
+    #
+    # Operation `inboxIntel.briefing` (`GET /inbox/briefing`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_briefing(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.briefing", input, request_headers: request_headers, **fields)
+    end
+
+    # Rework a typed reply with AI
+    #
+    # Operation `inboxIntel.editDraft` (`POST /inbox/{id}/draft/edit`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `action` (required)
+    # - `draft` (required)
+    # - `option`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_edit_draft(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.editDraft", input, request_headers: request_headers, **fields)
+    end
+
+    # Business hours, per channel
+    #
+    # Operation `inboxIntel.hours.list` (`GET /settings/inbox/hours`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_hours_list(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.hours.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Remove a channel's business hours
+    #
+    # Operation `inboxIntel.hours.remove` (`DELETE /settings/inbox/hours/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_hours_remove(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.hours.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Set a channel's business hours
+    #
+    # Operation `inboxIntel.hours.save` (`PUT /settings/inbox/hours/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `timezone` (required)
+    # - `shifts` (required)
+    # - `holidays` (required)
+    # - `awayMessage` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_hours_save(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.hours.save", input, request_headers: request_headers, **fields)
+    end
+
+    # What is known about a conversation
+    #
+    # Operation `inboxIntel.insights` (`GET /inbox/{id}/insights`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_insights(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.insights", input, request_headers: request_headers, **fields)
+    end
+
+    # Inbox routing rules, in order
+    #
+    # Operation `inboxIntel.routing.list` (`GET /settings/inbox/routing`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_routing_list(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.routing.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Replace the inbox routing rules
+    #
+    # Operation `inboxIntel.routing.save` (`PUT /settings/inbox/routing`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `rules` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_routing_save(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.routing.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Correct the reading of a message
+    #
+    # Operation `inboxIntel.setSignal` (`PATCH /inbox/{id}/messages/{messageId}/signal`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `messageId` (required)
+    # - `sentiment`
+    # - `intent`
+    # - `spam`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_set_signal(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.setSignal", input, request_headers: request_headers, **fields)
+    end
+
+    # The inbox's settings
+    #
+    # Operation `inboxIntel.settings.get` (`GET /settings/inbox`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_settings_get(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.settings.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Change the inbox's settings
+    #
+    # Operation `inboxIntel.settings.save` (`PUT /settings/inbox`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `spamAutoDone` (required)
+    # - `slaMinutes` (required)
+    # - `openCap` (required)
+    # - `autoAnswer` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_settings_save(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.settings.save", input, request_headers: request_headers, **fields)
     end
 
     # Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score
@@ -2332,6 +6438,111 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def inbox_intel_stats(input = nil, request_headers: {}, **fields)
       call("inboxIntel.stats", input, request_headers: request_headers, **fields)
+    end
+
+    # Inbox numbers as CSV
+    #
+    # Operation `inboxIntel.statsCsv` (`GET /inbox/stats/csv`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # - `channelId`
+    # - `clientId`
+    # - `timezone`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_stats_csv(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.statsCsv", input, request_headers: request_headers, **fields)
+    end
+
+    # Suggest a reply in the workspace's voice, from its knowledge base
+    #
+    # Operation `inboxIntel.suggest` (`POST /inbox/{id}/suggest`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_suggest(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.suggest", input, request_headers: request_headers, **fields)
+    end
+
+    # Summarise a long conversation
+    #
+    # Operation `inboxIntel.summary` (`POST /inbox/{id}/summary`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_summary(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.summary", input, request_headers: request_headers, **fields)
+    end
+
+    # Inbox teams and their members
+    #
+    # Operation `inboxIntel.teams.list` (`GET /settings/inbox/teams`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_teams_list(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.teams.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete an inbox team
+    #
+    # Operation `inboxIntel.teams.remove` (`DELETE /settings/inbox/teams/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_teams_remove(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.teams.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create a team, or with `id` change one
+    #
+    # Operation `inboxIntel.teams.save` (`POST /settings/inbox/teams`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `userIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_teams_save(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.teams.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Group a period's comments into topics
+    #
+    # Operation `inboxIntel.themes` (`POST /inbox/themes`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # - `channelId`
+    # - `clientId`
+    # - `timezone`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_themes(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.themes", input, request_headers: request_headers, **fields)
+    end
+
+    # Translate one incoming message
+    #
+    # Operation `inboxIntel.translate` (`POST /inbox/{id}/messages/{messageId}/translate`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `messageId` (required)
+    # - `language` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def inbox_intel_translate(input = nil, request_headers: {}, **fields)
+      call("inboxIntel.translate", input, request_headers: request_headers, **fields)
     end
 
     # Who this key or token is: workspace, scopes, plan and timezone
@@ -2355,6 +6566,133 @@ module Indrava
       call("info.postAnalytics", input, request_headers: request_headers, **fields)
     end
 
+    # Add a question and answer
+    #
+    # Operation `knowledge.addFaq` (`POST /settings/knowledge/faqs`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `question` (required)
+    # - `answer` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_add_faq(input = nil, request_headers: {}, **fields)
+      call("knowledge.addFaq", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a TXT, MD or DOCX file
+    #
+    # Operation `knowledge.addFile` (`POST /settings/knowledge/files`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `name` (required)
+    # - `base64` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_add_file(input = nil, request_headers: {}, **fields)
+      call("knowledge.addFile", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a guidance or escalation rule
+    #
+    # Operation `knowledge.addRule` (`POST /settings/knowledge/rules`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `kind` (required)
+    # - `text` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_add_rule(input = nil, request_headers: {}, **fields)
+      call("knowledge.addRule", input, request_headers: request_headers, **fields)
+    end
+
+    # Add a web page, read now and every week
+    #
+    # Operation `knowledge.addSite` (`POST /settings/knowledge/sites`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `url` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_add_site(input = nil, request_headers: {}, **fields)
+      call("knowledge.addSite", input, request_headers: request_headers, **fields)
+    end
+
+    # Try the knowledge base on a question
+    #
+    # Operation `knowledge.ask` (`GET /settings/knowledge/ask`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `clientId`
+    # - `question` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_ask(input = nil, request_headers: {}, **fields)
+      call("knowledge.ask", input, request_headers: request_headers, **fields)
+    end
+
+    # Get one knowledge entry with its text
+    #
+    # Operation `knowledge.get` (`GET /settings/knowledge/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_get(input = nil, request_headers: {}, **fields)
+      call("knowledge.get", input, request_headers: request_headers, **fields)
+    end
+
+    # List the AI knowledge base
+    #
+    # Operation `knowledge.list` (`GET /settings/knowledge`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_list(input = nil, request_headers: {}, **fields)
+      call("knowledge.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Read a website entry again
+    #
+    # Operation `knowledge.refresh` (`POST /settings/knowledge/{id}/refresh`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_refresh(input = nil, request_headers: {}, **fields)
+      call("knowledge.refresh", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a knowledge entry
+    #
+    # Operation `knowledge.remove` (`DELETE /settings/knowledge/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_remove(input = nil, request_headers: {}, **fields)
+      call("knowledge.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Rewrite a question or rule
+    #
+    # Operation `knowledge.update` (`PATCH /settings/knowledge/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `title` (required)
+    # - `body` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def knowledge_update(input = nil, request_headers: {}, **fields)
+      call("knowledge.update", input, request_headers: request_headers, **fields)
+    end
+
     # What a channel's platform allows and how much is used
     #
     # Operation `limits.channel` (`GET /channels/{id}/limits`).
@@ -2365,6 +6703,33 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def limits_channel(input = nil, request_headers: {}, **fields)
       call("limits.channel", input, request_headers: request_headers, **fields)
+    end
+
+    # Claim a custom short-link domain
+    #
+    # Operation `links.addDomain` (`POST /links/domains`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `host` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_add_domain(input = nil, request_headers: {}, **fields)
+      call("links.addDomain", input, request_headers: request_headers, **fields)
+    end
+
+    # Connect a shortener account
+    #
+    # Operation `links.connectShortener` (`POST /links/shorteners`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `vendor` (required)
+    # - `label` (required)
+    # - `token` (required)
+    # - `domain` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_connect_shortener(input = nil, request_headers: {}, **fields)
+      call("links.connectShortener", input, request_headers: request_headers, **fields)
     end
 
     # Create a short link that is not tied to a post
@@ -2407,6 +6772,87 @@ module Indrava
       call("links.remove", input, request_headers: request_headers, **fields)
     end
 
+    # Remove a custom short-link domain or its claim
+    #
+    # Operation `links.removeDomain` (`DELETE /links/domains/{host}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `host` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_remove_domain(input = nil, request_headers: {}, **fields)
+      call("links.removeDomain", input, request_headers: request_headers, **fields)
+    end
+
+    # Disconnect a shortener
+    #
+    # Operation `links.removeShortener` (`DELETE /links/shorteners/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_remove_shortener(input = nil, request_headers: {}, **fields)
+      call("links.removeShortener", input, request_headers: request_headers, **fields)
+    end
+
+    # Choose the shortener one channel's links go through
+    #
+    # Operation `links.setChannelShortener` (`PUT /links/channels/{channelId}/shortener`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `shortenerId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_set_channel_shortener(input = nil, request_headers: {}, **fields)
+      call("links.setChannelShortener", input, request_headers: request_headers, **fields)
+    end
+
+    # Set or clear one channel's UTM template
+    #
+    # Operation `links.setChannelUtm` (`PUT /links/channels/{channelId}/utm`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `utm` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_set_channel_utm(input = nil, request_headers: {}, **fields)
+      call("links.setChannelUtm", input, request_headers: request_headers, **fields)
+    end
+
+    # Link settings: shortening, UTM templates, shorteners and custom domains
+    #
+    # Operation `links.settings` (`GET /links/settings`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_settings(input = nil, request_headers: {}, **fields)
+      call("links.settings", input, request_headers: request_headers, **fields)
+    end
+
+    # List the branded domains a shortener token can use
+    #
+    # Operation `links.shortenerDomains` (`POST /links/shorteners/domains`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `vendor` (required)
+    # - `token` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_shortener_domains(input = nil, request_headers: {}, **fields)
+      call("links.shortenerDomains", input, request_headers: request_headers, **fields)
+    end
+
+    # List connected shorteners (Bitly, Rebrandly, Dub, Short.io)
+    #
+    # Operation `links.shorteners` (`GET /links/shorteners`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_shorteners(input = nil, request_headers: {}, **fields)
+      call("links.shorteners", input, request_headers: request_headers, **fields)
+    end
+
     # Clicks per day and referrer, for one link or all of them
     #
     # Operation `links.stats` (`GET /links/stats`).
@@ -2419,6 +6865,427 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def links_stats(input = nil, request_headers: {}, **fields)
       call("links.stats", input, request_headers: request_headers, **fields)
+    end
+
+    # Change the workspace's link settings
+    #
+    # Operation `links.updateSettings` (`PATCH /links/settings`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `shorten`
+    # - `ask`
+    # - `utm`
+    # - `shortenerId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_update_settings(input = nil, request_headers: {}, **fields)
+      call("links.updateSettings", input, request_headers: request_headers, **fields)
+    end
+
+    # Verify a claimed domain by its DNS records
+    #
+    # Operation `links.verifyDomain` (`POST /links/domains/{host}/verify`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `host` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_verify_domain(input = nil, request_headers: {}, **fields)
+      call("links.verifyDomain", input, request_headers: request_headers, **fields)
+    end
+
+    # Reply to, like or repost a hit
+    #
+    # Operation `listening.actHit` (`POST /listening/hits/{id}/act`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `channelId` (required)
+    # - `action` (required)
+    # - `text`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_act_hit(input = nil, request_headers: {}, **fields)
+      call("listening.actHit", input, request_headers: request_headers, **fields)
+    end
+
+    # Reply to, like, repost or skip a watched post
+    #
+    # Operation `listening.actPost` (`POST /listening/feed/{id}/act`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `channelId` (required)
+    # - `action` (required)
+    # - `text`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_act_post(input = nil, request_headers: {}, **fields)
+      call("listening.actPost", input, request_headers: request_headers, **fields)
+    end
+
+    # Add an account to a watch list
+    #
+    # Operation `listening.addAccount` (`POST /listening/lists/{listId}/accounts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `listId` (required)
+    # - `network` (required)
+    # - `handle` (required)
+    # - `alert`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_add_account(input = nil, request_headers: {}, **fields)
+      call("listening.addAccount", input, request_headers: request_headers, **fields)
+    end
+
+    # Draft a reply to a hit
+    #
+    # Operation `listening.draftHit` (`POST /listening/hits/{id}/draft`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_draft_hit(input = nil, request_headers: {}, **fields)
+      call("listening.draftHit", input, request_headers: request_headers, **fields)
+    end
+
+    # Draft a reply to a watched post
+    #
+    # Operation `listening.draftPost` (`POST /listening/feed/{id}/draft`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_draft_post(input = nil, request_headers: {}, **fields)
+      call("listening.draftPost", input, request_headers: request_headers, **fields)
+    end
+
+    # The engagement feed
+    #
+    # Operation `listening.feed` (`GET /listening/feed`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_feed(input = nil, request_headers: {}, **fields)
+      call("listening.feed", input, request_headers: request_headers, **fields)
+    end
+
+    # Move a hit to the inbox
+    #
+    # Operation `listening.hitToInbox` (`POST /listening/hits/{id}/inbox`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `channelId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_hit_to_inbox(input = nil, request_headers: {}, **fields)
+      call("listening.hitToInbox", input, request_headers: request_headers, **fields)
+    end
+
+    # List listening hits
+    #
+    # Operation `listening.hits` (`GET /listening/hits`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `queryId`
+    # - `state`
+    # - `sentiment`
+    # - `before`
+    # - `limit`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_hits(input = nil, request_headers: {}, **fields)
+      call("listening.hits", input, request_headers: request_headers, **fields)
+    end
+
+    # List watch lists
+    #
+    # Operation `listening.lists` (`GET /listening/lists`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_lists(input = nil, request_headers: {}, **fields)
+      call("listening.lists", input, request_headers: request_headers, **fields)
+    end
+
+    # List the networks listening can search
+    #
+    # Operation `listening.networks` (`GET /listening/networks`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_networks(input = nil, request_headers: {}, **fields)
+      call("listening.networks", input, request_headers: request_headers, **fields)
+    end
+
+    # List saved listening searches
+    #
+    # Operation `listening.queries` (`GET /listening/queries`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_queries(input = nil, request_headers: {}, **fields)
+      call("listening.queries", input, request_headers: request_headers, **fields)
+    end
+
+    # Refresh the engagement feed
+    #
+    # Operation `listening.refreshFeed` (`POST /listening/feed/refresh`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_refresh_feed(input = nil, request_headers: {}, **fields)
+      call("listening.refreshFeed", input, request_headers: request_headers, **fields)
+    end
+
+    # Remove an account from its watch list
+    #
+    # Operation `listening.removeAccount` (`DELETE /listening/accounts/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_remove_account(input = nil, request_headers: {}, **fields)
+      call("listening.removeAccount", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a watch list
+    #
+    # Operation `listening.removeList` (`DELETE /listening/lists/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_remove_list(input = nil, request_headers: {}, **fields)
+      call("listening.removeList", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a saved search
+    #
+    # Operation `listening.removeQuery` (`DELETE /listening/queries/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_remove_query(input = nil, request_headers: {}, **fields)
+      call("listening.removeQuery", input, request_headers: request_headers, **fields)
+    end
+
+    # Run a saved search now
+    #
+    # Operation `listening.runQuery` (`POST /listening/queries/{id}/run`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_run_query(input = nil, request_headers: {}, **fields)
+      call("listening.runQuery", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a watch list
+    #
+    # Operation `listening.saveList` (`POST /listening/lists`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `kind` (required)
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_save_list(input = nil, request_headers: {}, **fields)
+      call("listening.saveList", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a saved listening search
+    #
+    # Operation `listening.saveQuery` (`POST /listening/queries`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `provider` (required)
+    # - `clientId`
+    # - `terms` (required)
+    # - `alert`
+    # - `active`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_save_query(input = nil, request_headers: {}, **fields)
+      call("listening.saveQuery", input, request_headers: request_headers, **fields)
+    end
+
+    # Mark a watched account as key
+    #
+    # Operation `listening.setAccount` (`PATCH /listening/accounts/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `alert` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_set_account(input = nil, request_headers: {}, **fields)
+      call("listening.setAccount", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the state of hits
+    #
+    # Operation `listening.setHitState` (`POST /listening/hits/state`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # - `state` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_set_hit_state(input = nil, request_headers: {}, **fields)
+      call("listening.setHitState", input, request_headers: request_headers, **fields)
+    end
+
+    # Mention volume per day
+    #
+    # Operation `listening.volume` (`GET /listening/volume`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `queryId`
+    # - `days`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def listening_volume(input = nil, request_headers: {}, **fields)
+      call("listening.volume", input, request_headers: request_headers, **fields)
+    end
+
+    # Add posts to a content list
+    #
+    # Operation `lists.addItems` (`POST /publishing/lists/{id}/items`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `items`
+    # - `text`
+    # - `at`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_add_items(input = nil, request_headers: {}, **fields)
+      call("lists.addItems", input, request_headers: request_headers, **fields)
+    end
+
+    # Export a content list as CSV
+    #
+    # Operation `lists.exportCsv` (`GET /publishing/lists/{id}/export`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_export_csv(input = nil, request_headers: {}, **fields)
+      call("lists.exportCsv", input, request_headers: request_headers, **fields)
+    end
+
+    # List a content list's items
+    #
+    # Operation `lists.items` (`GET /publishing/lists/{id}/items`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_items(input = nil, request_headers: {}, **fields)
+      call("lists.items", input, request_headers: request_headers, **fields)
+    end
+
+    # List content lists
+    #
+    # Operation `lists.list` (`GET /publishing/lists`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_list(input = nil, request_headers: {}, **fields)
+      call("lists.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a content list and its items
+    #
+    # Operation `lists.remove` (`DELETE /publishing/lists/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_remove(input = nil, request_headers: {}, **fields)
+      call("lists.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete one item of a content list
+    #
+    # Operation `lists.removeItem` (`DELETE /publishing/lists/items/{itemId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `itemId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_remove_item(input = nil, request_headers: {}, **fields)
+      call("lists.removeItem", input, request_headers: request_headers, **fields)
+    end
+
+    # Reorder a content list
+    #
+    # Operation `lists.reorder` (`PUT /publishing/lists/{id}/order`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `ids` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_reorder(input = nil, request_headers: {}, **fields)
+      call("lists.reorder", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a content list
+    #
+    # Operation `lists.save` (`POST /publishing/lists`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `clientId`
+    # - `channelIds` (required)
+    # - `presets`
+    # - `slots`
+    # - `repeat`
+    # - `autoPublish`
+    # - `enabled`
+    # - `seasonFrom`
+    # - `seasonUntil`
+    # - `minRestDays`
+    # - `weighted`
+    # - `rewrite`
+    # - `feedId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_save(input = nil, request_headers: {}, **fields)
+      call("lists.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Change one item of a content list
+    #
+    # Operation `lists.updateItem` (`PATCH /publishing/lists/items/{itemId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `itemId` (required)
+    # - `parts`
+    # - `paused`
+    # - `expiresAt`
+    # - `maxShares`
+    # - `reset`
+    # - `variations`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def lists_update_item(input = nil, request_headers: {}, **fields)
+      call("lists.updateItem", input, request_headers: request_headers, **fields)
     end
 
     # Look up the public profile of any account
@@ -2512,6 +7379,24 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def media_update(input = nil, request_headers: {}, **fields)
       call("media.update", input, request_headers: request_headers, **fields)
+    end
+
+    # Storage used and allowed
+    #
+    # Operation `media.usage` (`GET /media/storage`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_usage(input = nil, request_headers: {}, **fields)
+      call("media.usage", input, request_headers: request_headers, **fields)
+    end
+
+    # Files with work under way or failed
+    #
+    # Operation `mediaJobs.active` (`GET /media/processing`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_jobs_active(input = nil, request_headers: {}, **fields)
+      call("mediaJobs.active", input, request_headers: request_headers, **fields)
     end
 
     # Convert a file to fit a platform's media limits
@@ -2612,6 +7497,15 @@ module Indrava
       call("mediaJobs.job", input, request_headers: request_headers, **fields)
     end
 
+    # List the newest editing jobs
+    #
+    # Operation `mediaJobs.jobs` (`GET /media/jobs`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_jobs_jobs(input = nil, request_headers: {}, **fields)
+      call("mediaJobs.jobs", input, request_headers: request_headers, **fields)
+    end
+
     # Choose a video's preview picture
     #
     # Operation `mediaJobs.setThumbnail` (`POST /media/{id}/thumbnail`).
@@ -2667,6 +7561,25 @@ module Indrava
       call("mediaOrganise.files.move", input, request_headers: request_headers, **fields)
     end
 
+    # Star a file, or set its note, caption, credit, source or expiry
+    #
+    # Operation `mediaOrganise.files.setMeta` (`PATCH /media/{id}/meta`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `starred`
+    # - `note`
+    # - `caption`
+    # - `credit`
+    # - `sourceUrl`
+    # - `expiresAt`
+    # - `reviewed`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_organise_files_set_meta(input = nil, request_headers: {}, **fields)
+      call("mediaOrganise.files.setMeta", input, request_headers: request_headers, **fields)
+    end
+
     # List what uses a media file
     #
     # Operation `mediaOrganise.files.usedBy` (`GET /media/{id}/usage`).
@@ -2677,6 +7590,19 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def media_organise_files_used_by(input = nil, request_headers: {}, **fields)
       call("mediaOrganise.files.usedBy", input, request_headers: request_headers, **fields)
+    end
+
+    # Copy a folder to another client
+    #
+    # Operation `mediaOrganise.folders.clone` (`POST /media/folders/{id}/clone`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `clientId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_organise_folders_clone(input = nil, request_headers: {}, **fields)
+      call("mediaOrganise.folders.clone", input, request_headers: request_headers, **fields)
     end
 
     # Create a media folder
@@ -2777,6 +7703,56 @@ module Indrava
       call("mediaOrganise.labels.save", input, request_headers: request_headers, **fields)
     end
 
+    # Make an upload link for contributors
+    #
+    # Operation `mediaSubmit.create` (`POST /media/submit-links`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `label`
+    # - `clientId`
+    # - `folderId`
+    # - `days`
+    # - `maxFiles`
+    # - `consentText`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_submit_create(input = nil, request_headers: {}, **fields)
+      call("mediaSubmit.create", input, request_headers: request_headers, **fields)
+    end
+
+    # List upload links for contributors
+    #
+    # Operation `mediaSubmit.list` (`GET /media/submit-links`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_submit_list(input = nil, request_headers: {}, **fields)
+      call("mediaSubmit.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Switch off an upload link
+    #
+    # Operation `mediaSubmit.revoke` (`DELETE /media/submit-links/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def media_submit_revoke(input = nil, request_headers: {}, **fields)
+      call("mediaSubmit.revoke", input, request_headers: request_headers, **fields)
+    end
+
+    # Short handles for members without a name
+    #
+    # Operation `members.handles` (`GET /members/handles`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def members_handles(input = nil, request_headers: {}, **fields)
+      call("members.handles", input, request_headers: request_headers, **fields)
+    end
+
     # List the workspace's members
     #
     # Operation `members.list` (`GET /members`).
@@ -2826,6 +7802,15 @@ module Indrava
       call("notifications.feed", input, request_headers: request_headers, **fields)
     end
 
+    # Get the caller's email alerts
+    #
+    # Operation `notifications.get` (`GET /notifications/alerts`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def notifications_get(input = nil, request_headers: {}, **fields)
+      call("notifications.get", input, request_headers: request_headers, **fields)
+    end
+
     # Mark every notification as read
     #
     # Operation `notifications.markRead` (`POST /notifications/read`).
@@ -2833,6 +7818,52 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def notifications_mark_read(input = nil, request_headers: {}, **fields)
       call("notifications.markRead", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the caller's notification matrix
+    #
+    # Operation `notifications.matrix` (`GET /notifications/matrix`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def notifications_matrix(input = nil, request_headers: {}, **fields)
+      call("notifications.matrix", input, request_headers: request_headers, **fields)
+    end
+
+    # Switch one email alert for the caller
+    #
+    # Operation `notifications.setAlert` (`PUT /notifications/alerts/{kind}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `kind` (required)
+    # - `enabled` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def notifications_set_alert(input = nil, request_headers: {}, **fields)
+      call("notifications.setAlert", input, request_headers: request_headers, **fields)
+    end
+
+    # Set one row of the caller's notification matrix
+    #
+    # Operation `notifications.setRoute` (`PUT /notifications/matrix/{kind}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `kind` (required)
+    # - `bell`
+    # - `mail`
+    # - `push`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def notifications_set_route(input = nil, request_headers: {}, **fields)
+      call("notifications.setRoute", input, request_headers: request_headers, **fields)
+    end
+
+    # Count the caller's unread notifications
+    #
+    # Operation `notifications.unread` (`GET /notifications/unread`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def notifications_unread(input = nil, request_headers: {}, **fields)
+      call("notifications.unread", input, request_headers: request_headers, **fields)
     end
 
     # Where publishing is paused
@@ -2868,6 +7899,144 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def pause_resume(input = nil, request_headers: {}, **fields)
       call("pause.resume", input, request_headers: request_headers, **fields)
+    end
+
+    # Subscribe to an external calendar (iCal)
+    #
+    # Operation `planning.calendarAdd` (`POST /publishing/calendars`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `url` (required)
+    # - `shared`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_calendar_add(input = nil, request_headers: {}, **fields)
+      call("planning.calendarAdd", input, request_headers: request_headers, **fields)
+    end
+
+    # Fetch a calendar again now
+    #
+    # Operation `planning.calendarRefresh` (`POST /publishing/calendars/{id}/refresh`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_calendar_refresh(input = nil, request_headers: {}, **fields)
+      call("planning.calendarRefresh", input, request_headers: request_headers, **fields)
+    end
+
+    # Unsubscribe from a calendar
+    #
+    # Operation `planning.calendarRemove` (`DELETE /publishing/calendars/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_calendar_remove(input = nil, request_headers: {}, **fields)
+      call("planning.calendarRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Rename, recolour or hide a calendar
+    #
+    # Operation `planning.calendarUpdate` (`PATCH /publishing/calendars/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `name`
+    # - `color`
+    # - `hidden`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_calendar_update(input = nil, request_headers: {}, **fields)
+      call("planning.calendarUpdate", input, request_headers: request_headers, **fields)
+    end
+
+    # List subscribed external calendars
+    #
+    # Operation `planning.calendars` (`GET /publishing/calendars`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_calendars(input = nil, request_headers: {}, **fields)
+      call("planning.calendars", input, request_headers: request_headers, **fields)
+    end
+
+    # Calendar events besides posts
+    #
+    # Operation `planning.events` (`GET /publishing/calendar`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `from` (required)
+    # - `to` (required)
+    # - `zone`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_events(input = nil, request_headers: {}, **fields)
+      call("planning.events", input, request_headers: request_headers, **fields)
+    end
+
+    # Holiday countries shown on the calendar
+    #
+    # Operation `planning.holidays` (`GET /publishing/holidays`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_holidays(input = nil, request_headers: {}, **fields)
+      call("planning.holidays", input, request_headers: request_headers, **fields)
+    end
+
+    # Choose holiday countries
+    #
+    # Operation `planning.holidaysSet` (`PUT /publishing/holidays`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `countries` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_holidays_set(input = nil, request_headers: {}, **fields)
+      call("planning.holidaysSet", input, request_headers: request_headers, **fields)
+    end
+
+    # Which media files posts already use
+    #
+    # Operation `planning.mediaUsed` (`GET /media/used`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `ids` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_media_used(input = nil, request_headers: {}, **fields)
+      call("planning.mediaUsed", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a calendar note
+    #
+    # Operation `planning.noteRemove` (`DELETE /publishing/notes/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_note_remove(input = nil, request_headers: {}, **fields)
+      call("planning.noteRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a calendar note
+    #
+    # Operation `planning.noteSave` (`POST /publishing/notes`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `title` (required)
+    # - `body`
+    # - `color`
+    # - `clientId`
+    # - `day` (required)
+    # - `repeat`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def planning_note_save(input = nil, request_headers: {}, **fields)
+      call("planning.noteSave", input, request_headers: request_headers, **fields)
     end
 
     # List what happened to a post
@@ -2968,6 +8137,23 @@ module Indrava
       call("postNotes.save", input, request_headers: request_headers, **fields)
     end
 
+    # Post a published Instagram reel again with a new cover
+    #
+    # Operation `postRepost.repost` (`POST /posts/{id}/targets/{targetId}/repost`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `targetId` (required)
+    # - `coverSecond`
+    # - `coverMediaId`
+    # - `cover`
+    # - `confirm`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def post_repost_repost(input = nil, request_headers: {}, **fields)
+      call("postRepost.repost", input, request_headers: request_headers, **fields)
+    end
+
     # Get the workspace's post rules and custom fields
     #
     # Operation `postRules.get` (`GET /posts/rules`).
@@ -2975,6 +8161,47 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def post_rules_get(input = nil, request_headers: {}, **fields)
       call("postRules.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a custom post field
+    #
+    # Operation `postRules.removeField` (`DELETE /settings/post-fields/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def post_rules_remove_field(input = nil, request_headers: {}, **fields)
+      call("postRules.removeField", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the workspace's post rules
+    #
+    # Operation `postRules.save` (`PUT /settings/post-rules`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `minTags` (required)
+    # - `banned` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def post_rules_save(input = nil, request_headers: {}, **fields)
+      call("postRules.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a custom post field
+    #
+    # Operation `postRules.saveField` (`POST /settings/post-fields`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `kind` (required)
+    # - `options`
+    # - `position`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def post_rules_save_field(input = nil, request_headers: {}, **fields)
+      call("postRules.saveField", input, request_headers: request_headers, **fields)
     end
 
     # Set the custom fields of a post
@@ -3014,6 +8241,32 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def post_tags_add(input = nil, request_headers: {}, **fields)
       call("postTags.add", input, request_headers: request_headers, **fields)
+    end
+
+    # Take a tag off many posts, whatever their status
+    #
+    # Operation `postTags.remove` (`POST /tags/{tagId}/posts/remove`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `tagId` (required)
+    # - `postIds` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def post_tags_remove(input = nil, request_headers: {}, **fields)
+      call("postTags.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # The publish attempts of one channel of a post
+    #
+    # Operation `posts.attempts` (`GET /posts/{id}/targets/{targetId}/attempts`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # - `targetId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def posts_attempts(input = nil, request_headers: {}, **fields)
+      call("posts.attempts", input, request_headers: request_headers, **fields)
     end
 
     # Create or update up to 100 posts in one call
@@ -3097,6 +8350,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `id` (required)
+    # - `include`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_get(input = nil, request_headers: {}, **fields)
@@ -3124,6 +8378,7 @@ module Indrava
     # - `fieldValue`
     # - `cursor`
     # - `limit`
+    # - `include`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_list(input = nil, request_headers: {}, **fields)
@@ -3146,6 +8401,18 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def posts_patch(input = nil, request_headers: {}, **fields)
       call("posts.patch", input, request_headers: request_headers, **fields)
+    end
+
+    # How each channel will show a post
+    #
+    # Operation `posts.preview` (`GET /posts/{id}/preview`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def posts_preview(input = nil, request_headers: {}, **fields)
+      call("posts.preview", input, request_headers: request_headers, **fields)
     end
 
     # Move a post to the trash, or remove it from some of its channels
@@ -3180,6 +8447,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `id` (required)
+    # - `targetIds`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_retry(input = nil, request_headers: {}, **fields)
@@ -3193,14 +8461,22 @@ module Indrava
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `id`
     # - `parts` (required)
-    # - `targets` (required)
+    # - `targets`
     # - `action` (required)
     # - `scheduledAt`
     # - `tagIds`
     # - `clientId`
     # - `aiGenerated`
+    # - `cover`
     # - `idempotencyKey`
+    # - `standard`
+    # - `autoFit`
+    # - `channelIds`
+    # - `channelSetId`
+    # - `providers`
     # - `allowDuplicate`
+    # - `dryRun`
+    # - `mediaAsync`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_save(input = nil, request_headers: {}, **fields)
@@ -3228,12 +8504,70 @@ module Indrava
     # Operation `posts.validate` (`POST /posts/validate`).
     #
     # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
     # - `parts` (required)
-    # - `targets` (required)
+    # - `targets`
+    # - `clientId`
+    # - `aiGenerated`
+    # - `cover`
+    # - `standard`
+    # - `autoFit`
+    # - `channelIds`
+    # - `channelSetId`
+    # - `providers`
+    # - `preview`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_validate(input = nil, request_headers: {}, **fields)
       call("posts.validate", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the caller's own display and quiet-hour choices
+    #
+    # Operation `preferences.get` (`GET /notifications/preferences`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def preferences_get(input = nil, request_headers: {}, **fields)
+      call("preferences.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the caller's own timezone and clock
+    #
+    # Operation `preferences.set` (`PUT /notifications/preferences/display`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `timezone` (required)
+    # - `clock` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def preferences_set(input = nil, request_headers: {}, **fields)
+      call("preferences.set", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the caller's interface language
+    #
+    # Operation `preferences.setLanguage` (`PUT /notifications/preferences/language`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `language` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def preferences_set_language(input = nil, request_headers: {}, **fields)
+      call("preferences.setLanguage", input, request_headers: request_headers, **fields)
+    end
+
+    # Set the caller's quiet hours and mail switch
+    #
+    # Operation `preferences.setNotify` (`PUT /notifications/preferences/quiet-hours`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `quietFrom` (required)
+    # - `quietTo` (required)
+    # - `mailOff` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def preferences_set_notify(input = nil, request_headers: {}, **fields)
+      call("preferences.setNotify", input, request_headers: request_headers, **fields)
     end
 
     # Best times to post on a channel
@@ -3380,6 +8714,15 @@ module Indrava
       call("queue.status", input, request_headers: request_headers, **fields)
     end
 
+    # Time zones of the channels' queues
+    #
+    # Operation `queue.zones` (`GET /slots/zones`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def queue_zones(input = nil, request_headers: {}, **fields)
+      call("queue.zones", input, request_headers: request_headers, **fields)
+    end
+
     # Start a recurring series
     #
     # Operation `recurring.create` (`POST /posts/series`).
@@ -3387,6 +8730,9 @@ module Indrava
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `parts` (required)
     # - `targets` (required)
+    # - `cover`
+    # - `standard`
+    # - `autoFit`
     # - `rule` (required)
     # - `tagIds`
     # - `startAt` (required)
@@ -3403,6 +8749,18 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def recurring_list(input = nil, request_headers: {}, **fields)
       call("recurring.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Preview the next occurrences of each series
+    #
+    # Operation `recurring.next` (`GET /posts/series/next`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `count`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def recurring_next(input = nil, request_headers: {}, **fields)
+      call("recurring.next", input, request_headers: request_headers, **fields)
     end
 
     # Skip the next occurrence, end a series, or delete it
@@ -3426,6 +8784,9 @@ module Indrava
     # - `id` (required)
     # - `parts` (required)
     # - `targets` (required)
+    # - `cover`
+    # - `standard`
+    # - `autoFit`
     # - `rule` (required)
     # - `tagIds`
     # - `startAt`
@@ -3434,6 +8795,67 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def recurring_update(input = nil, request_headers: {}, **fields)
       call("recurring.update", input, request_headers: request_headers, **fields)
+    end
+
+    # Get a report's layout as blocks
+    #
+    # Operation `reports.blocksOf` (`GET /reports/{id}/blocks`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_blocks_of(input = nil, request_headers: {}, **fields)
+      call("reports.blocksOf", input, request_headers: request_headers, **fields)
+    end
+
+    # Make a PPTX or XLSX of a run
+    #
+    # Operation `reports.fileMake` (`POST /reports/runs/{runId}/files`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `runId` (required)
+    # - `kind` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_file_make(input = nil, request_headers: {}, **fields)
+      call("reports.fileMake", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a generated report file
+    #
+    # Operation `reports.fileRemove` (`DELETE /reports/files/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_file_remove(input = nil, request_headers: {}, **fields)
+      call("reports.fileRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # List generated report files
+    #
+    # Operation `reports.files` (`GET /reports/files`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `reportId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_files(input = nil, request_headers: {}, **fields)
+      call("reports.files", input, request_headers: request_headers, **fields)
+    end
+
+    # Draft a report layout from a sentence
+    #
+    # Operation `reports.fromPrompt` (`POST /reports/layout-from-prompt`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `prompt` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_from_prompt(input = nil, request_headers: {}, **fields)
+      call("reports.fromPrompt", input, request_headers: request_headers, **fields)
     end
 
     # Generate a report now
@@ -3458,6 +8880,30 @@ module Indrava
       call("reports.list", input, request_headers: request_headers, **fields)
     end
 
+    # Delete a report
+    #
+    # Operation `reports.remove` (`DELETE /reports/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_remove(input = nil, request_headers: {}, **fields)
+      call("reports.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Withdraw a run's public link
+    #
+    # Operation `reports.revoke` (`DELETE /reports/runs/{runId}/share`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `runId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_revoke(input = nil, request_headers: {}, **fields)
+      call("reports.revoke", input, request_headers: request_headers, **fields)
+    end
+
     # List generated reports, newest first
     #
     # Operation `reports.runs` (`GET /reports/runs`).
@@ -3468,6 +8914,125 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def reports_runs(input = nil, request_headers: {}, **fields)
       call("reports.runs", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a report
+    #
+    # Operation `reports.save` (`POST /reports`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `clientId`
+    # - `period` (required)
+    # - `sections`
+    # - `branding` (required)
+    # - `schedule`
+    # - `blocks`
+    # - `range`
+    # - `compare`
+    # - `lang`
+    # - `replyTo`
+    # - `message`
+    # - `summary`
+    # - `recipients`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_save(input = nil, request_headers: {}, **fields)
+      call("reports.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Make a public link to a run
+    #
+    # Operation `reports.share` (`POST /reports/runs/{runId}/share`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `runId` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_share(input = nil, request_headers: {}, **fields)
+      call("reports.share", input, request_headers: request_headers, **fields)
+    end
+
+    # Draft the takeaways of a report
+    #
+    # Operation `reports.summarise` (`POST /reports/{id}/summary`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_summarise(input = nil, request_headers: {}, **fields)
+      call("reports.summarise", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a saved template
+    #
+    # Operation `reports.templateRemove` (`DELETE /reports/templates/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_template_remove(input = nil, request_headers: {}, **fields)
+      call("reports.templateRemove", input, request_headers: request_headers, **fields)
+    end
+
+    # Save a layout as a template
+    #
+    # Operation `reports.templateSave` (`POST /reports/templates`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `name` (required)
+    # - `blocks` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_template_save(input = nil, request_headers: {}, **fields)
+      call("reports.templateSave", input, request_headers: request_headers, **fields)
+    end
+
+    # List report templates
+    #
+    # Operation `reports.templates` (`GET /reports/templates`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_templates(input = nil, request_headers: {}, **fields)
+      call("reports.templates", input, request_headers: request_headers, **fields)
+    end
+
+    # Mail the report to yourself
+    #
+    # Operation `reports.testSend` (`POST /reports/{id}/test-send`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def reports_test_send(input = nil, request_headers: {}, **fields)
+      call("reports.testSend", input, request_headers: request_headers, **fields)
+    end
+
+    # Check how a headline shows in search results
+    #
+    # Operation `research.headline` (`POST /ai/research/headline`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `text` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def research_headline(input = nil, request_headers: {}, **fields)
+      call("research.headline", input, request_headers: request_headers, **fields)
+    end
+
+    # Research a topic's keywords, questions and hashtags
+    #
+    # Operation `research.topic` (`POST /ai/research/topic`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `topic` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def research_topic(input = nil, request_headers: {}, **fields)
+      call("research.topic", input, request_headers: request_headers, **fields)
     end
 
     # Create a share link for a post, or for a client's posts awaiting approval
@@ -3535,6 +9100,32 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def set_templates_save(input = nil, request_headers: {}, **fields)
       call("setTemplates.save", input, request_headers: request_headers, **fields)
+    end
+
+    # Get the workspace's scheduling settings
+    #
+    # Operation `settings.get` (`GET /settings`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def settings_get(input = nil, request_headers: {}, **fields)
+      call("settings.get", input, request_headers: request_headers, **fields)
+    end
+
+    # Change the workspace's scheduling settings
+    #
+    # Operation `settings.update` (`PATCH /settings`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `timezone`
+    # - `weekStart`
+    # - `defaultPostTime`
+    # - `slotGapMinutes`
+    # - `naturalTimes`
+    # - `queueLowBelow`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def settings_update(input = nil, request_headers: {}, **fields)
+      call("settings.update", input, request_headers: request_headers, **fields)
     end
 
     # List signatures
@@ -3666,6 +9257,49 @@ module Indrava
       call("snippets.save", input, request_headers: request_headers, **fields)
     end
 
+    # Import a stock result into the library
+    #
+    # Operation `stock.attach` (`POST /media/stock`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `source` (required)
+    # - `url` (required)
+    # - `description`
+    # - `authorName`
+    # - `pageUrl`
+    # - `track`
+    # - `clientId`
+    # - `folderId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def stock_attach(input = nil, request_headers: {}, **fields)
+      call("stock.attach", input, request_headers: request_headers, **fields)
+    end
+
+    # Search stock media
+    #
+    # Operation `stock.search` (`GET /media/stock`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `source` (required)
+    # - `query` (required)
+    # - `kind` (required)
+    # - `page`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def stock_search(input = nil, request_headers: {}, **fields)
+      call("stock.search", input, request_headers: request_headers, **fields)
+    end
+
+    # List stock media sources
+    #
+    # Operation `stock.sources` (`GET /media/stock/sources`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def stock_sources(input = nil, request_headers: {}, **fields)
+      call("stock.sources", input, request_headers: request_headers, **fields)
+    end
+
     # List tags
     #
     # Operation `tags.list` (`GET /tags`).
@@ -3771,6 +9405,55 @@ module Indrava
       call("tasks.update", input, request_headers: request_headers, **fields)
     end
 
+    # What is waiting for the caller
+    #
+    # Operation `tasks.waiting` (`GET /posts/waiting`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def tasks_waiting(input = nil, request_headers: {}, **fields)
+      call("tasks.waiting", input, request_headers: request_headers, **fields)
+    end
+
+    # Find public Instagram posts to reuse
+    #
+    # Operation `ugc.find` (`GET /media/ugc`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `mode` (required)
+    # - `query`
+    # - `clientId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ugc_find(input = nil, request_headers: {}, **fields)
+      call("ugc.find", input, request_headers: request_headers, **fields)
+    end
+
+    # Save a public post's media to the library
+    #
+    # Operation `ugc.save` (`POST /media/ugc`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `mediaUrl` (required)
+    # - `postUrl`
+    # - `author`
+    # - `caption`
+    # - `clientId`
+    # - `folderId`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def ugc_save(input = nil, request_headers: {}, **fields)
+      call("ugc.save", input, request_headers: request_headers, **fields)
+    end
+
+    # The workspace's X credits balance and what one X post costs
+    #
+    # Operation `usage.credits` (`GET /usage/credits`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def usage_credits(input = nil, request_headers: {}, **fields)
+      call("usage.credits", input, request_headers: request_headers, **fields)
+    end
+
     # The workspace's plan and what it has used of each limit
     #
     # Operation `usage.get` (`GET /usage`).
@@ -3778,6 +9461,46 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def usage_get(input = nil, request_headers: {}, **fields)
       call("usage.get", input, request_headers: request_headers, **fields)
+    end
+
+    # List saved views
+    #
+    # Operation `views.list` (`GET /posts/views`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `kind` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def views_list(input = nil, request_headers: {}, **fields)
+      call("views.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a saved view
+    #
+    # Operation `views.remove` (`DELETE /posts/views/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def views_remove(input = nil, request_headers: {}, **fields)
+      call("views.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a saved view
+    #
+    # Operation `views.save` (`POST /posts/views`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `kind` (required)
+    # - `name` (required)
+    # - `filters` (required)
+    # - `shared`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def views_save(input = nil, request_headers: {}, **fields)
+      call("views.save", input, request_headers: request_headers, **fields)
     end
 
     # Make a watermarked copy of a picture or video
@@ -3793,6 +9516,21 @@ module Indrava
       call("watermarks.apply", input, request_headers: request_headers, **fields)
     end
 
+    # Set which watermark a channel stamps automatically
+    #
+    # Operation `watermarks.assign` (`PUT /settings/watermarks/channels/{channelId}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `watermarkId` (required)
+    # - `images`
+    # - `videos`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def watermarks_assign(input = nil, request_headers: {}, **fields)
+      call("watermarks.assign", input, request_headers: request_headers, **fields)
+    end
+
     # List the saved watermarks
     #
     # Operation `watermarks.list` (`GET /media/watermarks`).
@@ -3800,6 +9538,37 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def watermarks_list(input = nil, request_headers: {}, **fields)
       call("watermarks.list", input, request_headers: request_headers, **fields)
+    end
+
+    # Delete a watermark
+    #
+    # Operation `watermarks.remove` (`DELETE /settings/watermarks/{id}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def watermarks_remove(input = nil, request_headers: {}, **fields)
+      call("watermarks.remove", input, request_headers: request_headers, **fields)
+    end
+
+    # Create or update a watermark
+    #
+    # Operation `watermarks.save` (`POST /settings/watermarks`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `id`
+    # - `name` (required)
+    # - `mediaId` (required)
+    # - `fx` (required)
+    # - `fy` (required)
+    # - `sizePct` (required)
+    # - `opacityPct` (required)
+    # - `marginPct` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def watermarks_save(input = nil, request_headers: {}, **fields)
+      call("watermarks.save", input, request_headers: request_headers, **fields)
     end
 
     # Add a webhook endpoint
@@ -3921,6 +9690,24 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def webhooks_update(input = nil, request_headers: {}, **fields)
       call("webhooks.update", input, request_headers: request_headers, **fields)
+    end
+
+    # Whether the workspace is scheduled for deletion
+    #
+    # Operation `workspaceDeletion.get` (`GET /settings/deletion`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def workspace_deletion_get(input = nil, request_headers: {}, **fields)
+      call("workspaceDeletion.get", input, request_headers: request_headers, **fields)
+    end
+
+    # X credits: balance, prices and the latest entries
+    #
+    # Operation `xCredits.status` (`GET /usage/credits/entries`).
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def x_credits_status(input = nil, request_headers: {}, **fields)
+      call("xCredits.status", input, request_headers: request_headers, **fields)
     end
   end
 end

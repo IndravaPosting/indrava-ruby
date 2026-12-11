@@ -11,6 +11,8 @@ require_relative "version"
 
 module Indrava
   DEFAULT_BASE_URL = "https://api.indrava.net"
+  # The statuses a post leaves only when a person acts.
+  SETTLED = %w[published failed partial].freeze
 
   # What a transport answers with.
   Response = Struct.new(:status, :body, :headers)
@@ -40,10 +42,11 @@ module Indrava
     end
 
     # Calls an operation by its id: `client.call("posts.get", id: "...")`.
-    def call(operation, input = nil, request_headers: {}, **fields)
+    # `full: true` answers `[body, headers]`.
+    def call(operation, input = nil, request_headers: {}, full: false, **fields)
       verb, path, body = build_request(operation, (input || {}).merge(fields))
       extra = body ? { "Content-Type" => "application/json" } : {}
-      send_request(verb, "#{@base_url}/api/v1#{path}", extra.merge(request_headers), body)
+      send_request(verb, "#{@base_url}/api/v1#{path}", extra.merge(request_headers), body, full: full)
     end
 
     # Every item of a list that pages with `cursor` (`posts.list`, `media.list`), page after page.
@@ -54,11 +57,114 @@ module Indrava
       query = input.transform_keys(&:to_s)
       query["limit"] ||= 100
       loop do
-        page = call(operation, query)
+        page, headers = call(operation, query, full: true)
         page.each(&block)
-        break if page.size < query["limit"]
+        # the server says where the next page starts; an older one only fills the page
+        following = headers.to_h.transform_keys(&:downcase)["x-next-cursor"]
+        if following && !following.empty?
+          query["cursor"] = following
+        else
+          break if page.size < query["limit"]
 
-        query["cursor"] = page.last["id"]
+          query["cursor"] = page.last["id"]
+        end
+      end
+    end
+
+    # Adds a file of any size through the resumable upload, piece by piece (straight to the storage
+    # where the server offers it), going on from where it stopped after a dropped connection.
+    # `source`: the bytes as a String, or an IO (a File is read piece by piece).
+    # `resume`: the `uploadId` of an upload started earlier; the block gets
+    # `{ "uploadId", "sent", "size" }` after each piece.
+    def upload_file(source, name = nil, client_id: nil, resume: nil, &on_progress)
+      size = source.respond_to?(:read) ? source.size : source.bytesize
+      name ||= File.basename(source.path) if source.respond_to?(:path)
+      read = lambda do |offset, count|
+        next source.byteslice(offset, count) unless source.respond_to?(:read)
+
+        source.seek(offset)
+        source.read(count).to_s
+      end
+      # the resumable upload lives outside /api/v1, beside /media/upload
+      base = "#{@base_url}/media/uploads"
+      if resume
+        id = resume
+        offset = send_request("GET", "#{base}/#{id}", {}, nil)["offset"]
+        chunk = 16 * 1024**2
+        # a piece is 16 MB on every server so far; `direct` is found out by asking for a piece's address
+        direct = begin
+          send_request("GET", "#{base}/#{id}/part?offset=#{offset}", {}, nil)
+          true
+        rescue ApiError
+          false
+        end
+      else
+        made = send_request("POST", base, { "Content-Type" => "application/json" },
+                            JSON.generate({ name: name || "upload", size: size, clientId: client_id }.compact))
+        id, chunk, direct = made.values_at("id", "chunkBytes", "direct")
+        offset = 0
+      end
+      failures = 0
+      while offset < size
+        piece = read.call(offset, chunk)
+        begin
+          if direct
+            url = send_request("GET", "#{base}/#{id}/part?offset=#{offset}", {}, nil)["url"]
+            # a presigned address: our bearer must not go to the store
+            put = @transport.call("PUT", url, {}, piece)
+            raise ApiError.new(put.status, { "message" => "The storage refused a piece" }) if put.status >= 400
+
+            offset += piece.bytesize
+          else
+            answer = begin
+              send_request("PATCH", "#{base}/#{id}", { "Upload-Offset" => offset.to_s, "Content-Type" => "application/offset+octet-stream" }, piece)
+            rescue ApiError => e
+              # 409: the server has more or less than we thought; it says how much
+              raise unless e.status == 409
+
+              e.body
+            end
+            offset = (answer.is_a?(Hash) && answer["offset"]) || offset
+          end
+          failures = 0
+        rescue StandardError => e
+          raise if e.is_a?(ApiError) && e.status < 500 && e.status != 429
+
+          failures += 1
+          raise if failures > 5
+
+          @sleeper.call(2**failures)
+          # where the server is now: a piece that arrived before the line dropped is not sent again
+          offset = send_request("GET", "#{base}/#{id}", {}, nil)["offset"]
+        end
+        on_progress&.call({ "uploadId" => id, "sent" => offset, "size" => size })
+      end
+      send_request("POST", "#{base}/#{id}/complete", {}, nil)
+    end
+
+    # Adds a file from a public address (`POST /media/import`).
+    def import_url(url, **options)
+      call("media.importUrl", options.merge(url: url))
+    end
+
+    # The file once the library has it: waits while `GET /media/{id}` answers 404.
+    def wait_for_media(id, timeout: 600, interval: 2)
+      wait_for("media #{id}", timeout, interval) do
+        call("media.get", id: id)
+      rescue ApiError => e
+        raise unless e.status == 404
+      end
+    end
+
+    # The post once every channel is done: published, failed, partly published, or a draft again
+    # after its `mediaAsync` files failed. Polls `GET /posts/{id}` with a growing pause (from
+    # `interval` seconds to 30); the targets carry `remoteUrl`, `error` and `errorCode`.
+    # Raises Indrava::Error when `timeout` seconds pass first.
+    def wait_until_settled(post_id, timeout: 600, interval: 2)
+      wait_for("post #{post_id}", timeout, interval) do
+        post = call("posts.get", id: post_id)
+        # a draft with a problem: its `mediaAsync` files could not be fetched
+        post if SETTLED.include?(post["status"]) || (post["status"] == "draft" && post["draftProblem"])
       end
     end
 
@@ -74,6 +180,19 @@ module Indrava
     end
 
     private
+
+    def wait_for(what, timeout, interval)
+      clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+      deadline = clock.call + timeout
+      loop do
+        found = yield
+        return found unless found.nil?
+        raise Error, "Timed out waiting for #{what}" if clock.call + interval > deadline
+
+        @sleeper.call(interval)
+        interval = [interval * 1.5, 30].min
+      end
+    end
 
     # The HTTP request of an operation: method, path under /api/v1 with its query, JSON body.
     def build_request(operation, input)
@@ -108,14 +227,14 @@ module Indrava
       end
     end
 
-    def send_request(verb, url, headers, body)
+    def send_request(verb, url, headers, body, full: false)
       attempt = 0
       begin
         token = @api_key.respond_to?(:call) ? @api_key.call : @api_key
         response = @transport.call(verb, url, { "Authorization" => "Bearer #{token}", "Accept" => "application/json", "User-Agent" => "indrava-ruby/#{VERSION}" }.merge(headers), body)
         raise error_for(response) if response.status >= 400
 
-        parse(response.body)
+        full ? [parse(response.body), response.headers] : parse(response.body)
       rescue ApiError => e
         raise unless e.status == 429 && attempt < @max_retries
 

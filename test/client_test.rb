@@ -2,6 +2,7 @@
 
 require "minitest/autorun"
 require "openssl"
+require "stringio"
 require "indrava"
 
 class ClientTest < Minitest::Test
@@ -22,7 +23,7 @@ class ClientTest < Minitest::Test
 
   def test_every_operation_has_a_method
     methods = Indrava::Operations.instance_methods(false)
-    assert_equal 270, Indrava::OPERATIONS.size
+    assert_equal 686, Indrava::OPERATIONS.size
     assert_equal Indrava::OPERATIONS.size, methods.size
     assert_respond_to client(->(*) {}), :posts_save
   end
@@ -97,6 +98,49 @@ class ClientTest < Minitest::Test
     ids = client(transport).pages("posts.list", limit: 2).map { |p| p["id"] }
     assert_equal %w[a b c], ids
     assert_includes seen[1][:url], "cursor=b"
+  end
+
+  def test_pages_follow_the_next_cursor_header
+    transport, seen = fake(Indrava::Response.new(200, '[{"id":"a"}]', { "X-Next-Cursor" => "z" }), [{ "id" => "c" }])
+    assert_equal %w[a c], client(transport).pages("posts.list", limit: 2).map { |p| p["id"] }
+    assert_includes seen[1][:url], "cursor=z"
+    assert_equal 2, seen.size
+  end
+
+  def test_upload_file_resumes_after_a_409
+    transport, seen = fake({ "id" => "u1", "chunkBytes" => 4, "direct" => false },
+                           Indrava::Response.new(409, '{"offset":2}', {}), { "offset" => 6 }, { "id" => "m1" })
+    progress = []
+    assert_equal({ "id" => "m1" }, client(transport).upload_file("abcdef", "a.bin") { |p| progress << p["sent"] })
+    assert_equal({ "name" => "a.bin", "size" => 6 }, JSON.parse(seen[0][:body]))
+    assert_equal ["2", "cdef"], [seen[2][:headers]["Upload-Offset"], seen[2][:body]]
+    assert_equal "http://x/media/uploads/u1/complete", seen[3][:url]
+    assert_equal [2, 6], progress
+  end
+
+  def test_upload_file_direct_puts_without_the_bearer
+    transport, seen = fake({ "id" => "u1", "chunkBytes" => 8, "direct" => true }, { "url" => "http://store/p" }, "", { "id" => "m1" })
+    assert_equal({ "id" => "m1" }, client(transport).upload_file(StringIO.new("abc"), "a"))
+    assert_equal ["PUT", "http://store/p", {}], seen[2].values_at(:verb, :url, :headers)
+  end
+
+  def test_import_url_and_wait_for_media
+    transport, seen = fake({ "id" => "m1" }, Indrava::Response.new(404, '{"code":"NOT_FOUND"}', {}), { "id" => "m1" })
+    c = client(transport)
+    assert_equal({ "id" => "m1" }, c.import_url("https://e/x.png", name: "x"))
+    assert_equal({ "name" => "x", "url" => "https://e/x.png" }, JSON.parse(seen[0][:body]))
+    assert_equal({ "id" => "m1" }, c.wait_for_media("m1"))
+    assert_equal 3, seen.size
+  end
+
+  def test_wait_until_settled
+    transport, = fake({ "status" => "publishing" }, { "status" => "draft" }, { "status" => "partial" })
+    waits = []
+    c = Indrava::Client.new("k", base_url: "http://x", transport: transport, sleeper: ->(s) { waits << s })
+    assert_equal "partial", c.wait_until_settled("p1")["status"]
+    assert_equal [2, 3.0], waits
+    transport, = fake({ "status" => "publishing" })
+    assert_raises(Indrava::Error) { client(transport).wait_until_settled("p1", timeout: 1) }
   end
 
   def test_upload

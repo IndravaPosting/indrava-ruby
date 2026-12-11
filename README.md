@@ -4,7 +4,7 @@
 [![Gem](https://img.shields.io/gem/v/indrava.svg)](https://rubygems.org/gems/indrava)
 
 The Ruby client for the [Indrava](https://indrava.net) API: schedule and publish social media posts,
-manage channels, media, approvals, the inbox and analytics. One method per API operation (all 270),
+manage channels, media, approvals, the inbox and analytics. One method per API operation (all 686),
 retries on 429, `net/http` only, no dependencies. Ruby 3.1 or newer.
 
 ## Install
@@ -48,7 +48,14 @@ scope a key only saves drafts.
 - Answers are the decoded JSON (hashes with string keys, arrays); an export answers its text.
 - Errors: a refusal raises `Indrava::ApiError` with `status`, `code`, `data`, `body` and, on a 429,
   `retry_after`. A 429 is retried `max_retries:` times (default 2), waiting for `Retry-After`.
-- `client.pages("posts.list", status: ["scheduled"])` is an Enumerator over every item, following the cursor.
+- `client.pages("posts.list", status: ["scheduled"])` is an Enumerator over every item, following the cursor (the `X-Next-Cursor` header).
+- `client.wait_until_settled(post_id)` polls until every channel is done (published, failed,
+  `partial`, or a draft again after its `mediaAsync` files failed) and returns the post.
+- `client.upload_file(File.open("video.mp4", "rb"))` sends a file of any size through the resumable
+  upload, piece by piece; `resume: upload_id` goes on after a dropped connection and a block gets
+  each piece's progress. `client.import_url(url)` adds a file from a public address and
+  `client.wait_for_media(id)` waits until the library has it.
+- A 403 `INSUFFICIENT_SCOPE` names the missing scope in `error.data["required"]`.
 - `client.upload(File.binread("photo.jpg"), "photo.jpg", content_type: "image/jpeg")` adds a file to the
   media library; pass the answer's `id` in a part's `mediaIds`.
 - Another host: `Indrava::Client.new(key, base_url: "https://api.example.com")` (origin, without
