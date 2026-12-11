@@ -4,7 +4,7 @@
 [![Gem](https://img.shields.io/gem/v/indrava.svg)](https://rubygems.org/gems/indrava)
 
 The Ruby client for the [Indrava](https://indrava.net) API: schedule and publish social media posts,
-manage channels, media, approvals, the inbox and analytics. One method per API operation (all 686),
+manage channels, media, approvals, the inbox and analytics. One method per API operation (all 689),
 retries on 429, `net/http` only, no dependencies. Ruby 3.1 or newer.
 
 ## Install

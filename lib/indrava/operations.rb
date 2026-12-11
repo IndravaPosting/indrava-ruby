@@ -255,6 +255,7 @@ module Indrava
     "channels.disable" => { method: "POST", path: "/channels/{id}/disable", query: [], summary: "Pause a channel" },
     "channels.enable" => { method: "POST", path: "/channels/{id}/enable", query: [], summary: "Resume a paused channel" },
     "channels.fieldOptions" => { method: "GET", path: "/channels/{channelId}/options", query: ["field", "query", "settings"], summary: "List the choices of the live settings fields" },
+    "channels.fieldOptionsOf" => { method: "GET", path: "/channels/{channelId}/options/{field}", query: ["query", "settings"], summary: "List the choices of one live settings field" },
     "channels.fieldOptionsQuery" => { method: "POST", path: "/channels/{channelId}/options", query: [], summary: "List the choices of a live settings field, the form's values in the body" },
     "channels.get" => { method: "GET", path: "/channels/{id}", query: [], summary: "Get one channel with its platform's rules" },
     "channels.impact" => { method: "GET", path: "/channels/{id}/impact", query: [], summary: "What removing or pausing a channel touches" },
@@ -303,6 +304,7 @@ module Indrava
     "connections.inviteLink.list" => { method: "GET", path: "/channels/invites", query: [], summary: "List the connect links that still work" },
     "connections.inviteLink.revoke" => { method: "DELETE", path: "/channels/invites/{id}", query: [], summary: "Stop a connect link from working" },
     "connections.reconnect" => { method: "POST", path: "/channels/{channelId}/reconnect", query: [], summary: "Get a hosted link that signs a channel in again" },
+    "connections.removeClient" => { method: "DELETE", path: "/channels/own-app/{provider}", query: [], summary: "Stop using the workspace's own app for a platform" },
     "connections.setClient" => { method: "PUT", path: "/channels/own-app/{provider}", query: [], summary: "Use the workspace's own app for a platform" },
     "connections.start" => { method: "POST", path: "/channels/oauth/start", query: [], summary: "Get the sign-in URL that connects a channel on an OAuth platform" },
     "connections.status" => { method: "GET", path: "/channels/{channelId}/status", query: [], summary: "Live state of a channel's connection" },
@@ -466,6 +468,7 @@ module Indrava
     "links.addDomain" => { method: "POST", path: "/links/domains", query: [], summary: "Claim a custom short-link domain" },
     "links.connectShortener" => { method: "POST", path: "/links/shorteners", query: [], summary: "Connect a shortener account" },
     "links.create" => { method: "POST", path: "/links", query: [], summary: "Create a short link that is not tied to a post" },
+    "links.domainSetup" => { method: "GET", path: "/links/domains/{host}/setup", query: ["platform"], summary: "How to set up a custom short-link domain" },
     "links.list" => { method: "GET", path: "/links", query: ["postId", "limit", "offset"], summary: "List short links with their clicks, newest first" },
     "links.remove" => { method: "DELETE", path: "/links/{id}", query: [], summary: "Delete a short link" },
     "links.removeDomain" => { method: "DELETE", path: "/links/domains/{host}", query: [], summary: "Remove a custom short-link domain or its claim" },
@@ -589,7 +592,7 @@ module Indrava
     "posts.count" => { method: "GET", path: "/posts/count", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], summary: "Count the posts a list filter matches" },
     "posts.export" => { method: "GET", path: "/posts/export", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], summary: "Export the posts a list filter matches as CSV" },
     "posts.get" => { method: "GET", path: "/posts/{id}", query: ["include"], summary: "Get one post" },
-    "posts.list" => { method: "GET", path: "/posts", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit", "include"], summary: "List posts" },
+    "posts.list" => { method: "GET", path: "/posts", query: ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit", "include", "sort", "order"], summary: "List posts" },
     "posts.patch" => { method: "PATCH", path: "/posts/{id}", query: [], summary: "Change a post's time, status, settings or attachments" },
     "posts.preview" => { method: "GET", path: "/posts/{id}/preview", query: [], summary: "How each channel will show a post" },
     "posts.remove" => { method: "DELETE", path: "/posts/{id}", query: [], summary: "Move a post to the trash, or remove it from some of its channels" },
@@ -4056,6 +4059,21 @@ module Indrava
       call("channels.fieldOptions", input, request_headers: request_headers, **fields)
     end
 
+    # List the choices of one live settings field
+    #
+    # Operation `channels.fieldOptionsOf` (`GET /channels/{channelId}/options/{field}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `channelId` (required)
+    # - `field` (required)
+    # - `query`
+    # - `settings`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def channels_field_options_of(input = nil, request_headers: {}, **fields)
+      call("channels.fieldOptionsOf", input, request_headers: request_headers, **fields)
+    end
+
     # List the choices of a live settings field, the form's values in the body
     #
     # Operation `channels.fieldOptionsQuery` (`POST /channels/{channelId}/options`).
@@ -4650,6 +4668,18 @@ module Indrava
       call("connections.reconnect", input, request_headers: request_headers, **fields)
     end
 
+    # Stop using the workspace's own app for a platform
+    #
+    # Operation `connections.removeClient` (`DELETE /channels/own-app/{provider}`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `provider` (required)
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def connections_remove_client(input = nil, request_headers: {}, **fields)
+      call("connections.removeClient", input, request_headers: request_headers, **fields)
+    end
+
     # Use the workspace's own app for a platform
     #
     # Operation `connections.setClient` (`PUT /channels/own-app/{provider}`).
@@ -4657,7 +4687,8 @@ module Indrava
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `provider` (required)
     # - `clientId` (required)
-    # - `clientSecret` (required)
+    # - `clientSecret`
+    # - `uploadsPerDay`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def connections_set_client(input = nil, request_headers: {}, **fields)
@@ -6711,6 +6742,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `host` (required)
+    # - `pathPrefix`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def links_add_domain(input = nil, request_headers: {}, **fields)
@@ -6744,6 +6776,19 @@ module Indrava
     # @return [Object] the decoded JSON answer
     def links_create(input = nil, request_headers: {}, **fields)
       call("links.create", input, request_headers: request_headers, **fields)
+    end
+
+    # How to set up a custom short-link domain
+    #
+    # Operation `links.domainSetup` (`GET /links/domains/{host}/setup`).
+    #
+    # Fields (path, query and body, as keyword arguments or one hash):
+    # - `host` (required)
+    # - `platform`
+    # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
+    # @return [Object] the decoded JSON answer
+    def links_domain_setup(input = nil, request_headers: {}, **fields)
+      call("links.domainSetup", input, request_headers: request_headers, **fields)
     end
 
     # List short links with their clicks, newest first
@@ -8379,6 +8424,8 @@ module Indrava
     # - `cursor`
     # - `limit`
     # - `include`
+    # - `sort`
+    # - `order`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def posts_list(input = nil, request_headers: {}, **fields)
