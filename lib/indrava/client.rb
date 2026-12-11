@@ -14,7 +14,8 @@ module Indrava
   # The statuses a post leaves only when a person acts.
   SETTLED = %w[published failed partial].freeze
 
-  # Channel ids for one word as the CLI's --channel takes it: an id, "all", a channel set's name
+  # Channel ids for one word as the CLI's --channel takes it: an id, "all" (every channel but
+  # partner/broadcast ones), "all+broadcast" (those too), a channel set's name
   # (all its channels), or one channel by platform ("instagram"), "@handle" or name.
   # Raises Indrava::Error when the word matches several channels (or none), listing them.
   def self.match_channels(word, channels, sets)
@@ -193,6 +194,8 @@ module Indrava
     end
 
     # Channel ids for words as Indrava.match_channels takes them, without duplicates.
+    # Only ids come back: when the words were anything but "all" alone, add "includeBroadcast" => true
+    # to the post, or the API answers 400 broadcast_not_confirmed for a partner channel.
     def resolve_channels(words)
       channels = call("channels.list", status: "active")
       sets = begin

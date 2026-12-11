@@ -8701,6 +8701,7 @@ module Indrava
     # - `channels`
     # - `campaign`
     # - `media`
+    # - `includeBroadcast`
     # - `ignore`
     # - `channelIds`
     # - `channelSetId`
@@ -8747,6 +8748,7 @@ module Indrava
     # - `channels`
     # - `campaign`
     # - `media`
+    # - `includeBroadcast`
     # - `ignore`
     # - `channelIds`
     # - `channelSetId`
