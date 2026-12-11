@@ -4109,7 +4109,7 @@ module Indrava
     #
     # Fields (path, query and body, as keyword arguments or one hash):
     # - `provider` (required)
-    # - `credentials` (required)
+    # - `credentials`
     # @param request_headers [Hash] extra request headers, e.g. `{ "Idempotency-Key" => "k" }`
     # @return [Object] the decoded JSON answer
     def channels_connect(input = nil, request_headers: {}, **fields)

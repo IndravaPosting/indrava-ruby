@@ -19,7 +19,9 @@ module Indrava
   # Raises Indrava::Error when the word matches several channels (or none), listing them.
   def self.match_channels(word, channels, sets)
     same = ->(a, b) { !a.to_s.empty? && a.delete_prefix("@").downcase == b.delete_prefix("@").downcase }
-    return channels.map { |c| c["id"] } if word == "all"
+    # a broadcast channel fans out to partners: only "all+broadcast" or its own name sends there
+    return channels.reject { |c| c["broadcast"] }.map { |c| c["id"] } if word == "all"
+    return channels.map { |c| c["id"] } if word == "all+broadcast"
     return [word] if channels.any? { |c| c["id"] == word }
     set = sets.find { |x| same.(x["name"], word) }
     return set["channelIds"] if set

@@ -145,12 +145,15 @@ class ClientTest < Minitest::Test
 
   def test_match_channels
     chs = [{ "id" => "c1", "name" => "Crossly", "provider" => "instagram", "handle" => "crosslycommerce" },
-           { "id" => "c2", "name" => "Crossly", "provider" => "tiktok", "handle" => nil }]
+           { "id" => "c2", "name" => "Crossly", "provider" => "tiktok", "handle" => nil },
+           { "id" => "c3", "name" => "Partners", "provider" => "discord-broadcast", "broadcast" => true }]
     sets = [{ "name" => "Launch", "channelIds" => ["c2"] }]
     assert_equal ["c1"], Indrava.match_channels("@crosslycommerce", chs, sets)
     assert_equal ["c2"], Indrava.match_channels("tiktok", chs, sets)
     assert_equal ["c2"], Indrava.match_channels("launch", chs, sets)
     assert_equal %w[c1 c2], Indrava.match_channels("all", chs, sets)
+    assert_equal %w[c1 c2 c3], Indrava.match_channels("all+broadcast", chs, sets)
+    assert_equal ["c3"], Indrava.match_channels("partners", chs, sets)
     assert_match(/matches 2/, assert_raises(Indrava::Error) { Indrava.match_channels("crossly", chs, sets) }.message)
     assert_match(/No channel/, assert_raises(Indrava::Error) { Indrava.match_channels("x", chs, sets) }.message)
   end
