@@ -169,4 +169,22 @@ class WebhookTest < Minitest::Test
     assert_raises(Indrava::WebhookVerificationError) { Indrava::Webhook.verify(SECRET, body, headers(body), now: now + 1000) }
     assert_raises(Indrava::WebhookVerificationError) { Indrava::Webhook.verify(SECRET, body, {}, now: now) }
   end
+
+  def test_standard_webhooks_vector
+    secret = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"
+    body = '{"test": 2432232314}'
+    sig = "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+    h = { "webhook-id" => "msg_p5jXN8AQM9LWM0D4loKWxJek", "webhook-timestamp" => "1614265330", "webhook-signature" => sig }
+    now = Time.at(1_614_265_330)
+    assert_equal({ "test" => 2_432_232_314 }, Indrava::Webhook.verify(secret, body, h, now: now))
+    assert Indrava::Webhook.verify(secret, body, h.merge("webhook-signature" => "v1,AAAA #{sig}"), now: now)
+    assert_raises(Indrava::WebhookVerificationError) { Indrava::Webhook.verify(secret, body.sub("4}", "5}"), h, now: now) }
+    assert_raises(Indrava::WebhookVerificationError) { Indrava::Webhook.verify(secret, body, h, now: now + 301) }
+    assert_raises(Indrava::WebhookVerificationError) { Indrava::Webhook.verify(secret, body, h.except("webhook-id"), now: now) }
+  end
+
+  def test_event_types
+    assert_equal 44, Indrava::EVENT_TYPES.size
+    assert_equal "string", Indrava::EVENT_FIELDS.fetch("post.published")["postId"]
+  end
 end

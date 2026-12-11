@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+- Webhook events, generated from the spec's `webhooks`: `Indrava::EVENT_TYPES` (every event type)
+  and `Indrava::EVENT_FIELDS` (each event's `data` fields and their types).
+
 ## 0.2.1
 
 - `GET /links/domains/{host}/setup`: the setup snippets for a short-link domain (proxy or redirect).

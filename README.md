@@ -60,8 +60,20 @@ scope a key only saves drafts.
   media library; pass the answer's `id` in a part's `mediaIds`.
 - Another host: `Indrava::Client.new(key, base_url: "https://api.example.com")` (origin, without
   `/api/v1`) or `INDRAVA_BASE_URL`.
-- Webhooks: `Indrava::Webhook.verify(secret, raw_body, request_headers)` returns the event or raises
-  `Indrava::WebhookVerificationError`.
+
+## Webhooks
+
+```ruby
+begin
+  event = Indrava::Webhook.verify(secret, request.raw_post, request.headers) # the raw body
+rescue Indrava::WebhookVerificationError
+  head :bad_request
+end
+puts event["data"]["postId"] if event["type"] == "post.published"
+```
+
+`Indrava::EVENT_TYPES` lists every event type and `Indrava::EVENT_FIELDS[type]` the fields of its
+`data`. Signatures older than 5 minutes are refused (`tolerance:` changes that).
 
 `examples/` has listing channels, scheduling a post with media and listing posts.
 

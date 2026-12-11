@@ -11,7 +11,7 @@ module Indrava
     # @param secret [String] the endpoint's signing secret (`whsec_...`)
     # @param body [String] the raw request body, not re-serialised JSON
     # @param headers [Hash] the request headers
-    # @return [Hash] the parsed event; raises WebhookVerificationError otherwise
+    # @return [Hash] the parsed event (`"type"` is one of EVENT_TYPES, `"data"` has EVENT_FIELDS[type]); raises WebhookVerificationError otherwise
     def verify(secret, body, headers, tolerance: 300, now: Time.now)
       lower = headers.to_h.transform_keys { |k| k.to_s.downcase.tr("_", "-") }
       id, timestamp, given = %w[webhook-id webhook-timestamp webhook-signature].map { |n| lower[n] }
